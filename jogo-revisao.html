@@ -667,6 +667,71 @@ body #playArenaView :is(.j-arena-head,.j-controls) :is(h2,small,span){color:var(
 #ssGameHub .sg-study-form textarea{background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-border);border-radius:10px;padding:10px;font:inherit}
 </style>
 <script src="matematica-banco.js"></script>
+<style id="mode-contrast-final">/* Cores dos cartões de seleção, em ambos os temas. */
+body {
+  --mode-bg:#fffdfd;
+  --mode-ink:#202036;
+  --mode-description:#45445d;
+  --mode-border:#b5abc9;
+  --mode-selected:#e7dfff;
+  --mode-selected-ink:#30205c;
+  --mode-selected-border:#6243b4;
+}
+body[data-ss-theme="dark"] {
+  --mode-bg:#252b3d;
+  --mode-ink:#faf8ff;
+  --mode-description:#d7d9eb;
+  --mode-border:#67728e;
+  --mode-selected:#40345f;
+  --mode-selected-ink:#fff6ff;
+  --mode-selected-border:#bca6ff;
+}
+body #ssGameHub :is(.sg-mode,[data-sg-study-game]),
+body .mode-option-card {
+  background:var(--mode-bg)!important;
+  color:var(--mode-ink)!important;
+  -webkit-text-fill-color:var(--mode-ink)!important;
+  border:1.5px solid var(--mode-border)!important;
+  opacity:1!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+body #ssGameHub .sg-mode :is(strong,small,span,p),
+body #ssGameHub [data-sg-study-game] :is(strong,small,span,p),
+body .mode-option-card :is(strong,small,span,p,div) {
+  color:var(--mode-ink)!important;
+  -webkit-text-fill-color:var(--mode-ink)!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+body #ssGameHub .sg-mode small,
+body .mode-option-card small {
+  color:var(--mode-description)!important;
+  -webkit-text-fill-color:var(--mode-description)!important;
+}
+body #ssGameHub .sg-mode[aria-pressed="true"],
+body .mode-option-card:is(.is-selected,[aria-pressed="true"],[class*="7c69ef"]) {
+  background:var(--mode-selected)!important;
+  border-color:var(--mode-selected-border)!important;
+  color:var(--mode-selected-ink)!important;
+  -webkit-text-fill-color:var(--mode-selected-ink)!important;
+}
+body #ssGameHub .sg-mode[aria-pressed="true"] :is(strong,small,span,p),
+body .mode-option-card:is(.is-selected,[aria-pressed="true"],[class*="7c69ef"]) :is(strong,small,span,p,div) {
+  color:var(--mode-selected-ink)!important;
+  -webkit-text-fill-color:var(--mode-selected-ink)!important;
+}
+body #ssGameHub :is(.sg-mode,[data-sg-study-game]):disabled {
+  opacity:1!important;
+  border-style:dashed!important;
+  cursor:default;
+}
+body #ssGameHub :is(.sg-mode,[data-sg-study-game]):focus-visible,
+body .mode-option-card:focus-visible {
+  outline:3px solid var(--mode-selected-border)!important;
+  outline-offset:3px;
+}
+</style>
 </head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
