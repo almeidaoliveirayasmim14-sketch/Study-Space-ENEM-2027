@@ -596,6 +596,16 @@ body:not([data-ss-theme=dark]) .j-controls button,body:not([data-ss-theme=dark])
 body:not([data-ss-theme=dark]) .choice-card.is-right{background:#d9f4e6!important;color:#164b32!important}
 body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!important;color:#79203c!important}
 @media(max-width:700px){#ssGameHub{padding:5px}#ssGameHub .sg-map-layout,#ssGameHub .sg-profile-grid{grid-template-columns:1fr}#ssGameHub .sg-card-pad{padding:13px}#ssGameHub .sg-portrait{height:250px}}
+#ssGameHub .sg-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+#ssGameHub .sg-area label{font-size:13px;font-weight:800;color:var(--sg-muted)}
+#ssGameHub .sg-area select{font:700 14px inherit;color:var(--sg-ink);background:var(--sg-card);border:1px solid var(--sg-line);border-radius:11px;padding:10px 13px;min-height:42px}
+#ssGameHub .sg-answers{display:grid;gap:8px;margin:15px 0}
+#ssGameHub .sg-answers button{text-align:left;padding:12px 15px}
+#ssGameHub .sg-answers button:disabled{opacity:1;cursor:default}
+#ssGameHub .sg-answers .sg-right{background:#d7f1e4;color:#16482e;border-color:#4a9369}
+#ssGameHub .sg-answers .sg-wrong{background:#f9dce3;color:#6c1831;border-color:#ba6480}
+#ssGameHub .sg-feedback{padding:12px;border:1px solid var(--sg-line);border-radius:12px;background:var(--sg-soft)}
+#ssGameHub .sg-quiz-exit{margin-top:12px}
 </style>
 </head>
 <body>
@@ -1395,6 +1405,37 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
         options:[q[1],q[2],q[3]],correctIndex:0,concept:q[1],
         trapStatement:q[0]+' Resposta proposta: '+q[2],isTrap:true,explanation:q[4]
       });
+    }));
+    const moreTopics=[
+      ['Natureza','Química • Ligações Químicas',
+        ['Qual ligação predomina no NaCl sólido?','Iônica.','Metálica.','Covalente apolar.','Íons de cargas opostas se atraem na rede cristalina.'],
+        ['Na molécula de água, os átomos compartilham elétrons. Qual ligação ocorre?','Covalente.','Metálica.','Iônica entre os átomos da molécula.','Na ligação covalente, há compartilhamento de pares de elétrons.'],
+        ['Qual interação ocorre entre moléculas de água?','Ligação de hidrogênio.','Ligação metálica.','Ligação iônica na molécula.','A água forma ligações de hidrogênio entre moléculas.']],
+      ['Humanas','Filosofia • Ética',
+        ['Para Aristóteles, a virtude moral se desenvolve principalmente por meio de quê?','Hábitos e prática.','Sorte.','Riqueza material.','A virtude é cultivada por hábitos e escolhas reiteradas.'],
+        ['Na ética de Kant, qual ideia orienta o imperativo categórico?','Agir segundo máximas que possam valer como lei universal.','Buscar somente prazer imediato.','Agir apenas por recompensa.','Kant propõe testar a universalização das máximas de ação.'],
+        ['Uma análise ética investiga principalmente o quê?','Critérios para avaliar ações e valores.','A composição química de um objeto.','Somente a origem de palavras.','A ética examina princípios e razões relacionados à conduta.']],
+      ['Humanas','Sociologia • Cultura',
+        ['O que é etnocentrismo?','Julgar outras culturas pelos padrões da própria cultura.','Reconhecer a diversidade cultural.','Estudar apenas a linguagem escrita.','O etnocentrismo toma os próprios padrões como referência para julgar outros grupos.'],
+        ['A socialização envolve qual processo?','Aprender normas e práticas sociais.','Herdar todas as normas geneticamente.','Deixar de participar da vida social.','A socialização ocorre nas relações com grupos e instituições.'],
+        ['Qual exemplo pode integrar o patrimônio cultural imaterial?','Uma tradição oral.','Somente um edifício.','Somente uma pedra.','Saberes, práticas e expressões podem constituir patrimônio imaterial.']],
+      ['Linguagens','Literatura • Modernismo Brasileiro',
+        ['Uma característica da primeira fase modernista brasileira foi qual?','Experimentação com a linguagem.','Rejeição de toda inovação formal.','Uso obrigatório de formas clássicas.','A primeira fase modernista valorizou experimentação e renovação estética.'],
+        ['A Semana de Arte Moderna ocorreu em qual ano?','1922.','1888.','1964.','A Semana ocorreu em fevereiro de 1922, em São Paulo.'],
+        ['O Manifesto Antropófago propunha uma relação criativa com influências culturais. Quem o escreveu?','Oswald de Andrade.','Machado de Assis.','Carlos Drummond de Andrade.','Oswald publicou o manifesto em 1928.']],
+      ['Linguagens','Inglês • Leitura e Inferência',
+        ['Em “Although it was raining, they went out”, although indica qual relação?','Concessão.','Causa.','Adição.','Although introduz uma concessão, equivalente a embora.'],
+        ['Em “She has lived here since 2020”, since indica o quê?','O ponto inicial no tempo.','Uma duração de dois dias.','Uma comparação.','Since marca o início de um período.'],
+        ['Em “The library is closed”, closed significa o quê?','Fechada.','Próxima.','Clara.','Closed indica que a biblioteca está fechada.']],
+      ['Linguagens','Artes • Elementos Visuais',
+        ['Em uma pintura, o contraste entre claro e escuro pode criar qual efeito?','Volume e profundidade.','Eliminar toda percepção de forma.','Transformar a pintura em som.','A gradação tonal pode sugerir volume e profundidade.'],
+        ['Quais cores são complementares no círculo cromático tradicional?','Azul e laranja.','Azul e verde.','Vermelho e laranja.','Cores complementares ficam em posições opostas no círculo cromático tradicional.'],
+        ['Na composição visual, a perspectiva pode representar o quê?','Relações de profundidade.','A duração de uma música.','A temperatura do ar.','A perspectiva organiza relações espaciais na imagem.']]
+    ];
+    moreTopics.forEach((entry,group)=>entry.slice(2).forEach((q,i)=>{
+      DEFAULT_QUESTIONS.push({id:'jornada-extra-more-'+group+'-'+i,area:entry[0],topic:entry[1],
+        situation:'Revisão de '+entry[1]+'.',question:q[0],options:[q[1],q[2],q[3]],correctIndex:0,
+        concept:q[1],trapStatement:q[0]+' Resposta proposta: '+q[2],isTrap:true,explanation:q[4]});
     }));
 
     let questionsBank = loadQuestions();
@@ -2843,7 +2884,7 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
     document.getElementById('jHint').textContent=mode==='bench'?'Combine os pares e gire a câmera.':mode==='traps'?'Troque de faixa para evitar blocos.':'Pegue cristais e pule os obstáculos com espaço.';
     const art=mode==='route'?landscape(name):mode==='tower'?tower():mode==='bench'?workshop3D():trapScene();
     viewport.innerHTML='<svg viewBox="0 0 800 320" role="img" aria-label="Arena ilustrada: '+name+'"><g id="jWorld">'+art+'</g>'+
-      '<g id="jTrail"></g><g id="jActor">'+character(hero(),Object.values(playerProfile.loadout||{}),'actor')+'</g><g id="jSpark"></g></svg>';
+      '<g id="jTrail"></g><g id="jActor">'+character(hero(),[playerProfile.loadout?.head,playerProfile.loadout?.body].filter(Boolean),'actor')+'</g><g id="jSpark"></g></svg>';
     redrawTrail();
     arena.querySelector('#jCoins').hidden=mode==='bench';
     arena.querySelector('#jJump').hidden=mode==='traps'||mode==='bench';
@@ -3040,7 +3081,11 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   const originalPick=pickQuestionSet;
   pickQuestionSet=function(n){
-    if(!practice)return originalPick(n);
+    if(!practice){
+      if(gameState.selectedArea==='Todas'&&!window.ssStudySubject)return originalPick(n);
+      const pool=shuffleArray(questionsBank.filter(q=>(gameState.selectedArea==='Todas'||q.area===gameState.selectedArea)&&(!window.ssStudySubject||window.ssQuestionDiscipline?.(q)===window.ssStudySubject)));
+      return pool.slice(0,n);
+    }
     const solved=playerProfile.topicSolved?.[practice]||[];
     const pool=shuffleArray(questionsBank.filter(q=>key(q)===practice)).sort((a,b)=>Number(solved.includes(a.id))-Number(solved.includes(b.id)));
     if(!pool.length)return originalPick(n);
@@ -3073,17 +3118,31 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
   const heroes=[['fox','Raposa'],['owl','Coruja'],['cat','Gato'],['wolf','Lobo'],['frog','Sapo'],['explorer','Explorador']];
   const slots={
     head:[['none','Sem item'],['crown','Coroa'],['cap','Boné'],['goggles','Óculos'],['horns','Chifres']],
-    body:[['none','Sem item'],['scarf','Cachecol'],['cape','Capa']],
-    back:[['none','Sem item'],['pack','Mochila']]
+    body:[['none','Sem item'],['scarf','Cachecol'],['cape','Capa']]
   };
-  const names={head:'Cabeça',body:'Tronco',back:'Costas'};
-  let tab='map',slot='head',selected='',mode='tower';
+  const names={head:'Cabeça',body:'Tronco'};
+  const areas=['Todas','Humanas','Natureza','Matemática','Linguagens'];
+  let tab='map',slot='head',selected='',mode='tower',area=playerProfile.studyArea||'Todas',subject=playerProfile.studySubject||'',quiz=null;
   const key=q=>q.area+'|'+q.topic;
-  const topics=()=>Array.from(new Map(questionsBank.map(q=>[key(q),{key:key(q),area:q.area,topic:q.topic}])).values());
+  function discipline(q){
+    const t=q.topic||'';
+    if(/^(Estatística|Probabilidade)/.test(t))return 'Matemática';
+    if(/^Ecologia/.test(t))return 'Biologia';
+    if(/^(Funções da Linguagem|Coesão Textual)/.test(t))return 'Português';
+    if(/^Geografia/.test(t))return 'Geografia';
+    if(/^História/.test(t))return 'História';
+    return t.split(' • ')[0];
+  }
+  window.ssQuestionDiscipline=discipline;
+  window.ssStudySubject=subject;
+  const eligible=q=>(area==='Todas'||q.area===area)&&(!subject||discipline(q)===subject);
+  const subjects=()=>Array.from(new Set(questionsBank.filter(q=>area==='Todas'||q.area===area).map(discipline))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const topics=()=>Array.from(new Map(questionsBank.filter(eligible).map(q=>[key(q),{key:key(q),area:q.area,topic:q.topic}])).values());
   const goal=k=>Math.min(3,questionsBank.filter(q=>key(q)===k).length)||1;
   const score=k=>Math.min(goal(k),(playerProfile.topicSolved?.[k]||[]).length);
   function loadout(){
-    if(!playerProfile.loadout)playerProfile.loadout={head:'none',body:'none',back:'none'};
+    if(!playerProfile.loadout)playerProfile.loadout={head:'none',body:'none'};
+    delete playerProfile.loadout.back;
     return playerProfile.loadout;
   }
   const oldSave=saveProfile;
@@ -3109,7 +3168,8 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
   const poly=(d,c,extra='')=>'<path d="'+d+'" fill="'+c+'" '+extra+'/>';
   const hash=n=>{const v=Math.sin(n*78.233+5.1)*43758.5453;return v-Math.floor(v)};
   function art(list){
-    const coords=list.map((_,i)=>pos[i%8].map((v,j)=>j===1?v+Math.floor(i/8)*700:v));
+    const short=list.length===2?[[185,570],[580,265]]:list.length===1?[[340,455]]:pos;
+    const coords=list.map((_,i)=>short[i%short.length].map((v,j)=>j===1?v+Math.floor(i/short.length)*700:v));
     const height=Math.max(730,Math.ceil(list.length/8)*700+30);
     let s='<defs><linearGradient id="sgSky" x2="1" y2="1"><stop stop-color="#1b102e"/><stop offset=".5" stop-color="#151a3e"/><stop offset="1" stop-color="#081c30"/></linearGradient>'+
       '<linearGradient id="sgRock" x2=".8" y2="1"><stop stop-color="#8b72c6"/><stop offset=".48" stop-color="#493e83"/><stop offset="1" stop-color="#222044"/></linearGradient>'+
@@ -3200,22 +3260,67 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
       '<p class="sg-muted">Equipado: '+Object.entries(l).map(([k,v])=>esc(slots[k].find(a=>a[0]===v)?.[1]||'Sem item')).join(' · ')+'</p></div></div>';
   }
   function modesView(){
-    const modes=[['tower','Torre dos Degraus','Plataforma e perguntas'],['traps','Caça às Pegadinhas','Vista superior e decisões'],['bench','Oficina de Conceitos','Combinação de pares em 3D'],['route','Expedição por Biomas','Explore quatro cenários']];
+    const modes=[['sim','Simulado','Questões com correção e explicações'],['tower','Torre dos Degraus','Plataforma e perguntas'],['traps','Caça às Pegadinhas','Vista superior e decisões'],['bench','Oficina de Conceitos','Combinação de pares em 3D'],['route','Expedição por Biomas','Explore quatro cenários']];
     return '<div class="sg-card sg-card-pad"><h2>Modos de jogo</h2><p class="sg-muted">Escolha uma modalidade para praticar.</p><div class="sg-mode-grid" style="margin-top:12px">'+modes.map(([id,n,d])=>'<button class="sg-mode" data-sg-mode="'+id+'" aria-pressed="'+(mode===id)+'"><strong>'+n+'</strong><small>'+d+'</small></button>').join('')+'</div><button class="sg-primary" data-sg-start>Iniciar partida →</button></div>';
+  }
+  function quizView(){
+    if(!quiz)return '';
+    if(quiz.index>=quiz.items.length){
+      return '<div class="sg-card sg-card-pad"><div class="sg-kicker">Simulado concluído</div><h2>'+quiz.right+' de '+quiz.items.length+' acertos</h2><p class="sg-muted">Os acertos foram registrados na trilha de domínio.</p><button class="sg-primary" data-sg-quiz-exit>Voltar aos modos</button></div>';
+    }
+    const q=quiz.items[quiz.index],answered=quiz.choice!==null;
+    return '<div class="sg-card sg-card-pad"><div class="sg-kicker">Simulado · '+esc(quiz.area)+'</div><h2>Questão '+(quiz.index+1)+' / '+quiz.items.length+'</h2>'+
+      '<div class="sg-progress"><i style="width:'+((quiz.index+(answered?1:0))/quiz.items.length*100)+'%"></i></div>'+
+      '<p class="sg-muted">'+esc(q.topic)+'</p><p style="margin:12px 0">'+esc(q.situation)+'</p><h3>'+esc(q.question)+'</h3>'+
+      '<div class="sg-answers">'+q.options.map((opt,i)=>'<button data-sg-answer="'+i+'" '+(answered?'disabled':'')+' class="'+(answered?(i===q.correctIndex?'sg-right':i===quiz.choice?'sg-wrong':''):'')+'">'+String.fromCharCode(65+i)+'. '+esc(opt)+'</button>').join('')+'</div>'+
+      (answered?'<div class="sg-feedback"><strong>'+(quiz.choice===q.correctIndex?'Resposta correta':'Resposta incorreta')+'</strong><p>'+esc(q.explanation)+'</p></div><button class="sg-primary" data-sg-quiz-next>Continuar →</button>':'')+
+      '<button class="sg-quiz-exit" data-sg-quiz-exit>Encerrar simulado</button></div>';
+  }
+  function startQuiz(){
+    const pool=questionsBank.filter(eligible);
+    if(!pool.length)return;
+    const items=shuffleArray(pool.slice()).map(q=>{
+      const opts=shuffleArray(q.options.map((text,i)=>({text,right:i===q.correctIndex})));
+      return {...q,options:opts.map(o=>o.text),correctIndex:opts.findIndex(o=>o.right)};
+    });
+    quiz={items,index:0,choice:null,right:0,area};tab='quiz';render();
   }
   function render(){
     hub.innerHTML='<div class="sg-head"><div><div class="sg-kicker">Revisão ativa</div><h1>Jornada ENEM</h1><p class="sg-muted">Explore a trilha, pratique e personalize seu personagem.</p></div></div>'+
       '<div class="sg-tabs" role="tablist">'+[['map','Mapa de evolução'],['profile','Perfil e acessórios'],['modes','Modos de jogo']].map(([id,n])=>'<button role="tab" data-sg-tab="'+id+'" aria-selected="'+(tab===id)+'">'+n+'</button>').join('')+'</div>'+
-      (tab==='map'?mapView():tab==='profile'?profileView():modesView());
+      (tab==='quiz'?quizView():((tab==='map'||tab==='modes')?'<div class="sg-area"><label for="sgArea">Área de estudo</label><select id="sgArea">'+areas.map(a=>'<option value="'+a+'" '+(area===a?'selected':'')+'>'+esc(a==='Todas'?'Todas as áreas':a==='Natureza'?'Ciências da Natureza':a==='Humanas'?'Ciências Humanas':a)+'</option>').join('')+'</select><label for="sgSubject">Disciplina</label><select id="sgSubject"><option value="">Todas as disciplinas</option>'+subjects().map(s=>'<option value="'+esc(s)+'" '+(subject===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>':'')+
+      (tab==='map'?mapView():tab==='profile'?profileView():modesView()));
   }
   function start(topic){
+    if(!topic&&mode==='sim'){startQuiz();return;}
     window.ssSelectTopic(topic?.key||null);
-    gameState.selectedArea=topic?.area||'Todas';gameState.selectedMode=topic?'tower':mode;
+    gameState.selectedArea=topic?.area||area;gameState.selectedMode=topic?'tower':mode;
     launchSelectedMode();
   }
+  hub.addEventListener('change',e=>{
+    if(e.target.id==='sgArea'){area=e.target.value;subject='';}
+    else if(e.target.id==='sgSubject')subject=e.target.value;
+    else return;
+    window.ssStudySubject=subject;playerProfile.studyArea=area;playerProfile.studySubject=subject;
+    saveProfile();selected='';render();
+  });
   hub.addEventListener('click',e=>{
-    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start]');
+    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start],[data-sg-answer],[data-sg-quiz-next],[data-sg-quiz-exit]');
     if(!el)return;
+    if(el.hasAttribute('data-sg-answer')&&quiz&&quiz.choice===null){
+      quiz.choice=Number(el.dataset.sgAnswer);
+      const q=quiz.items[quiz.index];
+      if(quiz.choice===q.correctIndex){
+        quiz.right++;
+        const k=key(q);if(!playerProfile.topicSolved)playerProfile.topicSolved={};
+        const ids=playerProfile.topicSolved[k]||[];
+        if(!ids.includes(q.id))playerProfile.topicSolved[k]=ids.concat(q.id);
+        saveProfile();
+      }
+      render();return;
+    }
+    if(el.hasAttribute('data-sg-quiz-next')&&quiz){quiz.index++;quiz.choice=null;render();return;}
+    if(el.hasAttribute('data-sg-quiz-exit')){quiz=null;tab='modes';render();return;}
     if(el.dataset.sgTab){tab=el.dataset.sgTab;render();return;}
     if(el.dataset.sgNode!==undefined||el.dataset.node!==undefined){selected=topics()[Number(el.dataset.sgNode??el.dataset.node)]?.key||'';render();return;}
     if(el.dataset.sgSlot){slot=el.dataset.sgSlot;render();return;}
@@ -3232,7 +3337,10 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
     if(e.source!==parent||!e.data||e.data.type!=='ss-game-init')return;
     document.body.dataset.ssTheme=e.data.dark?'dark':'light';
     if(e.data.profile&&typeof e.data.profile==='object'){
-      Object.assign(playerProfile,e.data.profile);oldSave();render();
+      Object.assign(playerProfile,e.data.profile);
+      area=areas.includes(playerProfile.studyArea)?playerProfile.studyArea:'Todas';
+      subject=playerProfile.studySubject||'';window.ssStudySubject=subject;
+      oldSave();render();
     }
   });
   document.body.dataset.ssTheme=new URLSearchParams(location.search).get('tema')==='dark'?'dark':'light';
