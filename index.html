@@ -602,7 +602,7 @@ function build(){
    + lawHero(true) + '</div>';
   V.cron = '<div class="head"><div class="eyebrow">Planejamento de estudos</div><h2>Cronograma de Estudos</h2><div class="muted">Acompanhe seus conteúdos por semana, mês ou disciplina.</div></div>'
     + '<div class="tabs schedule-tabs" aria-label="Visão do cronograma"><button class="active" data-schedule-mode="week">Semanas</button><button data-schedule-mode="month">Mês</button><button data-schedule-mode="subject">Disciplina</button></div>'
-    + '<div class="weeknav" id="scheduleNav"><select id="wkSel" aria-label="Período"></select><button class="soft" id="wkNow">Período atual</button></div>'
+    + '<div class="weeknav" id="scheduleNav"><select id="wkSel" aria-label="Período"></select><button class="soft" id="wkNow">Período atual</button><button class="ghost" id="reorganizeTasks" type="button" hidden>Reorganizar pendências</button></div>'
     + '<div class="toolbar"><select id="monthSubject" aria-label="Matéria"><option value="">Todas as matérias</option>'+MATERIAS.concat(["Inglês","Artes","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="monthSearch" placeholder="Buscar conteúdo..."></div>'
     + '<div id="wkBody"></div><div class="row small muted" style="margin-top:12px"><label for="startIn">Data de início do cronograma</label><input type="date" id="startIn" style="width:auto"></div>';
   V.chk = '<div class="head"><div class="eyebrow">Edital verticalizado</div><h2>Checklist de Conteúdos</h2><div class="muted small">Marque teoria, exercícios e revisão de cada tópico.</div></div><div class="row" style="margin-bottom:12px"><span class="pill" id="chkBadge">0% estudado</span></div><div class="toolbar"><select id="chkArea"><option value="">Todas as áreas</option>'+DATA.CHECKLIST_DATA.map(a=>'<option>'+esc(a.area)+'</option>').join("")+'</select><input id="chkQ" placeholder="Buscar tópico..."></div><div class="stack" id="chkBody"></div>';
@@ -646,13 +646,108 @@ function setTab(group, t){
 }
 
 /* ---------- cronograma ---------- */
-function blockHtml(wn, di, bi, blk){
-  const id = "w"+wn+"_d"+di+"_b"+bi, on = !!S.done[id], p = parseTag(blk.text);
-  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+'"><label><input type="checkbox" data-blk="'+id+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+'</b>'+esc(p.txt)+'</span></label></div>';
+function blockHtml(id, blk, overdue){
+  const on = !!S.done[id], p = parseTag(blk.text);
+  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+'"><label><input type="checkbox" data-blk="'+id+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(overdue?'<span class="tag">atrasada</span>':'')+'</b>'+esc(p.txt)+'</span></label></div>';
 }
 function localDayNumber(d){ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000; }
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
 function monthLabel(key){ const [y,m]=key.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}); }
+function dateKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function dateFromKey(key){ const [y,m,d]=String(key).split("-").map(Number); return new Date(y,m-1,d); }
+function addDays(d,n){ const next=new Date(d);next.setDate(next.getDate()+n);return next; }
+function isSunday(d){ return d.getDay()===0; }
+function scheduleWeekForDate(d){ return Math.floor((localDayNumber(d)-localDayNumber(dateFromKey(S.start)))/7)+1; }
+function scheduleEntries(){
+  const moved=S.scheduleMoves||{},entries=[];let order=0;
+  DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((day,di)=>day.blocks.forEach((block,bi)=>{
+    const id="w"+w.num+"_d"+di+"_b"+bi,originalDate=weekDates(w.num-1)[di];
+    const savedDate=typeof moved[id]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(moved[id])?dateFromKey(moved[id]):originalDate;
+    const dateValid=Number.isFinite(savedDate.getTime())&&dateKey(savedDate)===moved[id]||!moved[id];
+    entries.push({id,block,week:w.num,dayIndex:di,originalDate,date:dateValid?savedDate:originalDate,order:order++});
+  })));
+  return entries;
+}
+function overdueDays(entry,today){ return localDayNumber(today)-localDayNumber(entry.date); }
+function pendingOverdueEntries(today=new Date()){
+  return scheduleEntries().filter(entry=>!S.done[entry.id]&&overdueDays(entry,today)>0);
+}
+function planScheduleReorganization(today=new Date(),selectedEntries){
+  const entries=scheduleEntries(),targets=selectedEntries||pendingOverdueEntries(today).filter(entry=>!isSunday(entry.date));
+  if(!targets.length)return {moves:{},moved:0,error:null};
+  const firstOrder=Math.min(...targets.map(entry=>entry.order));
+  const fixed=entry=>entry.order<firstOrder||!!S.done[entry.id]||entry.dayIndex===6||isSunday(entry.date);
+  const used=new Map();
+  const reserve=(entry,date=entry.date)=>{
+    const key=dateKey(date),day=used.get(key)||{count:0,subjects:new Set()};
+    day.count++;day.subjects.add(entry.block.subject);used.set(key,day);
+  };
+  entries.forEach(entry=>{if(fixed(entry))reserve(entry);});
+  const moves={...(S.scheduleMoves||{})};
+  const endDate=weekDates(DATA.SCHEDULE_WEEKS.length-1)[6];
+  let cursor=new Date(Math.max(localDayNumber(today),localDayNumber(dateFromKey(S.start)))*86400000);
+  cursor=new Date(cursor.getUTCFullYear(),cursor.getUTCMonth(),cursor.getUTCDate());
+  for(let i=firstOrder;i<entries.length;i++){
+    const entry=entries[i];
+    if(fixed(entry))continue;
+    let candidate=new Date(cursor),assigned=null;
+    while(localDayNumber(candidate)<=localDayNumber(endDate)){
+      if(!isSunday(candidate)){
+        const day=used.get(dateKey(candidate))||{count:0,subjects:new Set()};
+        const addsSubject=!day.subjects.has(entry.block.subject);
+        if(day.count<2&&(!addsSubject||day.subjects.size<2)){assigned=new Date(candidate);break;}
+      }
+      candidate=addDays(candidate,1);
+    }
+    if(!assigned)return {moves:{},moved:0,error:"Não há dias disponíveis até o fim do cronograma sem ultrapassar o limite de 2 atividades por dia. Nenhuma atividade foi movida."};
+    const key=dateKey(assigned),day=used.get(key)||{count:0,subjects:new Set()};
+    day.count++;day.subjects.add(entry.block.subject);used.set(key,day);
+    cursor=assigned;
+    if(dateKey(assigned)===dateKey(entry.originalDate))delete moves[entry.id];
+    else moves[entry.id]=dateKey(assigned);
+  }
+  let moved=0;
+  entries.forEach(entry=>{
+    if(!S.done[entry.id]&&entry.order>=firstOrder){
+      const next=moves[entry.id]||dateKey(entry.originalDate);
+      if(next!==dateKey(entry.date))moved++;
+    }
+  });
+  return {moves,moved,error:null};
+}
+function applyScheduleReorganization(plan,today=new Date()){
+  if(plan.error){alert(plan.error);return false;}
+  if(!plan.moved)return false;
+  if(!confirm("Serão reorganizadas "+plan.moved+" atividades pendentes, incluindo tarefas futuras para manter a ordem dos assuntos. Deseja continuar?"))return false;
+  S.scheduleMoves=plan.moves;
+  S.scheduleReorganizationDate=dateKey(today);
+  save();
+  renderAll();
+  window.dispatchEvent(new Event("ss-refresh-week"));
+  return true;
+}
+function runAutomaticScheduleReorganization(today=new Date()){
+  const key=dateKey(today);
+  if(S.scheduleReorganizationPromptDate===key)return;
+  const overdue=pendingOverdueEntries(today).filter(entry=>!isSunday(entry.date)&&overdueDays(entry,today)>3);
+  if(!overdue.length)return;
+  const plan=planScheduleReorganization(today,overdue);
+  if(plan.error){S.scheduleReorganizationPromptDate=key;save();alert(plan.error);return;}
+  if(!plan.moved){S.scheduleReorganizationPromptDate=key;save();return;}
+  let reorganized=false;
+  if(confirm("Há "+overdue.length+" atividades com mais de 3 dias de atraso. Reorganizar "+plan.moved+" atividades pendentes até o fim do cronograma?")){
+    S.scheduleMoves=plan.moves;S.scheduleReorganizationDate=key;reorganized=true;
+  }
+  S.scheduleReorganizationPromptDate=key;
+  save();
+  if(reorganized)setTimeout(()=>window.dispatchEvent(new Event("ss-refresh-week")),0);
+}
+function updateReorganizationButton(today=new Date()){
+  const button=$("reorganizeTasks");if(!button)return;
+  const count=pendingOverdueEntries(today).filter(entry=>!isSunday(entry.date)).length;
+  button.hidden=count===0;
+  button.textContent=count?"Reorganizar pendências ("+count+")":"Reorganizar pendências";
+}
 function scheduleMonths(){ return Array.from(new Set(DATA.SCHEDULE_WEEKS.flatMap(w=>weekDates(w.num-1).map(monthKey)))); }
 let scheduleMode="week";
 let annualEntries=new Map();
@@ -697,21 +792,23 @@ function renderAnnual(sub){
 }
 function renderMonthWeeks(){
   const sub=$("monthSubject").value, query=$("monthSearch").value.trim().toLowerCase();
-  const weeks=DATA.SCHEDULE_WEEKS.filter(w=>weekDates(w.num-1).some(d=>monthKey(d)===S.month));
+  const entries=scheduleEntries(),weeks=DATA.SCHEDULE_WEEKS.filter(w=>weekDates(w.num-1).some(d=>monthKey(d)===S.month));
   const cards=weeks.map((w,index)=>{
-    const dates=weekDates(w.num-1), groups=new Map();let total=0,done=0;
-    w.days.forEach((day,di)=>day.blocks.forEach((block,bi)=>{
-      const key="w"+w.num+"_d"+di+"_b"+bi;total++;if(S.done[key])done++;
+    const dates=weekDates(w.num-1), groups=new Map();
+    const weekItems=entries.filter(entry=>scheduleWeekForDate(entry.date)===w.num&&monthKey(entry.date)===S.month);
+    const total=weekItems.length,done=weekItems.filter(entry=>S.done[entry.id]).length;
+    weekItems.forEach(entry=>{
+      const {block}=entry;
       if(sub&&block.subject!==sub)return;
       if(query&&!(block.subject+" "+block.text).toLowerCase().includes(query))return;
       if(!groups.has(block.subject))groups.set(block.subject,{topics:[],done:0});
-      const g=groups.get(block.subject);g.topics.push(parseTag(block.text).txt);if(S.done[key])g.done++;
-    }));
+      const g=groups.get(block.subject);g.topics.push({text:parseTag(block.text).txt,overdue:!S.done[entry.id]&&overdueDays(entry,new Date())>0});if(S.done[entry.id])g.done++;
+    });
     if(!groups.size&&(sub||query))return "";
     const pct=total?Math.round(done/total*100):0;
     return '<details class="month-week"'+(index===0?' open':'')+'><summary><div><b>Semana '+String(w.num).padStart(2,"0")+'</b><span>'+fmt(dates[0])+' a '+fmt(dates[6])+'</span></div><span class="pill">'+done+' / '+total+' · '+pct+'%</span></summary>'
      +'<div class="month-week-body"><div class="bar"><i style="width:'+pct+'%"></i></div>'
-     +Array.from(groups,([name,g])=>'<div class="month-subject '+subClass(name)+'"><div class="row"><b>'+esc(name)+'</b><span class="small">'+g.done+' / '+g.topics.length+'</span></div><div class="small">'+g.topics.map(esc).join(" · ")+'</div></div>').join("")
+     +Array.from(groups,([name,g])=>'<div class="month-subject '+subClass(name)+'"><div class="row"><b>'+esc(name)+'</b><span class="small">'+g.done+' / '+g.topics.length+'</span></div><div class="small">'+g.topics.map(t=>esc(t.text)+(t.overdue?'<span class="tag">atrasada</span>':'')).join(" · ")+'</div></div>').join("")
      +'<button class="ghost" data-open-week="'+w.num+'">Ver dias da semana →</button></div></details>';
   }).join("");
   $("wkBody").innerHTML='<div class="head"><div class="eyebrow">Semanas do mês</div><h3>'+esc(monthLabel(S.month))+'</h3></div>'+(cards||'<div class="card muted">Nenhuma semana neste filtro.</div>');
@@ -722,6 +819,7 @@ function renderWeek(){
   if(!Number.isInteger(S.week)||S.week<1||S.week>DATA.SCHEDULE_WEEKS.length) S.week=currentWeek();
   if(!months.includes(S.month)) S.month=months.includes(now)?now:monthKey(weekDates(S.week-1)[0]);
   const sel=$("wkSel"), subject=$("monthSubject");
+  updateReorganizationButton();
   document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.classList.toggle("active",b.dataset.scheduleMode===scheduleMode));
   $("scheduleNav").style.display=scheduleMode==="subject"?"none":"";
   subject.options[0].disabled=scheduleMode==="subject";
@@ -735,30 +833,21 @@ function renderWeek(){
   }
   if(scheduleMode==="month"){renderMonthWeeks();return;}
   if(scheduleMode==="subject"){renderAnnual(subject.value);$("startIn").value=S.start;return;}
-  const sub=subject.value, query=$("monthSearch").value.trim().toLowerCase(), groups=new Map();
-  let total=0,done=0;
-  DATA.SCHEDULE_WEEKS.forEach(w=>{
-    if(scheduleMode==="week"&&w.num!==S.week)return;
-    w.days.forEach((day,di)=>{
-      if(scheduleMode==="month"&&monthKey(weekDates(w.num-1)[di])!==S.month)return;
-      const blocks=[];
-      day.blocks.forEach((block,bi)=>{
-        if(sub&&block.subject!==sub)return;
-        total++;if(S.done["w"+w.num+"_d"+di+"_b"+bi])done++;
-        if(query&&!(block.subject+" "+block.text).toLowerCase().includes(query))return;
-        blocks.push(blockHtml(w.num,di,bi,block));
-      });
-      if(scheduleMode==="week"||blocks.length){
-        const key=scheduleMode==="week"?di:day.name+" "+fmt(weekDates(w.num-1)[di]);
-        groups.set(key,{blocks,di,date:weekDates(w.num-1)[di]});
-      }
-    });
+  const sub=subject.value, query=$("monthSearch").value.trim().toLowerCase();
+  const dates=weekDates(S.week-1), entries=scheduleEntries().filter(entry=>scheduleWeekForDate(entry.date)===S.week);
+  const visibleEntries=entries.filter(entry=>!sub||entry.block.subject===sub);
+  const total=visibleEntries.length,done=visibleEntries.filter(entry=>S.done[entry.id]).length;
+  const groups=dates.map(date=>{
+    const dayIndex=(date.getDay()+6)%7;
+    const blocks=visibleEntries.filter(entry=>dateKey(entry.date)===dateKey(date)&&(!query||(entry.block.subject+" "+entry.block.text).toLowerCase().includes(query)))
+      .map(entry=>blockHtml(entry.id,entry.block,!S.done[entry.id]&&overdueDays(entry,new Date())>0));
+    return {blocks,dayIndex,date};
   });
-  const dates=weekDates(S.week-1),title=scheduleMode==="week"?"Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]):monthLabel(S.month);
+  const title="Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]);
   const pct=total?Math.round(done/total*100):0;
   $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
-   +'<div class="schedule-days">'+Array.from(groups.values(),g=>'<article class="day'+(g.di===5?' sat':g.di===6?' dom':'')+'"><div class="day-head">'+DIAS[g.di]+'<span>'+fmt(g.date)+'</span></div>'
-   +(g.blocks.length?g.blocks.join(""):'<div class="small muted">'+(g.di===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'</article>').join("")+'</div>';
+   +'<div class="schedule-days">'+groups.map(g=>'<article class="day'+(g.dayIndex===5?' sat':g.dayIndex===6?' dom':'')+'"><div class="day-head">'+DIAS[g.dayIndex]+'<span>'+fmt(g.date)+'</span></div>'
+   +(g.blocks.length?g.blocks.join(""):'<div class="small muted">'+(g.dayIndex===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'</article>').join("")+'</div>';
   $("startIn").value=S.start;
 }
 function renderDayView(){}
@@ -936,6 +1025,13 @@ function bind(){
     if (t.dataset.rv) { S.chk["rv_" + t.dataset.rv] = t.checked; save(); }
   });
   $("wkBody").addEventListener("click",e=>{const b=e.target.closest("[data-open-week]");if(!b)return;S.week=Number(b.dataset.openWeek);scheduleMode="week";save();renderWeek();$("scheduleNav").scrollIntoView({block:"start"});});
+  $("reorganizeTasks").addEventListener("click",()=>{
+    const today=new Date(),late=pendingOverdueEntries(today).filter(entry=>!isSunday(entry.date));
+    if(!late.length)return;
+    const plan=planScheduleReorganization(today,late);
+    if(plan.error){alert(plan.error);return;}
+    applyScheduleReorganization(plan,today);
+  });
   document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.addEventListener("click",()=>{
     if(b.dataset.scheduleMode==="month"&&scheduleMode==="week")S.month=monthKey(weekDates(S.week-1)[0]);
     scheduleMode=b.dataset.scheduleMode;renderWeek();
@@ -1032,9 +1128,10 @@ $("rAxis").innerHTML += Array.from(new Set(DATA.REPERTORIOS_DATA.map(r => r.axis
 if (S.dark) document.body.classList.add("dark");
 bind();
 fcFilter(false); renderRep(); renderCanais(); renderRed(); renderUnis(); clockDraw();
+runAutomaticScheduleReorganization();
 renderAll(); show("home");
 let lastLocalDay=localDayNumber(new Date());
-setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){lastLocalDay=day;renderHome();renderWeek();} }, 30000);
+setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){lastLocalDay=day;runAutomaticScheduleReorganization();renderHome();renderWeek();} }, 30000);
 </script>
 <script>
 (() => {
@@ -1044,14 +1141,16 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
     'Física':'Natureza','Química':'Natureza','Biologia':'Natureza','Matemática':'Matemática',
     'Português':'Linguagens','Literatura':'Linguagens','Artes':'Linguagens','Inglês':'Linguagens','Espanhol':'Linguagens','Redação':'Redação'};
   function weeklyPayload(){
+    const entries=scheduleEntries();
     const weeks=DATA.SCHEDULE_WEEKS.map(w=>{
       const groups=new Map();
-      w.days.forEach((d,di)=>d.blocks.forEach((b,bi)=>{
+      entries.filter(entry=>scheduleWeekForDate(entry.date)===w.num).forEach(entry=>{
+        const b=entry.block;
         const area=studyAreas[b.subject];if(!area)return;
         const topic=parseTag(b.text).txt,k=b.subject+'|'+topic;
         if(!groups.has(k))groups.set(k,{key:'sem|'+w.num+'|'+k,subject:b.subject,area,topic,keys:[]});
-        groups.get(k).keys.push('w'+w.num+'_d'+di+'_b'+bi);
-      }));
+        groups.get(k).keys.push(entry.id);
+      });
       const dates=weekDates(w.num-1);
       return {num:w.num,label:fmt(dates[0])+' a '+fmt(dates[6]),topics:Array.from(groups.values())};
     });
@@ -1396,7 +1495,7 @@ function sameCloudData(a,b){
 }
 function mergeCloudData(cloud,local){
   const merged={...cloud,...local};
-  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats"]){
+  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves"]){
     if(cloud[key]||local[key])merged[key]={...(cloud[key]||{}),...(local[key]||{})};
   }
   for(const key of ["myfc","errs","sessions","reds","qlog"]){

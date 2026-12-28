@@ -19,3 +19,12 @@ uma cópia privada na nuvem e sincronizar entre aparelhos:
 
 O site usa apenas a chave pública `publishable` do Supabase. Nunca coloque uma chave
 `secret` ou `service_role` no código ou no repositório.
+
+## Reorganização de atrasos
+
+Atividades pendentes de até 3 dias de atraso continuam na data original e recebem
+uma marcação discreta. O botão **Reorganizar pendências** permite movê-las após
+confirmação; acima de 3 dias, o site propõe a reorganização automaticamente,
+também pedindo confirmação. A redistribuição mantém a data inicial, preserva as
+conclusões, respeita o limite de 2 atividades por dia e não atribui novas tarefas
+a domingos. As atividades de domingo já existentes permanecem intactas.
