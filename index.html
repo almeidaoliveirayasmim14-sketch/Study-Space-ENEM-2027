@@ -504,6 +504,7 @@ function build(){
 function show(id){
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-"+id));
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === (id==="jogo"?"flash":id)));
+  if(id==='jogo')window.dispatchEvent(new Event('ss-refresh-week'));
   window.scrollTo(0,0);
 }
 function setTab(group, t){
@@ -878,7 +879,35 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
 <script>
 (() => {
   const frame=document.getElementById('studyGameFrame');
-  const send=()=>{if(frame?.contentWindow)frame.contentWindow.postMessage({type:'ss-game-init',dark:!!S.dark,profile:S.jogo||null},location.origin);};
+  const send=()=>{if(frame?.contentWindow)frame.contentWindow.postMessage({type:'ss-game-init',dark:!!S.dark,profile:S.jogo||null,weekly:weeklyPayload()},location.origin);};
+  const studyAreas={'História':'Humanas','Geografia':'Humanas','Filosofia':'Humanas','Sociologia':'Humanas',
+    'Física':'Natureza','Química':'Natureza','Biologia':'Natureza','Matemática':'Matemática',
+    'Português':'Linguagens','Literatura':'Linguagens','Artes':'Linguagens','Inglês':'Linguagens','Espanhol':'Linguagens','Redação':'Redação'};
+  function weeklyPayload(){
+    const weeks=DATA.SCHEDULE_WEEKS.map(w=>{
+      const groups=new Map();
+      w.days.forEach((d,di)=>d.blocks.forEach((b,bi)=>{
+        const area=studyAreas[b.subject];if(!area)return;
+        const topic=parseTag(b.text).txt,k=b.subject+'|'+topic;
+        if(!groups.has(k))groups.set(k,{key:'sem|'+w.num+'|'+k,subject:b.subject,area,topic,keys:[]});
+        groups.get(k).keys.push('w'+w.num+'_d'+di+'_b'+bi);
+      }));
+      const dates=weekDates(w.num-1);
+      return {num:w.num,label:fmt(dates[0])+' a '+fmt(dates[6]),topics:Array.from(groups.values())};
+    });
+    return {current:currentWeek(),weeks,done:S.done};
+  }
+  window.addEventListener('message',e=>{
+    if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.type!=='ss-week-complete')return;
+    if(!Array.isArray(e.data.keys)||typeof e.data.done!=='boolean')return;
+    const valid=new Set(weeklyPayload().weeks.flatMap(w=>w.topics.flatMap(t=>t.keys)));
+    e.data.keys.forEach(k=>{if(valid.has(k))S.done[k]=e.data.done;});save();
+  });
+  window.addEventListener('ss-refresh-week',send);
+  document.getElementById('startIn')?.addEventListener('change',()=>setTimeout(send,0));
+  let lastSentDay=localDayNumber(new Date());
+  setInterval(()=>{const n=localDayNumber(new Date());if(n!==lastSentDay){lastSentDay=n;send();}},30000);
+
   if(frame){frame.addEventListener('load',send);new MutationObserver(send).observe(document.body,{attributes:true,attributeFilter:['class']});}
   window.addEventListener('message',e=>{
     if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||!e.data)return;
