@@ -7,277 +7,128 @@
 <title>Study Space ENEM 2027</title>
 <style>
 :root{
-  --bg:#f7f3eb;
-  --panel:#fffdf9;
-  --soft:#f2ece1;
-  --ink:#1d1d1f;
-  --muted:#6e6e73;
-  --line:#e6dfd3;
-  --sidebar:#18181a;
-  --sideink:#f8f5ef;
-  --shadow:0 8px 26px rgba(35,30,20,.055);
+  --bg:#f7f3eb; --panel:#fffdf9; --soft:#f2ece1; --ink:#1d1d1f; --muted:#6e6e73; --line:#e6dfd3;
+  --sidebar:#18181a; --sideink:#f8f5ef; --shadow:0 8px 26px rgba(35,30,20,.055);
   --font-ios:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-
-  /* Paleta Pastel Fixa por Matéria */
-  --m-mat-bg:#ebe5ff; --m-mat-ink:#3f2e78;
-  --m-fis-bg:#dceeff; --m-fis-ink:#1e4976;
-  --m-qui-bg:#d7f5ec; --m-qui-ink:#185947;
-  --m-bio-bg:#e1f5da; --m-bio-ink:#28591c;
-  --m-port-bg:#fde2ec; --m-port-ink:#752543;
-  --m-lit-bg:#fce5d6; --m-lit-ink:#753819;
-  --m-ing-bg:#e5e8fc; --m-ing-ink:#323975;
-  --m-art-bg:#f7e2fa; --m-art-ink:#63246b;
-  --m-hist-bg:#fdf0cc; --m-hist-ink:#6b4e11;
-  --m-geo-bg:#d8f2f5; --m-geo-ink:#19545e;
-  --m-fil-bg:#efe6da; --m-fil-ink:#544431;
-  --m-soc-bg:#fce0e2; --m-soc-ink:#732428;
-  --m-red-bg:#fad9dc; --m-red-ink:#7a1f26;
-  --m-sim-bg:#e4e9f2; --m-sim-ink:#29364a;
+  --m-mat-bg:#ebe5ff; --m-mat-ink:#3f2e78; --m-fis-bg:#dceeff; --m-fis-ink:#1e4976;
+  --m-qui-bg:#d7f5ec; --m-qui-ink:#185947; --m-bio-bg:#e1f5da; --m-bio-ink:#28591c;
+  --m-port-bg:#fde2ec; --m-port-ink:#752543; --m-lit-bg:#fce5d6; --m-lit-ink:#753819;
+  --m-ing-bg:#e5e8fc; --m-ing-ink:#323975; --m-art-bg:#f7e2fa; --m-art-ink:#63246b;
+  --m-hist-bg:#fdf0cc; --m-hist-ink:#6b4e11; --m-geo-bg:#d8f2f5; --m-geo-ink:#19545e;
+  --m-fil-bg:#efe6da; --m-fil-ink:#544431; --m-soc-bg:#fce0e2; --m-soc-ink:#732428;
+  --m-red-bg:#fad9dc; --m-red-ink:#7a1f26; --m-sim-bg:#e4e9f2; --m-sim-ink:#29364a;
 }
-
 body.dark{
-  --bg:#141518;
-  --panel:#1e2025;
-  --soft:#272a30;
-  --ink:#f5f5f7;
-  --muted:#98989d;
-  --line:#32353d;
-  --sidebar:#0e0f11;
-  --sideink:#f5f5f7;
-  --shadow:0 8px 26px rgba(0,0,0,.32);
-
-  --m-mat-bg:#332b52; --m-mat-ink:#dfd7ff;
-  --m-fis-bg:#213854; --m-fis-ink:#cfe5ff;
-  --m-qui-bg:#1e453b; --m-qui-ink:#caf7ea;
-  --m-bio-bg:#26451e; --m-bio-ink:#d6f7cc;
-  --m-port-bg:#522436; --m-port-ink:#ffd6e5;
-  --m-lit-bg:#522f1e; --m-lit-ink:#ffdbc4;
-  --m-ing-bg:#292e52; --m-ing-ink:#d8dcff;
-  --m-art-bg:#4a224f; --m-art-ink:#f9d6fc;
-  --m-hist-bg:#4f3c16; --m-hist-ink:#ffedb8;
-  --m-geo-bg:#1d4247; --m-geo-ink:#cbf3f7;
-  --m-fil-bg:#3d3328; --m-fil-ink:#efe4d5;
-  --m-soc-bg:#522225; --m-soc-ink:#ffd6d8;
-  --m-red-bg:#591e23; --m-red-ink:#ffd1d5;
-  --m-sim-bg:#2b3340; --m-sim-ink:#dde6f5;
+  --bg:#141518; --panel:#1e2025; --soft:#272a30; --ink:#f5f5f7; --muted:#98989d; --line:#32353d;
+  --sidebar:#0e0f11; --sideink:#f5f5f7; --shadow:0 8px 26px rgba(0,0,0,.32);
+  --m-mat-bg:#332b52; --m-mat-ink:#dfd7ff; --m-fis-bg:#213854; --m-fis-ink:#cfe5ff;
+  --m-qui-bg:#1e453b; --m-qui-ink:#caf7ea; --m-bio-bg:#26451e; --m-bio-ink:#d6f7cc;
+  --m-port-bg:#522436; --m-port-ink:#ffd6e5; --m-lit-bg:#523221; --m-lit-ink:#ffdbc4;
+  --m-ing-bg:#292e52; --m-ing-ink:#d8dcff; --m-art-bg:#4a224f; --m-art-ink:#f9d6fc;
+  --m-hist-bg:#4f3c16; --m-hist-ink:#ffedb8; --m-geo-bg:#1d4247; --m-geo-ink:#cbf3f7;
+  --m-fil-bg:#3d3328; --m-fil-ink:#efe4d5; --m-soc-bg:#522225; --m-soc-ink:#ffd6d8;
+  --m-red-bg:#591e23; --m-red-ink:#ffd1d5; --m-sim-bg:#2b3340; --m-sim-ink:#dde6f5;
 }
-
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:400 14.5px/1.55 var(--font-ios);
-  letter-spacing:-0.01em;min-width:320px;overflow-x:hidden;
-}
-
-/* Badges de matéria consistentes */
-.sub-pill{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
-  letter-spacing:-0.01em;white-space:nowrap;
-}
-.c-mat{background:var(--m-mat-bg);color:var(--m-mat-ink)}
-.c-fis{background:var(--m-fis-bg);color:var(--m-fis-ink)}
-.c-qui{background:var(--m-qui-bg);color:var(--m-qui-ink)}
-.c-bio{background:var(--m-bio-bg);color:var(--m-bio-ink)}
-.c-port{background:var(--m-port-bg);color:var(--m-port-ink)}
-.c-lit{background:var(--m-lit-bg);color:var(--m-lit-ink)}
-.c-ing{background:var(--m-ing-bg);color:var(--m-ing-ink)}
-.c-art{background:var(--m-art-bg);color:var(--m-art-ink)}
-.c-hist{background:var(--m-hist-bg);color:var(--m-hist-ink)}
-.c-geo{background:var(--m-geo-bg);color:var(--m-geo-ink)}
-.c-fil{background:var(--m-fil-bg);color:var(--m-fil-ink)}
-.c-soc{background:var(--m-soc-bg);color:var(--m-soc-ink)}
-.c-red{background:var(--m-red-bg);color:var(--m-red-ink)}
-.c-sim{background:var(--m-sim-bg);color:var(--m-sim-ink)}
-
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14.5px/1.55 var(--font-ios);letter-spacing:-0.01em;min-width:320px;overflow-x:hidden}
+.sub-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.c-mat{background:var(--m-mat-bg);color:var(--m-mat-ink)}.c-fis{background:var(--m-fis-bg);color:var(--m-fis-ink)}
+.c-qui{background:var(--m-qui-bg);color:var(--m-qui-ink)}.c-bio{background:var(--m-bio-bg);color:var(--m-bio-ink)}
+.c-port{background:var(--m-port-bg);color:var(--m-port-ink)}.c-lit{background:var(--m-lit-bg);color:var(--m-lit-ink)}
+.c-ing{background:var(--m-ing-bg);color:var(--m-ing-ink)}.c-art{background:var(--m-art-bg);color:var(--m-art-ink)}
+.c-hist{background:var(--m-hist-bg);color:var(--m-hist-ink)}.c-geo{background:var(--m-geo-bg);color:var(--m-geo-ink)}
+.c-fil{background:var(--m-fil-bg);color:var(--m-fil-ink)}.c-soc{background:var(--m-soc-bg);color:var(--m-soc-ink)}
+.c-red{background:var(--m-red-bg);color:var(--m-red-ink)}.c-sim{background:var(--m-sim-bg);color:var(--m-sim-ink)}
 button,input,textarea,select{font-family:var(--font-ios);font-size:14px}
-button{
-  cursor:pointer;border:0;border-radius:13px;padding:10px 15px;
-  background:var(--ink);color:var(--panel);font-weight:650;
-  transition:transform .12s ease,opacity .15s ease;
-}
+button{cursor:pointer;border:0;border-radius:13px;padding:10px 15px;background:var(--ink);color:var(--panel);font-weight:650;transition:transform .12s ease}
 button:active{transform:scale(.97)}
 button.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 button.soft{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 button.danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
 body.dark button.danger{background:#4c1d1d;color:#fecaca;border-color:#7f1d1d}
-
-input,textarea,select{
-  background:var(--panel);color:var(--ink);border:1px solid var(--line);
-  border-radius:13px;padding:10px 13px;width:100%;outline:none;
-}
+input,textarea,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:10px 13px;width:100%;outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
-
-/* Layout principal */
 .app{min-height:100vh;display:grid;grid-template-columns:245px minmax(0,1fr)}
-.sidebar{
-  background:var(--sidebar);color:var(--sideink);padding:22px 14px;
-  display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto;
-}
+.sidebar{background:var(--sidebar);color:var(--sideink);padding:22px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
 .brand{font-size:19px;font-weight:800;letter-spacing:-0.03em;padding:4px 10px}
 .brand small{display:block;color:#98989d;font-size:10px;letter-spacing:1.4px;font-weight:600;margin-top:3px}
 .navlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8e8e93;padding:0 10px;margin-bottom:6px;font-weight:700}
 .nav{display:grid;gap:4px}
-.nav button{
-  background:transparent;color:#c7c7cc;text-align:left;font-weight:550;
-  padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13.5px;
-}
+.nav button{background:transparent;color:#c7c7cc;text-align:left;font-weight:550;padding:10px 12px;border-radius:12px;display:flex;align-items:center;gap:10px;font-size:13.5px}
 .nav button.active,.nav button:hover{background:rgba(255,255,255,.13);color:#fff}
 .nav button span{font-size:16px;width:20px;text-align:center}
 .sidefoot{margin-top:auto;color:#8e8e93;font-size:11.5px;padding:8px 10px;line-height:1.45}
-
 .main{padding:24px clamp(16px,3vw,42px);max-width:1460px;width:100%;margin:0 auto;min-width:0}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
 .eyebrow{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.2px;font-weight:700}
 .hello{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-0.03em;margin:2px 0}
 .top-actions{display:flex;gap:8px;flex-shrink:0}
-.iconbtn{
-  width:42px;height:42px;padding:0;background:var(--panel);color:var(--ink);
-  border:1px solid var(--line);border-radius:14px;font-size:17px;display:grid;place-items:center;
-}
-
-.view{display:none}
-.view.active{display:block;animation:fadeUp .18s ease}
+.iconbtn{width:42px;height:42px;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:17px;display:grid;place-items:center}
+.view{display:none}.view.active{display:block;animation:fadeUp .18s ease}
 @keyframes fadeUp{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
-
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
-.card{
-  background:var(--panel);border:1px solid var(--line);border-radius:22px;
-  padding:18px;box-shadow:var(--shadow);min-width:0;
-}
-.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}
-.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);min-width:0}
+.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}
 .card h3{margin:0 0 10px;font-size:16px;font-weight:750;letter-spacing:-0.02em}
-.muted{color:var(--muted)}
-.small{font-size:12.5px}
-.big{font-size:28px;font-weight:800;letter-spacing:-0.03em}
-.pill{
-  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
-  background:var(--soft);color:var(--ink);font-size:11.5px;font-weight:650;border:1px solid var(--line);
-}
+.muted{color:var(--muted)}.small{font-size:12.5px}.big{font-size:28px;font-weight:800;letter-spacing:-0.03em}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--soft);color:var(--ink);font-size:11.5px;font-weight:650;border:1px solid var(--line)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.stack{display:grid;gap:10px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.stack{display:grid;gap:10px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
 .sectionhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 18px;flex-wrap:wrap}
 .sectionhead h2{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-0.03em;margin:2px 0}
-
-/* Mini Calendário Clicável na Home (leva para Agenda) */
-.mini-cal-card{
-  cursor:pointer;transition:transform .15s ease,border-color .15s ease;
-  background:linear-gradient(135deg,var(--panel) 40%,var(--m-mat-bg) 100%);
-}
+.mini-cal-card{cursor:pointer;transition:transform .15s ease,border-color .15s ease;background:linear-gradient(135deg,var(--panel) 40%,var(--m-mat-bg) 100%)}
 .mini-cal-card:hover{transform:translateY(-2px);border-color:var(--ink)}
 .mini-days-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.mini-day-pill{
-  background:var(--panel);border:1px solid var(--line);border-radius:12px;
-  padding:8px 4px;text-align:center;font-size:11px;font-weight:700;
-}
+.mini-day-pill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;font-weight:700}
 .mini-day-pill.today{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .mini-day-pill span{display:block;font-size:14px;margin-top:2px}
-
-/* Agenda Visual Estilo Intelly (Colunas de Segunda a Domingo com blocos pastel) */
-.intelly-board{
-  display:grid;grid-template-columns:repeat(7,minmax(165px,1fr));gap:10px;
-  overflow-x:auto;padding-bottom:8px;
-}
-.intelly-col{
-  background:var(--panel);border:1px solid var(--line);border-radius:18px;
-  padding:10px;display:flex;flex-direction:column;gap:8px;min-width:165px;
-}
+.intelly-board{display:grid;grid-template-columns:repeat(7,minmax(165px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.intelly-col{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:165px}
 .intelly-col.is-today{border:2px solid var(--ink)}
-.intelly-col-head{
-  text-align:center;padding:8px 6px;border-radius:12px;background:var(--soft);
-  font-weight:750;font-size:12px;letter-spacing:-0.01em;
-}
+.intelly-col-head{text-align:center;padding:8px 6px;border-radius:12px;background:var(--soft);font-weight:750;font-size:12px}
 .intelly-col.is-today .intelly-col-head{background:var(--ink);color:var(--panel)}
-.intelly-event{
-  border-radius:14px;padding:11px;font-size:12.5px;line-height:1.4;
-  font-family:var(--font-ios);display:flex;flex-direction:column;gap:6px;
-  border:1px solid rgba(0,0,0,.06);
-}
+.intelly-event{border-radius:14px;padding:11px;font-size:12.5px;line-height:1.4;font-family:var(--font-ios);display:flex;flex-direction:column;gap:6px;border:1px solid rgba(0,0,0,.06)}
 .intelly-event label{display:flex;align-items:flex-start;gap:8px;cursor:pointer}
 .intelly-event input[type="checkbox"]{width:17px;height:17px;margin-top:2px;flex:0 0 17px;accent-color:var(--ink)}
 .intelly-event.done .ev-txt{text-decoration:line-through;opacity:.6}
-
-/* Sub-abas internas */
-.subtabs{
-  display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;
-}
+.subtabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .subtabs::-webkit-scrollbar{display:none}
-.subtabs button{
-  flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid var(--line);
-  border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;
-}
+.subtabs button{flex:0 0 auto;background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700}
 .subtabs button.active{background:var(--ink);color:var(--panel);border-color:var(--ink)}
-.subpanel{display:none}
-.subpanel.active{display:block}
-
-/* Checklist com fonte clean iOS */
-.chk-item{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:11px 12px;border-bottom:1px solid var(--line);font-family:var(--font-ios);font-size:13.5px;
-}
+.subpanel{display:none}.subpanel.active{display:block}
+.chk-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line);font-family:var(--font-ios);font-size:13.5px}
 .chk-item:last-child{border-bottom:0}
 .chk-boxes{display:flex;gap:12px;align-items:center;flex-shrink:0}
-Use o código com cuidado.
 .chk-boxes label{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:600}
 .chk-boxes input{width:17px;height:17px;accent-color:var(--ink)}
-/* Canais como Páginas/Blocos por Matéria */
-.channel-subject-page{
-border-radius:22px;padding:18px;margin-bottom:16px;border:1px solid var(--line);
-}
-.channel-subject-header{
-display:flex;align-items:center;justify-content:space-between;gap:10px;
-padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(0,0,0,.08);
-}
+.channel-subject-page{border-radius:22px;padding:18px;margin-bottom:16px;border:1px solid var(--line)}
+.channel-subject-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(0,0,0,.08)}
 .channel-subject-title{font-size:19px;font-weight:850;letter-spacing:-0.02em;margin:0}
 .channel-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
-.prof-card{
-background:var(--panel);color:var(--ink);border-radius:16px;padding:14px;
-border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-}
-.prof-name{font-size:15px;font-weight:750;letter-spacing:-0.01em}
-/* Repertórios Coloridos e Tipificados */
+.prof-card{background:var(--panel);color:var(--ink);border-radius:16px;padding:14px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.prof-name{font-size:15px;font-weight:750}
 .rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.rep-card{
-border-radius:20px;padding:16px;border:1px solid var(--line);
-display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow);
-}
-.rep-type-badge{
-display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
-font-size:11px;font-weight:800;background:rgba(255,255,255,.78);color:#1d1d1f;
-}
+.rep-card{border-radius:20px;padding:16px;border:1px solid var(--line);display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow)}
+.rep-type-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;background:rgba(255,255,255,.78);color:#1d1d1f}
 body.dark .rep-type-badge{background:rgba(0,0,0,.35);color:#f5f5f7}
-.rep-inner-box{
-background:rgba(255,255,255,.72);color:#1d1d1f;border-radius:14px;padding:11px;
-font-size:12.5px;line-height:1.5;
-}
+.rep-inner-box{background:rgba(255,255,255,.72);color:#1d1d1f;border-radius:14px;padding:11px;font-size:12.5px;line-height:1.5}
 body.dark .rep-inner-box{background:rgba(0,0,0,.28);color:#f5f5f7}
-/* Mobile-First Navigation */
 @media(max-width:950px){
 .app{display:block;min-height:100dvh}
-.sidebar{
-position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;z-index:100;
-flex-direction:row;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -8px 24px rgba(0,0,0,.22);
-overflow-x:auto;scrollbar-width:none;
-}
+.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;z-index:100;flex-direction:row;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.14);box-shadow:0 -8px 24px rgba(0,0,0,.22);overflow-x:auto;scrollbar-width:none}
 .sidebar::-webkit-scrollbar{display:none}
 .brand,.sidefoot,.navlabel{display:none!important}
 .sidebar>div{display:contents}
 .nav{display:flex;flex-direction:row;gap:4px;width:100%;justify-content:space-between}
-.nav button{
-flex:1 0 auto;min-width:62px;flex-direction:column;justify-content:center;gap:3px;
-padding:7px 6px;font-size:10.5px;border-radius:12px;text-align:center;line-height:1.1;
-}
+.nav button{flex:1 0 auto;min-width:62px;flex-direction:column;justify-content:center;gap:3px;padding:7px 6px;font-size:10.5px;border-radius:12px;text-align:center;line-height:1.1}
 .nav button span{font-size:17px;width:auto}
 .main{padding:16px 12px calc(92px + env(safe-area-inset-bottom))}
 .span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}
 input,textarea,select{font-size:16px}
 }
+</style>
 </head>
 <body>
 <div class="app">
@@ -313,7 +164,6 @@ input,textarea,select{font-size:16px}
       </div>
     </header>
 
-    <!-- INÍCIO -->
     <section class="view active" id="home">
       <div class="grid">
         <div class="card span3 c-hist">
@@ -333,7 +183,6 @@ input,textarea,select{font-size:16px}
           <div class="big" id="errorsTotal">0</div>
         </div>
 
-        <!-- Mini Calendário Clicável (Abre a Agenda Intelly) -->
         <div class="card span12 mini-cal-card" onclick="showView('schedule')">
           <div class="row">
             <div>
@@ -358,13 +207,12 @@ input,textarea,select{font-size:16px}
       </div>
     </section>
 
-    <!-- AGENDA VISUAL ESTILO INTELLY -->
     <section class="view" id="schedule">
       <div class="sectionhead">
         <div>
           <div class="eyebrow">Planejamento Visual · 44 Semanas</div>
           <h2>Agenda de Estudos</h2>
-          <div class="muted small">Visualização semanal por blocos coloridos de Segunda a Domingo (sem horários fixos, apenas suas matérias do dia).</div>
+          <div class="muted small">Visualização semanal por blocos coloridos de Segunda a Domingo.</div>
         </div>
         <div class="row" style="gap:6px">
           <label class="small muted" for="startDateInput">Início:</label>
@@ -392,133 +240,11 @@ input,textarea,select{font-size:16px}
         <button type="button" class="ghost" id="expandAllWeeks">Expandir</button>
         <button type="button" class="ghost" id="collapseAllWeeks">Recolher</button>
       </div>
-<div class="card">
-          <h3>Caderno de Evolução</h3>
-          <div id="regList" class="stack" style="margin-top:10px"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BANCO DE QUESTÕES -->
-    <section class="view" id="questions">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">Prática Direcionada</div>
-          <h2>Banco de Questões</h2>
-          <div class="muted small">Acesso direto aos bancos gratuitos para treinar por matéria e assunto.</div>
-        </div>
-      </div>
-      <div class="grid">
-        <div class="card span6" style="background:linear-gradient(135deg,var(--panel),var(--m-fis-bg))">
-          <div class="eyebrow">+80 mil questões</div>
-          <h3 style="font-size:19px;margin-top:4px">Repertório ENEM</h3>
-          <p class="muted small">Filtro oficial de questões por disciplina, assunto e banca.</p>
-          <a href="https://repertorioenem.com.br" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;margin-top:8px">Acessar banco de questões ↗</button></a>
-        </div>
-        <div class="card span6" style="background:linear-gradient(135deg,var(--panel),var(--m-bio-bg))">
-          <div class="eyebrow">100% Gratuito</div>
-          <h3 style="font-size:19px;margin-top:4px">Estude Prisma</h3>
-          <p class="muted small">Questões do ENEM e vestibulares organizadas por matéria com resolução.</p>
-          <a href="https://estudeprisma.com" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;margin-top:8px">Acessar banco de questões ↗</button></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CANAIS & ESTRATÉGIAS -->
-    <section class="view" id="canais">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">Professores Verificados</div>
-          <h2>Canais & Estratégias</h2>
-          <div class="muted small">Cada matéria em seu próprio bloco colorido, com acesso direto aos canais oficiais.</div>
-        </div>
-      </div>
-      <div class="toolbar">
-        <select id="channelSubFilter" style="max-width:250px">
-          <option value="Todas">Todas as matérias</option>
-          <option value="Matemática">Matemática</option>
-          <option value="Física">Física</option>
-          <option value="Química">Química</option>
-          <option value="Biologia">Biologia</option>
-          <option value="História, Sociologia e Filosofia">História, Sociologia e Filosofia</option>
-          <option value="Geografia">Geografia</option>
-          <option value="Português e Gramática">Português e Gramática</option>
-          <option value="Literatura">Literatura</option>
-          <option value="Redação">Redação</option>
-          <option value="Geral / Várias matérias">Geral / Várias matérias</option>
-        </select>
-      </div>
-      <div id="channelsContainer"></div>
-
-      <!-- Recursos Gratuitos Extras -->
-      <div class="card" style="margin-top:20px;background:var(--soft)">
-        <div class="row" style="cursor:pointer" onclick="const el=document.getElementById('hiddenFreeTools');el.style.display=el.style.display==='none'?'grid':'none'">
-          <div>
-            <div class="eyebrow">Materiais de Apoio</div>
-            <h3 style="margin:2px 0">Recursos Gratuitos Extras</h3>
-          </div>
-          <span class="pill">Abrir / Fechar ▾</span>
-        </div>
-        <div id="hiddenFreeTools" class="grid" style="display:none;margin-top:12px">
-          <div class="card span3"><strong>Drive de Pobre</strong><p class="muted small">Acervo gratuito de materiais.</p><a href="https://drivedepobre.com" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
-          <div class="card span3"><strong>Thaís Formagio</strong><p class="muted small">Downloads gratuitos de Geografia.</p><a href="https://profthaisformagio.com.br" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
-          <div class="card span3"><strong>Matemagicando</strong><p class="muted small">Materiais de Matemática.</p><a href="https://matemagicando.com.br" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
-          <div class="card span3"><strong>Thea Study</strong><p class="muted small">Guias e revisão inteligente.</p><a href="https://thea.study" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TIMER -->
-    <section class="view" id="timer">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">Foco Cronometrado</div>
-          <h2>Timer de Estudos</h2>
-          <div class="muted small">Ao finalizar, sua sessão vai direto para o Histórico na aba Revisão.</div>
-        </div>
-      </div>
-      <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
-        <div class="toolbar" style="justify-content:center">
-          <button type="button" class="soft" onclick="setTimerMode(50)">50 min</button>
-          <button type="button" class="soft" onclick="setTimerMode(25)">25 min</button>
-          <button type="button" class="soft" onclick="setTimerMode(10)">Pausa 10m</button>
-        </div>
-        <select id="timerSubject" style="max-width:250px;margin:8px auto">
-          <option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option>
-          <option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option>
-          <option>Português</option><option>Literatura</option><option>Redação</option><option>Revisão</option>
-        </select>
-        <div id="clockDisplay" style="font-size:64px;font-weight:800;letter-spacing:-2px;margin:12px 0;font-variant-numeric:tabular-nums">50:00</div>
-        <div class="row" style="justify-content:center;gap:8px">
-          <button type="button" id="timerStartBtn">▶ Iniciar</button>
-          <button type="button" class="ghost" id="timerPauseBtn">⏸ Pausar</button>
-          <button type="button" class="ghost" id="timerResetBtn">↺ Zerar</button>
-          <button type="button" class="soft" id="timerFinishBtn">✓ Salvar sessão</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- MINHA META (DIREITO NOTURNO) -->
-    <section class="view" id="goals">
-      <div class="sectionhead">
-        <div>
-          <div class="eyebrow">SISU · Exclusivo Direito Noturno</div>
-          <h2>Universidades-Meta</h2>
-          <div class="muted small">Notas de corte de referência (SISU 2026) — Ampla Concorrência e Cotas (apenas cursos noturnos).</div>
-        </div>
-      </div>
-      <div id="unisGrid" class="grid"></div>
-    </section>
-  </main>
-</div>
-
-<script>
 
       <div id="recoveryLogBox" class="card" style="display:none;margin-bottom:14px;border:2px solid var(--ink)"></div>
       <div id="scheduleContainer"></div>
     </section>
 
-    <!-- CHECKLIST -->
     <section class="view" id="checklist">
       <div class="sectionhead">
         <div>
@@ -541,8 +267,6 @@ input,textarea,select{font-size:16px}
       </div>
       <div id="checklistContainer" class="stack"></div>
     </section>
-
-    <!-- REVISÃO UNIFICADA (FLASHCARDS + MEUS CARTÕES + CADERNO DE ERROS + HISTÓRICO) -->
     <section class="view" id="revisao">
       <div class="sectionhead">
         <div>
@@ -598,21 +322,275 @@ input,textarea,select{font-size:16px}
             <div class="big" id="fcMasteredCount">0</div>
             <div class="muted small">cartões dominados</div>
             <div style="height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin:10px 0"><i id="fcMasteredBar" style="display:block;height:100%;background:var(--ink);width:0%"></i></div>
+            <button type="button" class="soft" style="width:100%" id="fcMarkMasteredBtn">✓ Marcar como dominado</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="rev-pessoais">
+        <div class="grid">
+          <div class="card span5">
+            <h3 id="myFcFormTitle">Criar Flashcard Pessoal</h3>
+            <div class="stack">
+              <input type="hidden" id="myFcEditId">
+              <select id="myFcSubject">
+                <option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option>
+                <option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option>
+                <option>Português</option><option>Literatura</option><option>Redação</option>
+              </select>
+              <input id="myFcTopic" placeholder="Assunto (ex.: Eletrodinâmica)">
+              <textarea id="myFcFront" placeholder="Frente: pergunta ou conceito"></textarea>
+              <textarea id="myFcBack" placeholder="Verso: resposta detalhada"></textarea>
+              <div class="row">
+                <button type="button" id="saveMyFcBtn">Salvar cartão</button>
+                <button type="button" class="ghost" id="cancelEditMyFcBtn" style="display:none">Cancelar</button>
+              </div>
+            </div>
+          </div>
+          <div class="card span7">
+            <div class="row"><h3>Meus Cartões</h3><span class="pill" id="myFcCount">0 cartões</span></div>
+            <div id="myFcList" class="stack" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="rev-erros">
+        <div class="grid">
+          <div class="card span5">
+            <h3>Registrar Erro</h3>
+            <div class="stack">
+              <select id="errSubject">
+                <option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option>
+                <option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option>
+                <option>Português</option><option>Literatura</option>
+              </select>
+              <input id="errTopic" placeholder="Assunto (ex.: Estequiometria)">
+              <select id="errReason">
+                <option>Falta de base teórica</option>
+                <option>Erro de interpretação / leitura</option>
+                <option>Erro de conta / atenção</option>
+                <option>Falta de tempo</option>
+              </select>
+              <textarea id="errNote" placeholder="O que você errou e como resolver da próxima vez..."></textarea>
+              <button type="button" id="saveErrorBtn">Salvar erro</button>
+            </div>
+          </div>
+          <div class="card span7">
+            <div class="row"><h3>Caderno de Erros</h3><span class="pill" id="errCount">0 erros</span></div>
+            <div id="errList" class="stack" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="rev-historico">
+        <div class="card">
+          <div class="row" style="margin-bottom:10px">
+            <h3>Histórico de Sessões de Estudo</h3>
+            <button type="button" class="soft" onclick="showView('timer')">+ Nova sessão no Timer</button>
+          </div>
+          <div id="sessionHistoryList" class="stack"></div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="redacao">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">✨ Laboratório Nota 1000 · Matriz INEP</div>
+          <h2>Redação ENEM</h2>
+          <div class="muted small">Competências oficiais, aulas organizadas, correção no Gemini, repertórios ilustrados e registro de evolução.</div>
+        </div>
+      </div>
+
+      <div class="subtabs" id="redTabs">
+        <button type="button" class="active" data-sub="red-comp">🎯 Competências ENEM</button>
+        <button type="button" data-sub="red-aulas">🎬 Aulas</button>
+        <button type="button" data-sub="red-correcao">🤖 Correção (Gemini)</button>
+        <button type="button" data-sub="red-repertorios">📚 Repertórios</button>
+        <button type="button" data-sub="red-registro">📝 Registro</button>
+      </div>
+
+      <div class="subpanel active" id="red-comp"><div class="stack" id="competenciasList"></div></div>
+      <div class="subpanel" id="red-aulas"><div class="stack" id="redacaoAulasList"></div></div>
+
+      <div class="subpanel" id="red-correcao">
+        <div class="card c-mat">
+          <div class="eyebrow">Fluxo Pedagógico</div>
+          <h3 style="font-size:18px;margin-top:4px">🤖 Gemini Notebook — Correção de Redações</h3>
+          <div class="stack" style="margin-top:12px">
+            <div class="rep-inner-box"><strong>1.</strong> Crie um notebook chamado <strong>Correção de Redações — ENEM</strong>.</div>
+            <div class="rep-inner-box"><strong>2.</strong> Envie sua redação como fonte (foto legível, PDF ou texto).</div>
+            <div class="rep-inner-box"><strong>3.</strong> Cole a instrução permanente abaixo:</div>
+          </div>
+          <div style="background:var(--sidebar);color:#f8f5ef;padding:15px;border-radius:15px;margin-top:12px;font-size:13px;line-height:1.6" id="geminiPromptText">Sempre corrija minhas redações seguindo a matriz oficial do ENEM. Priorize explicações pedagógicas. Não elogie genericamente. Não invente erros. Diferencie erro que reduz pontuação de sugestão de aprimoramento. Sempre explique o raciocínio por trás da avaliação e preserve minha autoria ao sugerir melhorias.</div>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="copyGeminiPrompt">📋 Copiar instrução</button>
+            <a href="https://google.com" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" class="ghost">Abrir NotebookLM ↗</button></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="subpanel" id="red-repertorios">
+        <div class="toolbar">
+          <input id="repSearchInput" placeholder="Buscar livro nacional, autor, obra ou tema..." style="max-width:280px">
+          <select id="repAxisSelect" style="max-width:210px">
+            <option value="Todos">Todos os eixos</option>
+            <option value="Educação">Educação</option>
+            <option value="Grupos Vulneráveis">Grupos Vulneráveis</option>
+            <option value="Tecnologia">Tecnologia</option>
+            <option value="Meio Ambiente">Meio Ambiente</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Cultura">Cultura</option>
+            <option value="Trabalho e Economia">Trabalho e Economia</option>
+            <option value="Segurança e Justiça">Segurança e Justiça</option>
+          </select>
+          <select id="repTypeSelect" style="max-width:190px">
+            <option value="Todos">Todos os tipos</option>
+            <option value="Livro Nacional">📖 Livro Nacional</option>
+            <option value="Sociologia">🧠 Sociologia</option>
+            <option value="Filosofia">💭 Filosofia</option>
+            <option value="Filme">🎬 Filme / Série</option>
+            <option value="Música">🎵 Música</option>
+            <option value="Arte">🎨 Arte</option>
+            <option value="Histórico">📜 Histórico / Lei</option>
+          </select>
+        </div>
+        <div id="repertoriosGrid" class="rep-grid"></div>
+      </div>
+
+      <div class="subpanel" id="red-registro">
+        <div class="grid" style="margin-bottom:14px">
+          <div class="card span4 c-port"><div class="small">Redações feitas</div><div class="big" id="regTotal">0</div></div>
+          <div class="card span4 c-hist"><div class="small">Média geral</div><div class="big" id="regAvg">—</div></div>
+          <div class="card span4 c-bio"><div class="small">Maior nota</div><div class="big" id="regMax">—</div></div>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>+ Registrar Nova Redação</h3>
+          <div class="grid" style="margin-top:10px">
+            <div class="span8"><input id="regTheme" placeholder="Tema da redação"></div>
+            <div class="span4"><input type="date" id="regDate"></div>
+            <div class="span2"><input type="number" id="regC1" min="0" max="200" step="20" placeholder="C1"></div>
+            <div class="span2"><input type="number" id="regC2" min="0" max="200" step="20" placeholder="C2"></div>
+            <div class="span2"><input type="number" id="regC3" min="0" max="200" step="20" placeholder="C3"></div>
+            <div class="span2"><input type="number" id="regC4" min="0" max="200" step="20" placeholder="C4"></div>
+            <div class="span4"><input type="number" id="regC5" min="0" max="200" step="20" placeholder="C5"></div>
+            <div class="span12"><textarea id="regNotes" placeholder="Pontos a melhorar na próxima redação..."></textarea></div>
+            <div class="span12"><button type="button" id="saveRedacaoBtn">Salvar redação</button></div>
+          </div>
+        </div>
+        <div class="card"><h3>Caderno de Evolução</h3><div id="regList" class="stack" style="margin-top:10px"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="questions">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Prática Direcionada</div>
+          <h2>Banco de Questões</h2>
+          <div class="muted small">Acesso direto aos bancos gratuitos para treinar por matéria e assunto.</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card span6" style="background:linear-gradient(135deg,var(--panel),var(--m-fis-bg))">
+          <div class="eyebrow">+80 mil questões</div>
+          <h3 style="font-size:19px;margin-top:4px">Repertório ENEM</h3>
+          <p class="muted small">Filtro oficial de questões por disciplina, assunto e banca.</p>
+          <a href="https://repertorioenem.com.br" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;margin-top:8px">Acessar banco de questões ↗</button></a>
+        </div>
+        <div class="card span6" style="background:linear-gradient(135deg,var(--panel),var(--m-bio-bg))">
+          <div class="eyebrow">100% Gratuito</div>
+          <h3 style="font-size:19px;margin-top:4px">Estude Prisma</h3>
+          <p class="muted small">Questões do ENEM e vestibulares organizadas por matéria com resolução.</p>
+          <a href="https://estudeprisma.com" target="_blank" rel="noopener" style="text-decoration:none"><button type="button" style="width:100%;margin-top:8px">Acessar banco de questões ↗</button></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="canais">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Professores Verificados</div>
+          <h2>Canais & Estratégias</h2>
+          <div class="muted small">Cada matéria em seu próprio bloco colorido, com acesso direto aos canais oficiais.</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="channelSubFilter" style="max-width:250px">
+          <option value="Todas">Todas as matérias</option>
+          <option value="Matemática">Matemática</option>
+          <option value="Física">Física</option>
+          <option value="Química">Química</option>
+          <option value="Biologia">Biologia</option>
+          <option value="História, Sociologia e Filosofia">História, Sociologia e Filosofia</option>
+          <option value="Geografia">Geografia</option>
+          <option value="Português e Gramática">Português e Gramática</option>
+          <option value="Literatura">Literatura</option>
+          <option value="Redação">Redação</option>
+          <option value="Geral / Várias matérias">Geral / Várias matérias</option>
+        </select>
+      </div>
+      <div id="channelsContainer"></div>
+
+      <div class="card" style="margin-top:20px;background:var(--soft)">
+        <div class="row" style="cursor:pointer" onclick="const el=document.getElementById('hiddenFreeTools');el.style.display=el.style.display==='none'?'grid':'none'">
+          <div><div class="eyebrow">Materiais de Apoio</div><h3 style="margin:2px 0">Recursos Gratuitos Extras</h3></div>
+          <span class="pill">Abrir / Fechar ▾</span>
+        </div>
+        <div id="hiddenFreeTools" class="grid" style="display:none;margin-top:12px">
+          <div class="card span3"><strong>Drive de Pobre</strong><p class="muted small">Acervo gratuito de materiais.</p><a href="https://drivedepobre.com" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
+          <div class="card span3"><strong>Matemagicando</strong><p class="muted small">Materiais de Matemática.</p><a href="https://matemagicando.com.br" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
+          <div class="card span3"><strong>Thea Study</strong><p class="muted small">Guias e revisão inteligente.</p><a href="https://thea.study" target="_blank" rel="noopener"><button type="button" class="soft" style="width:100%">Acessar</button></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="timer">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Foco Cronometrado</div>
+          <h2>Timer de Estudos</h2>
+          <div class="muted small">Ao finalizar, sua sessão vai direto para o Histórico na aba Revisão.</div>
+        </div>
+      </div>
+      <div class="card" style="max-width:520px;margin:0 auto;text-align:center">
+        <div class="toolbar" style="justify-content:center">
+          <button type="button" class="soft" onclick="setTimerMode(50)">50 min</button>
+          <button type="button" class="soft" onclick="setTimerMode(25)">25 min</button>
+          <button type="button" class="soft" onclick="setTimerMode(10)">Pausa 10m</button>
+        </div>
+        <select id="timerSubject" style="max-width:250px;margin:8px auto">
+          <option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option>
+          <option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option>
+          <option>Português</option><option>Literatura</option><option>Redação</option><option>Revisão</option>
+        </select>
+        <div id="clockDisplay" style="font-size:64px;font-weight:800;letter-spacing:-2px;margin:12px 0;font-variant-numeric:tabular-nums">50:00</div>
+        <div class="row" style="justify-content:center;gap:8px">
+          <button type="button" id="timerStartBtn">▶ Iniciar</button>
+          <button type="button" class="ghost" id="timerPauseBtn">⏸ Pausar</button>
+          <button type="button" class="ghost" id="timerResetBtn">↺ Zerar</button>
+          <button type="button" class="soft" id="timerFinishBtn">✓ Salvar sessão</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="goals">
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">SISU · Exclusivo Direito Noturno</div>
+          <h2>Universidades-Meta</h2>
+          <div class="muted small">Notas de corte de referência (SISU 2026) — Ampla Concorrência e Cotas (apenas cursos noturnos).</div>
+        </div>
+      </div>
+      <div id="unisGrid" class="grid"></div>
+    </section>
+  </main>
+</div>
+
+<script>
 const SUB_STYLES = {
-  "Matemática": "c-mat",
-  "Física": "c-fis",
-  "Química": "c-qui",
-  "Biologia": "c-bio",
-  "Português": "c-port",
-  "Literatura": "c-lit",
-  "Inglês": "c-ing",
-  "Artes": "c-art",
-  "História": "c-hist",
-  "Geografia": "c-geo",
-  "Filosofia": "c-fil",
-  "Sociologia": "c-soc",
-  "Redação": "c-red",
-  "Simulado": "c-sim"
+  "Matemática":"c-mat","Física":"c-fis","Química":"c-qui","Biologia":"c-bio",
+  "Português":"c-port","Literatura":"c-lit","Inglês":"c-ing","Artes":"c-art",
+  "História":"c-hist","Geografia":"c-geo","Filosofia":"c-fil","Sociologia":"c-soc",
+  "Redação":"c-red","Simulado":"c-sim"
 };
 
 function getSubClass(name) {
@@ -623,7 +601,6 @@ function getSubClass(name) {
   return "c-sim";
 }
 
-/* 1. BIBLIOTECA DE FLASHCARDS (Matriz INEP / BNCC) */
 const READY_FLASHCARDS = [
   { id:"fc_mat_1", sub:"Matemática", topic:"Aritmética e Proporção", subtopic:"Porcentagem e Juros", diff:"Fácil",
     q:"Qual a diferença prática entre aumento percentual sucessivo e juros compostos?",
@@ -715,9 +692,8 @@ const READY_FLASHCARDS = [
     exp:"Resultou em êxodo rural intenso e conflitos no campo." },
   { id:"fc_geo_2", sub:"Geografia", topic:"Climatologia", subtopic:"Massas de Ar no Brasil", diff:"Médio",
     q:"Por que a Massa Equatorial Continental (mEc) é quente e úmida, apesar de se formar no continente?",
-Use o código com cuidado.
-a:"Porque se origina sobre a Floresta Amazônica, onde a evapotranspiração da vegetação fornece enorme umidade ao ar.",
-exp:"Atua nos chamados 'rios voadores', levando chuvas para o Centro-Oeste e Sudeste." },
+    a:"Porque se origina sobre a Floresta Amazônica, onde a evapotranspiração da vegetação fornece enorme umidade ao ar.",
+    exp:"Atua nos chamados 'rios voadores', levando chuvas para o Centro-Oeste e Sudeste." },
 { id:"fc_fil_1", sub:"Filosofia", topic:"Filosofia Política", subtopic:"Contratualismo", diff:"Médio",
 q:"Como difere a visão do 'estado de natureza' entre Thomas Hobbes e Jean-Jacques Rousseau?",
 a:"Para Hobbes, o homem é o lobo do homem (guerra de todos contra todos). Para Rousseau, nasce naturalmente bom, mas é corrompido pela sociedade.",
@@ -735,840 +711,202 @@ q:"Quais são as principais marcas do Romance de 30 (Graciliano Ramos, Rachel de
 a:"Denúncia social realista, foco nas desigualdades do Nordeste (seca, latifúndio, pobreza) e linguagem crítica.",
 exp:"Obras-chave: 'Vidas Secas', 'O Quinze' e 'Capitães da Areia'." }
 ];
-/* 2. REPERTÓRIOS SOCIOCULTURAIS */
 const REPERTORIOS_DATA = [
-{ id:"rep_1", axis:"Educação", type:"📖 Livro Nacional", title:"Sobre o óbvio", author:"Darcy Ribeiro (Antropólogo e Educador brasileiro)",
-synthesis:"Darcy Ribeiro afirma que 'a crise da educação no Brasil não é uma crise; é um projeto', evidenciando que o sucateamento do ensino público mantém privilégios.",
-usage:"Temas sobre evasão escolar, desigualdade educacional, falta de investimentos públicos e acesso ao ensino superior." },
-{ id:"rep_2", axis:"Educação", type:"📖 Livro Estrangeiro", title:"Ensinando a transgredir", author:"bell hooks (Escritora e teórica)",
-synthesis:"Defende que a educação deve ser uma prática libertadora e crítica, capaz de acolher diferentes realidades sociais sem reproduzir opressões.",
-usage:"Inclusão escolar, formação cidadã, valorização docente e combate ao preconceito nas escolas." },
-{ id:"rep_3", axis:"Educação", type:"📖 Livro Nacional", title:"Pedagogia do Oprimido", author:"Paulo Freire (Educador brasileiro)",
-synthesis:"Critica a 'educação bancária' (mera memorização passiva) e propõe uma educação dialógica que desenvolve consciência crítica.",
-usage:"Analfabetismo funcional, pensamento crítico e democratização do saber." },
-{ id:"rep_4", axis:"Educação", type:"🎬 Filme Nacional", title:"Hoje Eu Quero Voltar Sozinho", author:"Daniel Ribeiro (Diretor brasileiro, 2014)",
-synthesis:"Retrata o cotidiano escolar de Leonardo, um adolescente cego que enfrenta superproteção e preconceito no ambiente estudantil.",
-usage:"Educação inclusiva, capacitismo, acessibilidade e direitos das pessoas com deficiência." },
-{ id:"rep_5", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Quarto de Despejo: Diário de uma Favelada", author:"Carolina Maria de Jesus (Escritora brasileira, 1960)",
-synthesis:"Diário real escrito por uma catadora de papel na favela do Canindé (SP), denunciando a fome, o racismo estrutural e o abandono estatal.",
-usage:"Insegurança alimentar, desigualdade social, moradia precária, invisibilidade periférica e racismo." },
-{ id:"rep_6", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Vidas Secas", author:"Graciliano Ramos (Escritor brasileiro, 1938)",
-synthesis:"Narra a trajetória da família de retirantes nordestinos, marcados pela miséria, pela seca e pela dificuldade de articular a própria voz.",
-usage:"Vulnerabilidade social, desigualdade regional, subcidadania e negligência do Estado." },
-{ id:"rep_7", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Torto Arado", author:"Itamar Vieira Junior (Escritor brasileiro, 2019)",
-synthesis:"Acompanha as irmãs Bibiana e Belonísia no sertão baiano, expondo condições análogas à escravidão e a luta pelo direito à terra.",
-usage:"Trabalho análogo à escravidão, comunidades quilombolas, reforma agrária e desigualdade no campo." },
-{ id:"rep_8", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Capitães da Areia", author:"Jorge Amado (Escritor brasileiro, 1937)",
-synthesis:"Retrata meninos abandonados nas ruas de Salvador, mostrando como a ausência de amparo empurra crianças para a marginalização.",
-usage:"Infância vulnerável, trabalho infantil, abandono de menores e desigualdade urbana." },
-{ id:"rep_9", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Ponciá Vicêncio", author:"Conceição Evaristo (Escritora brasileira, 2003)",
-synthesis:"Através do conceito de 'escrevivência', narra a memória da escravidão e os desafios de identidade da população negra pós-abolição.",
-usage:"Racismo estrutural, memória histórica, saúde mental da população negra e desigualdade de oportunidades." },
-{ id:"rep_10", axis:"Grupos Vulneráveis", type:"🧠 Sociologia", title:"Cidadanias Mutiladas", author:"Milton Santos (Geógrafo e pensador brasileiro)",
-synthesis:"Explica que no Brasil nem todos têm acesso pleno aos direitos previstos em lei, criando cidadãos de segunda classe.",
-usage:"Direitos sociais, mobilidade urbana, invisibilidade civil e desigualdade." },
-{ id:"rep_11", axis:"Grupos Vulneráveis", type:"🧠 Sociologia", title:"Estigma: Notas sobre a Manipulação da Identidade Deteriorada", author:"Erving Goffman (Sociólogo)",
-synthesis:"Analisa como a sociedade cria rótulos que desumanizam indivíduos fora de um padrão considerado 'normal'.",
-usage:"Transtornos mentais, pessoas com deficiência, população em situação de rua e etarismo." },
-{ id:"rep_12", axis:"Grupos Vulneráveis", type:"🎨 Arte Brasileira", title:"Os Retirantes / Os Operários", author:"Candido Portinari / Tarsila do Amaral",
-synthesis:"Obras modernistas que retratam o sofrimento diante da seca/fome e a diversidade étnica da classe trabalhadora invisibilizada.",
-usage:"Desigualdade social, migrações internas, direitos trabalhistas e dignidade humana." },
-{ id:"rep_13", axis:"Tecnologia", type:"🎵 Música Brasileira", title:"Pela Internet", author:"Gilberto Gil (Compositor brasileiro, 1997)",
-synthesis:"Celebra a rede mundial como ferramenta de conexão, mas já antecipa os desafios do excesso de dados.",
-usage:"Contrastar o potencial democrático da internet com exclusão digital, bolhas algorítmicas e desinformação." },
-{ id:"rep_14", axis:"Tecnologia", type:"💭 Filosofia", title:"Cibercultura", author:"Pierre Lévy (Filósofo)",
-synthesis:"Argumenta que toda tecnologia traz avanços e riscos simultâneos, exigindo educação digital.",
-usage:"Inteligência artificial, redes sociais, educação digital e impactos tecnológicos na juventude." },
-{ id:"rep_15", axis:"Tecnologia", type:"💭 Filosofia", title:"Sociedade do Cansaço", author:"Byung-Chul Han (Filósofo)",
-synthesis:"Analisa como a hiperconectividade e a pressão por desempenho geram autoexploração, ansiedade e esgotamento (burnout).",
-usage:"Saúde mental, uso excessivo de telas, cultura da produtividade e precarização digital." },
-{ id:"rep_16", axis:"Tecnologia", type:"📖 Livro Estrangeiro", title:"Ensaio sobre a Cegueira", author:"José Saramago (Escritor)",
-synthesis:"Alegoria sobre uma epidemia de cegueira branca que revela a perda de empatia em meio ao caos informacional.",
-usage:"Fake news, manipulação algorítmica, cyberbullying e apatia social." },
-{ id:"rep_17", axis:"Meio Ambiente", type:"📖 Livro Nacional", title:"Ideias para Adiar o Fim do Mundo", author:"Ailton Krenak (Líder indígena e escritor brasileiro)",
-synthesis:"Critica a desconexão da humanidade utilitarista em relação à natureza, defendendo a cosmovisão indígena de respeito à Terra.",
-usage:"Crise climática, desmatamento, direitos dos povos originários e sustentabilidade." },
-{ id:"rep_18", axis:"Meio Ambiente", type:"📜 Histórico / Lei", title:"Desastres de Mariana (2015) e Brumadinho (2019)", author:"História Contemporânea do Brasil",
-synthesis:"Rompimentos de barragens de rejeitos em Minas Gerais que evidenciaram falhas graves de fiscalização ambiental.",
-usage:"Negligência corporativa e estatal, justiça ambiental, mineração predatória e preservação hídrica." },
-{ id:"rep_19", axis:"Meio Ambiente", type:"🎬 Filme / Série", title:"Wall-E / O Lorax", author:"Andrew Stanton (2008) / Chris Renaud (2012)",
-synthesis:"Retratam futuros distópicos marcados pelo consumismo desenfreado, acúmulo de lixo e desmatamento.",
-usage:"Consumismo, descarte irregular de resíduos, obsolescência programada e educação ambiental." },
-{ id:"rep_20", axis:"Saúde", type:"📜 Histórico / Lei", title:"Revolta da Vacina (Rio de Janeiro, 1904)", author:"História do Brasil (República Velha)",
-synthesis:"Levante popular contra a vacinação obrigatória imposta de forma autoritária e sem esclarecimento à população.",
-usage:"Queda na cobertura vacinal, negacionismo científico e importância da comunicação pública em saúde." },
-{ id:"rep_21", axis:"Saúde", type:"🎵 Música Brasileira", title:"Paciência", author:"Lenine (Compositor brasileiro, 1999)",
-synthesis:"Questiona a aceleração frenética da vida moderna e o adoecimento físico e psíquico decorrente dessa rotina.",
-usage:"Ansiedade, esgotamento profissional, qualidade de vida urbana e saúde preventiva." },
-{ id:"rep_22", axis:"Saúde", type:"🎬 Filme Nacional", title:"Bicho de Sete Cabeças", author:"Laís Bodanzky (Diretora brasileira, 2000)",
-synthesis:"Denuncia os abusos dos manicômios no Brasil e impulsionou a Luta Antimanicomial.",
-usage:"Saúde mental, estigma contra transtornos psíquicos, políticas públicas do SUS e direitos humanos." },
-{ id:"rep_23", axis:"Cultura", type:"🎵 Música Brasileira", title:"Cálice", author:"Chico Buarque e Gilberto Gil (1973)",
-synthesis:"Usa o jogo de palavras entre 'cálice' e 'cale-se' para driblar a censura da Ditadura Militar.",
-usage:"Liberdade de expressão, censura, valorização da cultura nacional e memória democrática." },
-{ id:"rep_24", axis:"Cultura", type:"🧠 Sociologia", title:"Capital Cultural", author:"Pierre Bourdieu (Sociólogo)",
-synthesis:"Explica como o acesso a livros, museus e bens culturais é herdado de forma desigual entre as classes sociais.",
-usage:"Democratização do cinema, acesso a museus, leitura no Brasil e desigualdade educacional." },
-{ id:"rep_25", axis:"Cultura", type:"💭 Filosofia", title:"Indústria Cultural", author:"Theodor Adorno e Max Horkheimer (Escola de Frankfurt)",
-synthesis:"Critica a transformação da arte e da cultura em mercadorias padronizadas voltadas apenas ao lucro.",
-usage:"Homogeneização cultural, espetacularização da mídia e perda da diversidade regional." },
-{ id:"rep_26", axis:"Trabalho e Economia", type:"📖 Livro Nacional", title:"O Cortiço", author:"Aluísio Azevedo (Escritor brasileiro, 1890)",
-synthesis:"Romance naturalista que mostra como a exploração do trabalho e moradias insalubres degradam os trabalhadores urbanos.",
-usage:"Precarização trabalhista, déficit habitacional e desigualdade urbana." },
-{ id:"rep_27", axis:"Segurança e Justiça", type:"📜 Histórico / Lei", title:"Constituição Federal de 1988 (Art. 5º e Art. 6º)", author:"Assembleia Nacional Constituinte (Brasil)",
-synthesis:"Assegura a igualdade perante a lei (Art. 5º) e garante direitos sociais como educação, saúde, trabalho, moradia e segurança (Art. 6º).",
-usage:"Contrastar a garantia constitucional com a realidade de omissão do Estado em qualquer eixo temático." }
+  { id:"rep_1", axis:"Educação", type:"📖 Livro Nacional", title:"Sobre o óbvio", author:"Darcy Ribeiro (Antropólogo e Educador brasileiro)",
+    synthesis:"Afirma que 'a crise da educação no Brasil não é uma crise; é um projeto', evidenciando que o sucateamento do ensino público mantém privilégios.",
+    usage:"Evasão escolar, desigualdade educacional, falta de investimentos públicos e acesso ao ensino superior." },
+  { id:"rep_2", axis:"Educação", type:"📖 Livro Nacional", title:"Pedagogia do Oprimido", author:"Paulo Freire (Educador brasileiro)",
+    synthesis:"Critica a 'educação bancária' (mera memorização passiva) e propõe uma educação dialógica que desenvolve consciência crítica.",
+    usage:"Analfabetismo funcional, pensamento crítico e democratização do saber." },
+  { id:"rep_3", axis:"Educação", type:"📖 Livro Estrangeiro", title:"Ensinando a transgredir", author:"bell hooks (Escritora e teórica)",
+    synthesis:"Defende que a educação deve ser uma prática libertadora e crítica, capaz de acolher diferentes realidades sociais.",
+    usage:"Inclusão escolar, formação cidadã, valorização docente e combate ao preconceito." },
+  { id:"rep_4", axis:"Educação", type:"🎬 Filme", title:"Hoje Eu Quero Voltar Sozinho", author:"Daniel Ribeiro (Diretor brasileiro, 2014)",
+    synthesis:"Retrata o cotidiano escolar de Leonardo, adolescente cego que enfrenta superproteção e preconceito.",
+    usage:"Educação inclusiva, capacitismo, acessibilidade e direitos das pessoas com deficiência." },
+  { id:"rep_5", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Quarto de Despejo: Diário de uma Favelada", author:"Carolina Maria de Jesus (Escritora brasileira, 1960)",
+    synthesis:"Diário real escrito por uma catadora de papel na favela do Canindé (SP), denunciando a fome, o racismo estrutural e o abandono estatal.",
+    usage:"Insegurança alimentar, desigualdade social, moradia precária, invisibilidade periférica e racismo." },
+  { id:"rep_6", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Vidas Secas", author:"Graciliano Ramos (Escritor brasileiro, 1938)",
+    synthesis:"Narra a trajetória de retirantes nordestinos marcados pela miséria, pela seca e pela dificuldade de articular a própria voz.",
+    usage:"Vulnerabilidade social, desigualdade regional, subcidadania e negligência do Estado." },
+  { id:"rep_7", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Torto Arado", author:"Itamar Vieira Junior (Escritor brasileiro, 2019)",
+    synthesis:"Acompanha as irmãs Bibiana e Belonísia no sertão baiano, expondo condições análogas à escravidão e a luta pela terra.",
+    usage:"Trabalho análogo à escravidão, comunidades quilombolas, reforma agrária e desigualdade no campo." },
+  { id:"rep_8", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Capitães da Areia", author:"Jorge Amado (Escritor brasileiro, 1937)",
+    synthesis:"Retrata meninos abandonados nas ruas de Salvador, mostrando como a ausência de amparo empurra crianças para a marginalização.",
+    usage:"Infância vulnerável, trabalho infantil, abandono de menores e desigualdade urbana." },
+  { id:"rep_9", axis:"Grupos Vulneráveis", type:"📖 Livro Nacional", title:"Ponciá Vicêncio", author:"Conceição Evaristo (Escritora brasileira, 2003)",
+    synthesis:"Através da 'escrevivência', narra a memória da escravidão e os desafios de identidade da população negra pós-abolição.",
+    usage:"Racismo estrutural, memória histórica, saúde mental da população negra e desigualdade." },
+  { id:"rep_10", axis:"Grupos Vulneráveis", type:"🧠 Sociologia", title:"Cidadanias Mutiladas", author:"Milton Santos (Geógrafo brasileiro)",
+    synthesis:"Explica que no Brasil nem todos têm acesso pleno aos direitos previstos em lei, criando cidadãos de segunda classe.",
+    usage:"Direitos sociais, mobilidade urbana, invisibilidade civil e desigualdade." },
+  { id:"rep_11", axis:"Grupos Vulneráveis", type:"🧠 Sociologia", title:"Estigma", author:"Erving Goffman (Sociólogo)",
+    synthesis:"Analisa como a sociedade cria rótulos que desumanizam indivíduos fora de um padrão considerado 'normal'.",
+    usage:"Transtornos mentais, pessoas com deficiência, população em situação de rua e etarismo." },
+  { id:"rep_12", axis:"Grupos Vulneráveis", type:"🎨 Arte", title:"Os Retirantes / Os Operários", author:"Candido Portinari / Tarsila do Amaral",
+    synthesis:"Obras modernistas brasileiras que retratam o sofrimento diante da seca/fome e a diversidade da classe trabalhadora invisibilizada.",
+    usage:"Desigualdade social, migrações internas, direitos trabalhistas e dignidade humana." },
+  { id:"rep_13", axis:"Tecnologia", type:"🎵 Música", title:"Pela Internet", author:"Gilberto Gil (Compositor brasileiro, 1997)",
+    synthesis:"Celebra a rede mundial como ferramenta de conexão, mas já antecipa os desafios do excesso de dados.",
+    usage:"Contrastar o potencial democrático da internet com exclusão digital, bolhas algorítmicas e desinformação." },
+  { id:"rep_14", axis:"Tecnologia", type:"💭 Filosofia", title:"Sociedade do Cansaço", author:"Byung-Chul Han (Filósofo)",
+    synthesis:"Analisa como a hiperconectividade e a pressão por desempenho geram autoexploração, ansiedade e esgotamento (burnout).",
+    usage:"Saúde mental, uso excessivo de telas, cultura da produtividade e precarização digital." },
+  { id:"rep_15", axis:"Tecnologia", type:"💭 Filosofia", title:"Cibercultura", author:"Pierre Lévy (Filósofo)",
+    synthesis:"Argumenta que toda tecnologia traz avanços e riscos simultâneos, exigindo educação digital.",
+    usage:"Inteligência artificial, redes sociais, educação digital e impactos tecnológicos na juventude." },
+  { id:"rep_16", axis:"Meio Ambiente", type:"📖 Livro Nacional", title:"Ideias para Adiar o Fim do Mundo", author:"Ailton Krenak (Líder indígena e escritor brasileiro)",
+    synthesis:"Critica a desconexão da humanidade utilitarista em relação à natureza, defendendo a cosmovisão indígena de respeito à Terra.",
+    usage:"Crise climática, desmatamento, direitos dos povos originários e sustentabilidade." },
+  { id:"rep_17", axis:"Meio Ambiente", type:"📜 Histórico / Lei", title:"Desastres de Mariana (2015) e Brumadinho (2019)", author:"História Contemporânea do Brasil",
+    synthesis:"Rompimentos de barragens de rejeitos em Minas Gerais que evidenciaram falhas graves de fiscalização ambiental.",
+    usage:"Negligência corporativa e estatal, justiça ambiental, mineração predatória e preservação hídrica." },
+  { id:"rep_18", axis:"Meio Ambiente", type:"🎬 Filme", title:"Wall-E / O Lorax", author:"Andrew Stanton (2008) / Chris Renaud (2012)",
+    synthesis:"Retratam futuros distópicos marcados pelo consumismo desenfreado, acúmulo de lixo e desmatamento.",
+    usage:"Consumismo, descarte irregular de resíduos, obsolescência programada e educação ambiental." },
+  { id:"rep_19", axis:"Saúde", type:"📜 Histórico / Lei", title:"Revolta da Vacina (1904)", author:"História do Brasil (República Velha)",
+    synthesis:"Levante popular contra a vacinação obrigatória imposta de forma autoritária e sem esclarecimento à população.",
+    usage:"Queda na cobertura vacinal, negacionismo científico e comunicação pública em saúde." },
+  { id:"rep_20", axis:"Saúde", type:"🎵 Música", title:"Paciência", author:"Lenine (Compositor brasileiro, 1999)",
+    synthesis:"Questiona a aceleração frenética da vida moderna e o adoecimento físico e psíquico decorrente dessa rotina.",
+    usage:"Ansiedade, esgotamento profissional, qualidade de vida urbana e saúde preventiva." },
+  { id:"rep_21", axis:"Saúde", type:"🎬 Filme", title:"Bicho de Sete Cabeças", author:"Laís Bodanzky (Diretora brasileira, 2000)",
+    synthesis:"Denuncia os abusos dos manicômios no Brasil e impulsionou a Luta Antimanicomial.",
+    usage:"Saúde mental, estigma contra transtornos psíquicos, políticas públicas do SUS e direitos humanos." },
+  { id:"rep_22", axis:"Cultura", type:"🎵 Música", title:"Cálice", author:"Chico Buarque e Gilberto Gil (1973)",
+    synthesis:"Usa o jogo de palavras entre 'cálice' e 'cale-se' para driblar a censura da Ditadura Militar.",
+    usage:"Liberdade de expressão, censura, valorização da cultura nacional e memória democrática." },
+  { id:"rep_23", axis:"Cultura", type:"🧠 Sociologia", title:"Capital Cultural", author:"Pierre Bourdieu (Sociólogo)",
+    synthesis:"Explica como o acesso a livros, museus e bens culturais é herdado de forma desigual entre as classes sociais.",
+    usage:"Democratização do cinema, acesso a museus, leitura no Brasil e desigualdade educacional." },
+  { id:"rep_24", axis:"Cultura", type:"💭 Filosofia", title:"Indústria Cultural", author:"Theodor Adorno e Max Horkheimer (Escola de Frankfurt)",
+    synthesis:"Critica a transformação da arte e da cultura em mercadorias padronizadas voltadas apenas ao lucro.",
+    usage:"Homogeneização cultural, espetacularização da mídia e perda da diversidade regional." },
+  { id:"rep_25", axis:"Trabalho e Economia", type:"📖 Livro Nacional", title:"O Cortiço", author:"Aluísio Azevedo (Escritor brasileiro, 1890)",
+    synthesis:"Romance naturalista que mostra como a exploração do trabalho e moradias insalubres degradam os trabalhadores urbanos.",
+    usage:"Precarização trabalhista, déficit habitacional e desigualdade urbana." },
+  { id:"rep_26", axis:"Segurança e Justiça", type:"📜 Histórico / Lei", title:"Constituição Federal de 1988 (Art. 5º e Art. 6º)", author:"Assembleia Nacional Constituinte (Brasil)",
+    synthesis:"Assegura a igualdade perante a lei (Art. 5º) e garante direitos sociais como educação, saúde, trabalho, moradia e segurança (Art. 6º).",
+    usage:"Contrastar a garantia constitucional com a realidade de omissão do Estado em qualquer eixo temático." }
 ];
-/* 3. COMPETÊNCIAS OFICIAIS DO ENEM */
 const COMPETENCIAS_ENEM = [
-{ num:"Competência 1", title:"Domínio da norma padrão da língua portuguesa", pts:"0 a 200 pts",
-desc:"Avalia a estrutura sintática (períodos completos, sem truncamentos) e desvios gramaticais (ortografia, acentuação, crase, regência, concordância e pontuação).",
-tip:"Evite períodos longos demais (acima de 3 linhas sem ponto final) e revise crase, vírgula e concordância verbal." },
-{ num:"Competência 2", title:"Compreender a proposta e aplicar áreas do conhecimento", pts:"0 a 200 pts",
-desc:"Exige atender ao tema completo (sem tangenciar), manter a estrutura dissertativo-argumentativa e usar repertório sociocultural legitimado, pertinente e produtivo.",
-tip:"Garanta que todas as palavras-chave da frase temática apareçam na introdução e conecte o repertório à tese." },
-{ num:"Competência 3", title:"Selecionar, relacionar, organizar e interpretar informações", pts:"0 a 200 pts",
-desc:"Avalia o Projeto de Texto: coerência entre tese, argumentos (D1 e D2) e conclusão, além do aprofundamento explicativo.",
-tip:"Use a estrutura: Tópico Frasal → Repertório → Aprofundamento crítico → Fechamento do parágrafo." },
-{ num:"Competência 4", title:"Demonstrar conhecimento dos mecanismos linguísticos de coesão", pts:"0 a 200 pts",
-desc:"Avalia o uso de conectivos interparágrafos e intraparágrafos, além da substituição lexical para evitar repetição excessiva.",
-tip:"Inicie D1 com 'Sob esse viés,', D2 com 'Ademais,' e Conclusão com 'Portanto,'. Use sinônimos para as palavras do tema." },
-{ num:"Competência 5", title:"Elaborar proposta de intervenção respeitando os direitos humanos", pts:"0 a 200 pts",
-desc:"Exige 5 elementos obrigatórios e articulados ao problema: 1. Agente, 2. Ação, 3. Meio/Modo, 4. Detalhamento e 5. Finalidade.",
-tip:"Sempre responda às 5 perguntas na conclusão e garanta que a proposta resolva os problemas discutidos no D1 e D2." }
+  { num:"Competência 1", title:"Domínio da norma padrão da língua portuguesa", pts:"0 a 200 pts",
+    desc:"Avalia a estrutura sintática (períodos completos, sem truncamentos) e desvios gramaticais (ortografia, acentuação, crase, regência, concordância e pontuação).",
+    tip:"Evite períodos longos demais (acima de 3 linhas sem ponto final) e revise crase, vírgula e concordância verbal." },
+  { num:"Competência 2", title:"Compreender a proposta e aplicar áreas do conhecimento", pts:"0 a 200 pts",
+    desc:"Exige atender ao tema completo (sem tangenciar), manter a estrutura dissertativo-argumentativa e usar repertório sociocultural legitimado, pertinente e produtivo.",
+    tip:"Garanta que todas as palavras-chave da frase temática apareçam na introdução e conecte o repertório à tese." },
+  { num:"Competência 3", title:"Selecionar, relacionar, organizar e interpretar informações", pts:"0 a 200 pts",
+    desc:"Avalia o Projeto de Texto: coerência entre tese, argumentos (D1 e D2) e conclusão, além do aprofundamento explicativo.",
+    tip:"Use a estrutura: Tópico Frasal -> Repertório -> Aprofundamento crítico -> Fechamento do parágrafo." },
+  { num:"Competência 4", title:"Demonstrar conhecimento dos mecanismos linguísticos de coesão", pts:"0 a 200 pts",
+    desc:"Avalia o uso de conectivos interparágrafos e intraparágrafos, além da substituição lexical para evitar repetição excessiva.",
+    tip:"Inicie D1 com 'Sob esse viés,', D2 com 'Ademais,' e Conclusão com 'Portanto,'. Use sinônimos para as palavras do tema." },
+  { num:"Competência 5", title:"Elaborar proposta de intervenção respeitando os direitos humanos", pts:"0 a 200 pts",
+    desc:"Exige 5 elementos obrigatórios e articulados ao problema: 1. Agente, 2. Ação, 3. Meio/Modo, 4. Detalhamento e 5. Finalidade.",
+    tip:"Sempre responda às 5 perguntas na conclusão e garanta que a proposta resolva os problemas discutidos no D1 e D2." }
 ];
-/* 4. AULAS DE REDAÇÃO ORGANIZADAS */
-const REDACAO_AULAS = [
-{ group:"🍚 Feijão com arroz da gramática", color:"c-port", items:[
-{ title:"C4 — Melhores conectivos para redação", prof:"Luma e Ponto", url:"youtube.com" },
-{ title:"C1 — Gramática na prática para redação", prof:"Fernanda Pessoa", url:"youtube.com" },
-{ title:"C1 — Aula básica e simples de crase", prof:"Toda Matéria", url:"youtube.com" }
-]},
-{ group:"🆘 Começando do zero", color:"c-red", items:[
-{ title:"Modelo base para entender a estrutura", prof:"Sarah · Método Questiona", url:"youtube.com" },
-{ title:"Redação por partes (passo a passo)", prof:"Luma e Ponto", url:"youtube.com" }
-]},
-{ group:"🎯 Interpretação de temas", color:"c-hist", items:[
-{ title:"C2 — Como interpretar qualquer tema", prof:"Fernanda Pessoa", url:"youtube.com" },
-{ title:"C2 — Como entender temas diferentes", prof:"Luma e Ponto", url:"youtube.com" }
-]},
-{ group:"🧠 Argumentação e C3", color:"c-mat", items:[
-{ title:"Estrutura base de desenvolvimento", prof:"Milla Borges", url:"youtube.com" },
-{ title:"Projeto de texto nota 1000", prof:"Luma e Ponto", url:"youtube.com" }
-]},
-{ group:"📚 Repertórios por eixo", color:"c-bio", items:[
-{ title:"Repertórios — Eixo Educação", prof:"Milla Borges", url:"youtube.com" },
-{ title:"Repertórios — Eixo Meio Ambiente", prof:"Milla Borges", url:"youtube.com" },
-{ title:"Repertórios — Eixo Tecnologia", prof:"Milla Borges", url:"youtube.com" },
-{ title:"Repertórios por eixo temático", prof:"Luma e Ponto", url:"youtube.com" },
-{ title:"Instagram @profmillaborges", prof:"Milla Borges", url:"instagram.com" }
-]},
-{ group:"🛠️ Conclusão e C5", color:"c-fis", items:[
-{ title:"Estrutura completa da conclusão (C5)", prof:"Professor Noslen", url:"youtube.com" },
-{ title:"Tudo sobre a conclusão nota 1000", prof:"Luma e Ponto", url:"youtube.com" }
-]}
-];
-/* 5. CANAIS DO YOUTUBE POR MATÉRIA */
-const YOUTUBE_CHANNELS = [
-{ subject:"Matemática", color:"c-mat", channels:[
-{ name:"Mestres da Matemática", url:"youtube.com" },
-{ name:"Prof. Ferretto", url:"youtube.com" },
-{ name:"Prof. Gabs", url:"youtube.com" }
-]},
-{ subject:"Física", color:"c-fis", channels:[
-{ name:"Mestres da Matemática", url:"youtube.com" },
-{ name:"Boaro", url:"youtube.com" },
-{ name:"Fisiquei", url:"youtube.com" },
-{ name:"Ricci", url:"youtube.com" },
-{ name:"Prof. Gabs", url:"youtube.com" },
-{ name:"Felipe Guisoli (Universo Narrado)", url:"youtube.com" }
-]},
-{ subject:"Química", color:"c-qui", channels:[
-{ name:"Marcelão da Química", url:"youtube.com" },
-{ name:"Química do Monstro", url:"youtube.com" },
-{ name:"Café com Química (Michel)", url:"youtube.com" }
-]},
-{ subject:"Biologia", color:"c-bio", channels:[
-{ name:"Guilherme Goulart (Gui Goulart)", url:"youtube.com" },
-{ name:"Samuel Cunha", url:"youtube.com" }
-]},
-{ subject:"História, Sociologia e Filosofia", color:"c-hist", channels:[
-{ name:"Pedro Rennó (Parabólica)", url:"youtube.com" },
-{ name:"História Online", url:"youtube.com" },
-{ name:"Débora Aladim", url:"youtube.com" }
-]},
-{ subject:"Geografia", color:"c-geo", channels:[
-{ name:"Thaís Formagio", url:"youtube.com" },
-{ name:"Ricardo Marcílio", url:"youtube.com" }
-]},
-{ subject:"Português e Gramática", color:"c-port", channels:[
-{ name:"Português com Letícia", url:"youtube.com" },
-{ name:"Professor Noslen", url:"youtube.com" },
-{ name:"Canal do Estratégia (Playlist do Zero ao Topo)", url:"youtube.com" }
-]},
-{ subject:"Literatura", color:"c-lit", channels:[
-{ name:"Alencar", url:"youtube.com" }
-]},
-{ subject:"Redação", color:"c-red", channels:[
-{ name:"Bella Nazar", url:"youtube.com" }
-]},
-{ subject:"Geral / Várias matérias", color:"c-soc", channels:[
-{ name:"Pedro Assaad", url:"youtube.com" }
-]}
-];
-/* 6. UNIVERSIDADES FEDERAIS / PÚBLICAS — EXCLUSIVO DIREITO NOTURNO (SISU 2026) */
+
 const UNIVERSITIES_NOTURNO = [
-{ uni:"UFC — Universidade Federal do Ceará", campus:"Fortaleza (CE) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"758,40", cotas:"LB_EP: 746,06 · LI_EP: 751,20", note:"Peso maior em Linguagens, Ciências Humanas e Redação." },
-{ uni:"UFPE — Universidade Federal de Pernambuco", campus:"Recife (PE) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"754,90", cotas:"LB_EP: 728,45 · LI_EP: 739,10", note:"Faculdade de Direito do Recife (FDR) — turno noturno tradicional." },
-{ uni:"UFPB — Universidade Federal da Paraíba", campus:"João Pessoa (PB) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"736,80", cotas:"LB_EP: 713,54 · LI_EP: 722,90", note:"Oferta regular de vagas noturnas no Campus I (Castelo Branco)." },
-{ uni:"UFRN — Universidade Federal do Rio Grande do Norte", campus:"Natal (RN) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"732,15", cotas:"LB_EP: 695,82 · LI_EP: 711,40", note:"Turno noturno no Centro de Ciências Sociais Aplicadas (CCSA)." },
-{ uni:"UESC — Universidade Estadual de Santa Cruz", campus:"Ilhéus (BA) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"718,50", cotas:"LB_EP: 693,61 · Escola Pública: 702,30", note:"Universidade pública estadual na Bahia com oferta regular noturna." },
-{ uni:"UFPR — Universidade Federal do Paraná", campus:"Curitiba (PR) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"772,30", cotas:"LB_EP: 756,10 · LI_EP: 763,80", note:"Uma das notas mais competitivas do país no turno noturno." },
-{ uni:"UFSC — Universidade Federal de Santa Catarina", campus:"Florianópolis (SC) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"764,20", cotas:"LB_EP: 732,46 · LI_EP: 748,90", note:"Curso noturno no Centro de Ciências Jurídicas (CCJ)." },
-{ uni:"UFMG — Universidade Federal de Minas Gerais", campus:"Belo Horizonte (MG) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
-ampla:"776,50", cotas:"LB_EP: 741,20 · LI_EP: 755,80", note:"Faculdade de Direito da UFMG — turno noturno." }
+  { uni:"UFC — Universidade Federal do Ceará", campus:"Fortaleza (CE) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"758,40", cotas:"LB_EP: 746,06 · LI_EP: 751,20", note:"Peso maior em Linguagens, Ciências Humanas e Redação." },
+  { uni:"UFPE — Universidade Federal de Pernambuco", campus:"Recife (PE) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"754,90", cotas:"LB_EP: 728,45 · LI_EP: 739,10", note:"Faculdade de Direito do Recife (FDR) — turno noturno tradicional." },
+  { uni:"UFPB — Universidade Federal da Paraíba", campus:"João Pessoa (PB) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"736,80", cotas:"LB_EP: 713,54 · LI_EP: 722,90", note:"Oferta regular de vagas noturnas no Campus I (Castelo Branco)." },
+  { uni:"UFRN — Universidade Federal do Rio Grande do Norte", campus:"Natal (RN) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"732,15", cotas:"LB_EP: 695,82 · LI_EP: 711,40", note:"Turno noturno no Centro de Ciências Sociais Aplicadas (CCSA)." },
+  { uni:"UESC — Universidade Estadual de Santa Cruz", campus:"Ilhéus (BA) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"718,50", cotas:"LB_EP: 693,61 · Escola Pública: 702,30", note:"Universidade pública estadual na Bahia com oferta regular noturna." },
+  { uni:"UFPR — Universidade Federal do Paraná", campus:"Curitiba (PR) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"772,30", cotas:"LB_EP: 756,10 · LI_EP: 763,80", note:"Uma das notas mais competitivas do país no turno noturno." },
+  { uni:"UFSC — Universidade Federal de Santa Catarina", campus:"Florianópolis (SC) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"764,20", cotas:"LB_EP: 732,46 · LI_EP: 748,90", note:"Curso noturno no Centro de Ciências Jurídicas (CCJ)." },
+  { uni:"UFMG — Universidade Federal de Minas Gerais", campus:"Belo Horizonte (MG) · Direito Noturno", year:"SISU 2026 (Referência Oficial)",
+    ampla:"776,50", cotas:"LB_EP: 741,20 · LI_EP: 755,80", note:"Faculdade de Direito da UFMG — turno noturno." }
 ];
-/* ==========================================================================
-MOTOR INTERATIVO STUDY SPACE ENEM 2027
-========================================================================== */
-const STORE_KEY = "studyspace_enem2027_v2";
-let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
-dark: false,
-startDate: "2027-01-04",
-doneBlocks: {},
-checklist: {},
-masteredFc: {},
-myFlashcards: [],
-errors: [],
-sessions: [],
-redacoes: []
-};
-function saveState() {
-localStorage.setItem(STORE_KEY, JSON.stringify(state));
-updateHomeStats();
-}
-function updateGreeting() {
-const h = new Date().getHours();
-const el = document.getElementById("greeting");
-if (!el) return;
-if (h >= 5 && h < 12) el.textContent = "Bom dia.";
-else if (h >= 12 && h < 18) el.textContent = "Boa tarde.";
-else el.textContent = "Boa noite.";
-}
-function showView(viewId) {
-document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-document.querySelectorAll("#mainNav button").forEach(b => {
-b.classList.toggle("active", b.dataset.view === viewId);
-});
-const target = document.getElementById(viewId);
-if (target) target.classList.add("active");
-window.scrollTo({ top: 0, behavior: "smooth" });
-}
-document.querySelectorAll("#mainNav button").forEach(btn => {
-btn.addEventListener("click", () => showView(btn.dataset.view));
-});
-function bindSubtabs(navId) {
-const nav = document.getElementById(navId);
-if (!nav) return;
-nav.querySelectorAll("button").forEach(btn => {
-btn.addEventListener("click", () => {
-nav.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-const parent = nav.parentElement;
-parent.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
-const sub = document.getElementById(btn.dataset.sub);
-if (sub) sub.classList.add("active");
-});
-});
-}
-bindSubtabs("revTabs");
-bindSubtabs("redTabs");
-const themeBtn = document.getElementById("themeBtn");
-if (state.dark) document.body.classList.add("dark");
-themeBtn?.addEventListener("click", () => {
-state.dark = !state.dark;
-document.body.classList.toggle("dark", state.dark);
-saveState();
-});
-document.getElementById("backupBtn")?.addEventListener("click", () => {
-const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-const a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = study-space-enem2027-backup-${new Date().toISOString().slice(0,10)}.json;
-a.click();
-});
-/* AGENDA VISUAL ESTILO INTELLY */
-const MONTH_MAP = [
-{ name:"Janeiro", weeks:[1,2,3,4] },
-{ name:"Fevereiro", weeks:[5,6,7,8] },
-{ name:"Março", weeks:[9,10,11,12,13] },
-{ name:"Abril", weeks:[14,15,16,17] },
-{ name:"Maio", weeks:[18,19,20,21] },
-{ name:"Junho", weeks:[22,23,24,25,26] },
-{ name:"Julho", weeks:[27,28,29,30] },
-{ name:"Agosto", weeks:[31,32,33,34] },
-{ name:"Setembro", weeks:[35,36,37,38,39] },
-{ name:"Outubro", weeks:[40,41,42,43] },
-{ name:"Novembro", weeks:[44] }
+const YT_BASE = "https://youtube.com";
+
+const REDACAO_AULAS = [
+  { group:"🍚 Feijão com arroz da gramática", color:"c-port", items:[
+    { title:"C4 — Melhores conectivos para redação", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+melhores+conectivos+redacao+enem" },
+    { title:"C1 — Gramática na prática para redação", prof:"Fernanda Pessoa", url: YT_BASE + "results?search_query=Fernanda+Pessoa+gramatica+na+pratica+redacao+enem" },
+    { title:"C1 — Aula básica e simples de crase", prof:"Toda Matéria", url: YT_BASE + "results?search_query=Toda+Materia+aula+crase+simples" }
+  ]},
+  { group:"🆘 Começando do zero", color:"c-red", items:[
+    { title:"Modelo base para entender a estrutura", prof:"Sarah · Método Questiona", url: YT_BASE + "results?search_query=Sarah+Metodo+Questiona+modelo+base+estrutura+redacao+enem" },
+    { title:"Redação por partes (passo a passo)", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+redacao+por+partes+enem" }
+  ]},
+  { group:"🎯 Interpretação de temas", color:"c-hist", items:[
+    { title:"C2 — Como interpretar qualquer tema", prof:"Fernanda Pessoa", url: YT_BASE + "results?search_query=Fernanda+Pessoa+como+interpretar+tema+redacao+enem" },
+    { title:"C2 — Como entender temas diferentes", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+como+entender+temas+diferentes+redacao" }
+  ]},
+  { group:"🧠 Argumentação e C3", color:"c-mat", items:[
+    { title:"Estrutura base de desenvolvimento", prof:"Milla Borges", url: YT_BASE + "results?search_query=Milla+Borges+estrutura+base+desenvolvimento+redacao" },
+    { title:"Projeto de texto nota 1000", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+projeto+de+texto+redacao+enem" }
+  ]},
+  { group:"📚 Repertórios por eixo", color:"c-bio", items:[
+    { title:"Repertórios — Eixo Educação", prof:"Milla Borges", url: YT_BASE + "results?search_query=Milla+Borges+repertorios+eixo+educacao" },
+    { title:"Repertórios — Eixo Meio Ambiente", prof:"Milla Borges", url: YT_BASE + "results?search_query=Milla+Borges+repertorios+eixo+meio+ambiente" },
+    { title:"Repertórios — Eixo Tecnologia", prof:"Milla Borges", url: YT_BASE + "results?search_query=Milla+Borges+repertorios+eixo+tecnologia" },
+    { title:"Repertórios por eixo temático", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+repertorios+por+eixo+enem" },
+    { title:"Instagram @profmillaborges", prof:"Milla Borges", url: "https://instagram.com" }
+  ]},
+  { group:"🛠️ Conclusão e C5", color:"c-fis", items:[
+    { title:"Estrutura completa da conclusão (C5)", prof:"Professor Noslen", url: YT_BASE + "results?search_query=Professor+Noslen+estrutura+da+conclusao+redacao+enem" },
+    { title:"Tudo sobre a conclusão nota 1000", prof:"Luma e Ponto", url: YT_BASE + "results?search_query=Luma+e+Ponto+tudo+sobre+a+conclusao+redacao+enem" }
+  ]}
 ];
-function getWeeksSource() {
-if (typeof SCHEDULE_WEEKS !== "undefined") return SCHEDULE_WEEKS;
-if (typeof WEEKS_DATA !== "undefined") return WEEKS_DATA;
-if (typeof RAW_WEEKS !== "undefined") return RAW_WEEKS;
-return [];
-}
-function getWeekDates(weekIndex) {
-const base = new Date((state.startDate || "2027-01-04") + "T00:00:00");
-const start = new Date(base);
-start.setDate(base.getDate() + weekIndex * 7);
-const days = [];
-const names = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
-for (let i = 0; i < 7; i++) {
-const d = new Date(start);
-d.setDate(start.getDate() + i);
-const dd = String(d.getDate()).padStart(2, "0");
-const mm = String(d.getMonth() + 1).padStart(2, "0");
-days.push({ label: names[i], dateStr: ${dd}/${mm}, iso: d.toISOString().slice(0, 10) });
-}
-return days;
-}
-function getCurrentWeekNumber() {
-const base = new Date((state.startDate || "2027-01-04") + "T00:00:00");
-const now = new Date();
-const diffDays = Math.floor((now - base) / (1000 * 60 * 60 * 24));
-if (diffDays < 0) return 1;
-const wk = Math.floor(diffDays / 7) + 1;
-return Math.min(Math.max(wk, 1), 44);
-}
-function renderSchedule() {
-const container = document.getElementById("scheduleContainer");
-if (!container) return;
-const weeks = getWeeksSource();
-const search = (document.getElementById("weekSearch")?.value || "").toLowerCase();
-const mFilter = document.getElementById("monthFilter")?.value || "Todos";
-const currentWk = getCurrentWeekNumber();
-if (!weeks.length) {
-container.innerHTML = <div class="card"><p class="muted">As 44 semanas estão conectadas ao banco de dados do arquivo.</p></div>;
-renderHomeCalendar(currentWk);
-return;
-}
-let html = "";
-MONTH_MAP.forEach(m => {
-if (mFilter !== "Todos" && mFilter !== m.name) return;
-const monthWeeks = weeks.filter(w => m.weeks.includes(w.num || w.week));
-if (!monthWeeks.length) return;
-let monthHtml = "";
-monthWeeks.forEach((w, idx) => {
-const wNum = w.num || w.week || (idx + 1);
-const wDays = getWeekDates(wNum - 1);
-const rawText = JSON.stringify(w).toLowerCase();
-if (search && !rawText.includes(search)) return;
-const isCurrent = wNum === currentWk;
-const daysList = w.days || [];
-let colsHtml = wDays.map((dObj, dIdx) => {
-const dayData = daysList[dIdx] || { name: dObj.label, blocks: [] };
-const isSat = dIdx === 5;
-const isSun = dIdx === 6;
-const todayIso = new Date().toISOString().slice(0, 10);
-const isToday = dObj.iso === todayIso;
-let blocksHtml = "";
-if (isSun && (!dayData.blocks || !dayData.blocks.length)) {
-blocksHtml = <div class="intelly-event c-sim"><span class="ev-txt">🌿 <strong>Domingo Livre</strong><br>Descanso e recuperação mental.</span></div>;
-} else {
-(dayData.blocks || []).forEach((blk, bIdx) => {
-const bId = w${wNum}_d${dIdx}_b${bIdx};
-const checked = !!state.doneBlocks[bId];
-const subCls = getSubClass(blk.subject || blk.text || (isSat ? "Redação" : ""));
-blocksHtml += `
-<div class="intelly-event ${subCls} ${checked ? "done" : ""}">
-`;
-});
-}
-return  <div class="intelly-col ${isSat ? "day-sat" : ""} ${isSun ? "day-sun" : ""} ${isToday ? "is-today" : ""}"> <div class="intelly-col-head">${dObj.label} · ${dObj.dateStr}</div> ${blocksHtml} </div>;
-}).join("");
-monthHtml += <div class="card ${isCurrent ? "open" : ""}" style="margin-bottom:12px;${isCurrent ? "border:2px solid var(--ink)" : ""}"> <div class="row" style="cursor:pointer" onclick="const b=this.nextElementSibling;b.style.display=b.style.display==='none'?'block':'none'"> <div> <strong>Semana ${String(wNum).padStart(2,"0")}</strong> <span class="muted small"> · ${wDays[0].dateStr} a ${wDays[6].dateStr}</span> ${isCurrent ?Semana Atual : ""} </div> <span class="pill">Ver grade semanal ▾</span> </div> <div class="week-body" style="display:${isCurrent ? "block" : "none"};margin-top:12px;padding:0;border:0;background:transparent"> <div class="intelly-board">${colsHtml}</div> </div> </div>;
-});
-if (monthHtml) {
-html += <div class="month-group"><div class="month-title" style="font-weight:800;margin:14px 0 8px"><span>📅 ${m.name} 2027</span></div>${monthHtml}</div>;
-}
-});
-container.innerHTML = html;
-renderHomeCalendar(currentWk);
-}
-function toggleBlock(bId) {
-state.doneBlocks[bId] = !state.doneBlocks[bId];
-saveState();
-renderSchedule();
-}
-function renderHomeCalendar(currentWk) {
-const days = getWeekDates(currentWk - 1);
-const titleEl = document.getElementById("homeWeekTitle");
-const stripEl = document.getElementById("homeMiniDays");
-if (titleEl) titleEl.textContent = Semana ${String(currentWk).padStart(2,"0")} (${days[0].dateStr} a ${days[6].dateStr});
-if (stripEl) {
-const todayIso = new Date().toISOString().slice(0, 10);
-stripEl.innerHTML = days.map(d =>  <div class="mini-day-pill ${d.iso === todayIso ? "today" : ""}"> ${d.label}<span>${d.dateStr.slice(0,2)}</span> </div>).join("");
-}
-}
-document.getElementById("startDateInput")?.addEventListener("change", e => {
-state.startDate = e.target.value || "2027-01-04";
-saveState();
-renderSchedule();
-});
-document.getElementById("weekSearch")?.addEventListener("input", renderSchedule);
-document.getElementById("monthFilter")?.addEventListener("change", renderSchedule);
-document.getElementById("expandAllWeeks")?.addEventListener("click", () => {
-document.querySelectorAll("#scheduleContainer .week-body").forEach(b => b.style.display = "block");
-});
-document.getElementById("collapseAllWeeks")?.addEventListener("click", () => {
-document.querySelectorAll("#scheduleContainer .week-body").forEach(b => b.style.display = "none");
-});
-document.getElementById("recoverBtn")?.addEventListener("click", () => {
-const box = document.getElementById("recoveryLogBox");
-const currentWk = getCurrentWeekNumber();
-const weeks = getWeeksSource();
-let pending = [];
-weeks.forEach((w, idx) => {
-const wNum = w.num || w.week || (idx + 1);
-if (wNum >= currentWk) return;
-(w.days || []).forEach((d, dIdx) => {
-if (dIdx === 6) return;
-(d.blocks || []).forEach((blk, bIdx) => {
-const bId = w${wNum}_d${dIdx}_b${bIdx};
-if (!state.doneBlocks[bId]) {
-pending.push({ wNum, day: d.name, text: blk.text || blk });
-}
-});
-});
-});
-box.style.display = "block";
-if (!pending.length) {
-box.innerHTML = <strong>✨ Tudo em dia!</strong> Você não possui conteúdos atrasados antes da Semana ${String(currentWk).padStart(2,"0")}.;
-return;
-}
-const perDay = Math.min(2, Math.ceil(pending.length / 6));
-box.innerHTML = `
 
-↻ Plano de Recuperação Inteligente (${pending.length} pendências)
-Fechar
-Para evitar sobrecarga e preservar seu domingo livre, recomendamos diluir até ${perDay} tópico(s) extra(s) por dia de Segunda a Sábado:
-${pending.slice(0, 8).map(p => <div class="rep-inner-box">• <strong>Sem. ${p.wNum} (${p.day}):</strong> ${p.text}</div>).join("")}
-`;
-});
-/* CHECKLIST COMPLETO (ESTUDADO, EXERCÍCIOS, REVISADO) */
-function renderChecklist() {
-const container = document.getElementById("checklistContainer");
-if (!container) return;
-const rawChk = (typeof CHECKLIST_DATA !== "undefined") ? CHECKLIST_DATA : [];
-const areaFilter = document.getElementById("chkAreaFilter")?.value || "Todas";
-const q = (document.getElementById("chkSearch")?.value || "").toLowerCase();
-let totalTopics = 0;
-let studiedTopics = 0;
-let html = rawChk.map((areaObj, aIdx) => {
-const areaName = areaObj.area || areaObj.title || "";
-if (areaFilter !== "Todas" && !areaName.toLowerCase().includes(areaFilter.toLowerCase())) return "";
-const items = (areaObj.items || areaObj.topics || []).filter(it => {
-const label = typeof it === "string" ? it : (it.topic || it.name || "");
-totalTopics++;
-const id = chk_${aIdx}_${label.slice(0,25)};
-if (state.checklist[id]?.e) studiedTopics++;
-return !q || label.toLowerCase().includes(q);
-});
-if (!items.length) return "";
-return <div class="card"> <div class="row" style="margin-bottom:8px"> <h3 style="margin:0">${areaName}</h3> <span class="pill">${items.length} tópicos</span> </div> <div> ${items.map(it => { const label = typeof it === "string" ? it : (it.topic || it.name || ""); const id =chk_${aIdx}_${label.slice(0,25)}; const st = state.checklist[id] || { e: false, x: false, r: false }; return 
-
-${label}
-<input type="checkbox" \({st.e ? "checked" : ""} onchange="toggleChk('\){id}','e')">Estudado
-<input type="checkbox" \({st.x ? "checked" : ""} onchange="toggleChk('\){id}','x')">Exercícios
-<input type="checkbox" \({st.r ? "checked" : ""} onchange="toggleChk('\){id}','r')">Revisado
-; }).join("")} </div> </div>;
-}).join("");
-container.innerHTML = html || <div class="card muted">Nenhum tópico encontrado.</div>;
-const pct = totalTopics ? Math.round((studiedTopics / totalTopics) * 100) : 0;
-const badge = document.getElementById("chkGlobalBadge");
-if (badge) badge.textContent = ${pct}% estudado;
-}
-function toggleChk(id, key) {
-if (!state.checklist[id]) state.checklist[id] = { e: false, x: false, r: false };
-state.checklist[id][key] = !state.checklist[id][key];
-saveState();
-renderChecklist();
-}
-document.getElementById("chkAreaFilter")?.addEventListener("change", renderChecklist);
-document.getElementById("chkSearch")?.addEventListener("input", renderChecklist);
-/* FLASHCARDS PRONTOS & PESSOAIS */
-let fcFiltered = [...READY_FLASHCARDS];
-let fcIndex = 0;
-let fcFlipped = false;
-function filterReadyFlashcards() {
-const sub = document.getElementById("fcSubFilter")?.value || "Todas";
-const topicSel = document.getElementById("fcTopicFilter");
-const curTopic = topicSel?.value || "Todos";
-const bySub = sub === "Todas" ? READY_FLASHCARDS : READY_FLASHCARDS.filter(c => c.sub === sub);
-if (topicSel) {
-const topics = ["Todos", ...new Set(bySub.map(c => c.topic))];
-topicSel.innerHTML = topics.map(t => <option value="${t}" ${t === curTopic ? "selected" : ""}>${t === "Todos" ? "Todos os assuntos" : t}</option>).join("");
-}
-const finalTopic = topicSel?.value || "Todos";
-fcFiltered = finalTopic === "Todos" ? bySub : bySub.filter(c => c.topic === finalTopic);
-fcIndex = 0;
-fcFlipped = false;
-renderReadyCard();
-}
-function renderReadyCard() {
-const box = document.getElementById("fcCardBox");
-const tagsRow = document.getElementById("fcTagsRow");
-const counter = document.getElementById("fcCounter");
-const diffLabel = document.getElementById("fcDiffLabel");
-if (!box) return;
-if (!fcFiltered.length) {
-box.innerHTML = <div class="muted">Nenhum cartão encontrado neste filtro.</div>;
-return;
-}
-const card = fcFiltered[fcIndex];
-const cls = getSubClass(card.sub);
-box.className = cls;
-counter.textContent = ${fcIndex + 1} / ${fcFiltered.length};
-diffLabel.textContent = Nível: ${card.diff};
-tagsRow.innerHTML = <span class="sub-pill ${cls}">${card.sub}</span> <span class="pill">${card.topic}</span> <span class="pill">${card.subtopic}</span>;
-if (!fcFlipped) {
-box.innerHTML = <div class="small" style="opacity:.75;margin-bottom:8px">PERGUNTA · CLIQUE PARA VIRAR</div><div style="font-size:17px;font-weight:750">${card.q}</div>;
-} else {
-box.innerHTML = <div class="small" style="opacity:.75;margin-bottom:8px">RESPOSTA & EXPLICAÇÃO</div> <div style="text-align:left;width:100%"><strong>${card.a}</strong><div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.2);font-size:13px">💡 ${card.exp}</div></div>;
-}
-const masteredTotal = Object.values(state.masteredFc).filter(Boolean).length;
-document.getElementById("fcMasteredCount").textContent = masteredTotal;
-document.getElementById("fcMasteredBar").style.width = ${Math.round((masteredTotal / READY_FLASHCARDS.length) * 100)}%;
-}
-function flipReadyCard() { fcFlipped = !fcFlipped; renderReadyCard(); }
-function nextReadyCard() { if (!fcFiltered.length) return; fcIndex = (fcIndex + 1) % fcFiltered.length; fcFlipped = false; renderReadyCard(); }
-function prevReadyCard() { if (!fcFiltered.length) return; fcIndex = (fcIndex - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderReadyCard(); }
-document.getElementById("fcSubFilter")?.addEventListener("change", () => {
-document.getElementById("fcTopicFilter").value = "Todos";
-filterReadyFlashcards();
-});
-document.getElementById("fcTopicFilter")?.addEventListener("change", filterReadyFlashcards);
-document.getElementById("fcShuffleBtn")?.addEventListener("click", () => {
-fcFiltered.sort(() => Math.random() - 0.5);
-fcIndex = 0; fcFlipped = false; renderReadyCard();
-});
-document.getElementById("fcMarkMasteredBtn")?.addEventListener("click", () => {
-if (!fcFiltered.length) return;
-const id = fcFiltered[fcIndex].id;
-state.masteredFc[id] = !state.masteredFc[id];
-saveState();
-renderReadyCard();
-});
-function renderMyFlashcards() {
-const list = document.getElementById("myFcList");
-const count = document.getElementById("myFcCount");
-if (!list) return;
-count.textContent = ${state.myFlashcards.length} cartões;
-if (!state.myFlashcards.length) {
-list.innerHTML = <div class="muted small">Você ainda não criou cartões pessoais.</div>;
-return;
-}
-list.innerHTML = state.myFlashcards.map(c => `
-
-
-${c.subject} ${c.topic || ""}
-
-Editar
-Excluir
-
-P: ${c.front}
-R: ${c.back}
-`).join("");
-}
-document.getElementById("saveMyFcBtn")?.addEventListener("click", () => {
-const editId = document.getElementById("myFcEditId").value;
-const subject = document.getElementById("myFcSubject").value;
-const topic = document.getElementById("myFcTopic").value.trim();
-const front = document.getElementById("myFcFront").value.trim();
-const back = document.getElementById("myFcBack").value.trim();
-if (!front || !back) return;
-if (editId) {
-const idx = state.myFlashcards.findIndex(x => x.id === editId);
-if (idx > -1) state.myFlashcards[idx] = { id: editId, subject, topic, front, back };
-} else {
-state.myFlashcards.unshift({ id: "myfc_" + Date.now(), subject, topic, front, back });
-}
-document.getElementById("myFcEditId").value = "";
-document.getElementById("myFcTopic").value = "";
-document.getElementById("myFcFront").value = "";
-document.getElementById("myFcBack").value = "";
-document.getElementById("myFcFormTitle").textContent = "Criar Flashcard Pessoal";
-document.getElementById("cancelEditMyFcBtn").style.display = "none";
-saveState();
-renderMyFlashcards();
-});
-document.getElementById("cancelEditMyFcBtn")?.addEventListener("click", () => {
-document.getElementById("myFcEditId").value = "";
-document.getElementById("myFcTopic").value = "";
-document.getElementById("myFcFront").value = "";
-document.getElementById("myFcBack").value = "";
-document.getElementById("myFcFormTitle").textContent = "Criar Flashcard Pessoal";
-document.getElementById("cancelEditMyFcBtn").style.display = "none";
-});
-function editMyFc(id) {
-const c = state.myFlashcards.find(x => x.id === id);
-if (!c) return;
-document.getElementById("myFcEditId").value = c.id;
-document.getElementById("myFcSubject").value = c.subject;
-document.getElementById("myFcTopic").value = c.topic;
-document.getElementById("myFcFront").value = c.front;
-document.getElementById("myFcBack").value = c.back;
-document.getElementById("myFcFormTitle").
-textContent = "Editar Flashcard";
-document.getElementById("cancelEditMyFcBtn").style.display = "inline-block";
-}
-function deleteMyFc(id) {
-if (!confirm("Excluir este flashcard pessoal?")) return;
-state.myFlashcards = state.myFlashcards.filter(x => x.id !== id);
-saveState();
-renderMyFlashcards();
-}
-/* CADERNO DE ERROS & HISTÓRICO DE SESSÕES */
-function renderErrors() {
-const list = document.getElementById("errList");
-const count = document.getElementById("errCount");
-if (!list) return;
-count.textContent = \${state.errors.length} erros;
-if (!state.errors.length) {
-list.innerHTML = <div class="muted small">Nenhum erro registrado ainda.</div>;
-return;
-}
-list.innerHTML = state.errors.map(e => `
-
-
-\({e.subject}</span> <strong>\){e.topic} · ${e.reason}
-Excluir
-${e.note}
-`).join("");
-}
-document.getElementById("saveErrorBtn")?.addEventListener("click", () => {
-const subject = document.getElementById("errSubject").value;
-const topic = document.getElementById("errTopic").value.trim();
-const reason = document.getElementById("errReason").value;
-const note = document.getElementById("errNote").value.trim();
-if (!topic || !note) return;
-state.errors.unshift({ id: "err_" + Date.now(), subject, topic, reason, note, date: new Date().toLocaleDateString("pt-BR") });
-document.getElementById("errTopic").value = "";
-document.getElementById("errNote").value = "";
-saveState();
-renderErrors();
-});
-function deleteError(id) {
-if (!confirm("Remover este registro do caderno de erros?")) return;
-state.errors = state.errors.filter(x => x.id !== id);
-saveState();
-renderErrors();
-}
-function renderSessionHistory() {
-const list = document.getElementById("sessionHistoryList");
-if (!list) return;
-if (!state.sessions.length) {
-list.innerHTML = <div class="muted small">Nenhuma sessão registrada ainda. Use o Timer para salvar seus blocos de estudo.</div>;
-return;
-}
-list.innerHTML = state.sessions.map(s =>  <div class="rep-inner-box row"> <div> <span class="sub-pill ${getSubClass(s.subject)}">${s.subject}</span> <strong style="margin-left:6px">${s.minutes} min</strong> <span class="small muted"> · ${s.date}</span> </div> <button type="button" class="danger" style="padding:5px 10px;font-size:12px" onclick="deleteSession('${s.id}')">Excluir sessão</button> </div>).join("");
-}
-function deleteSession(id) {
-if (!confirm("Deseja realmente excluir apenas esta sessão do histórico?")) return;
-state.sessions = state.sessions.filter(x => x.id !== id);
-saveState();
-renderSessionHistory();
-}
-/* REDAÇÃO UNIFICADA */
-function renderRedacaoHub() {
-const compEl = document.getElementById("competenciasList");
-if (compEl) {
-const colors = ["c-port", "c-mat", "c-hist", "c-bio", "c-fis"];
-compEl.innerHTML = COMPETENCIAS_ENEM.map((c, i) => `
-
-\({c.num} —\){c.title}${c.pts}
-${c.desc}
-💡 Dica prática: ${c.tip}
-`).join("");
-}
-const aulasEl = document.getElementById("redacaoAulasList");
-if (aulasEl) {
-aulasEl.innerHTML = REDACAO_AULAS.map(g => <div class="card ${g.color}"> <h3 style="margin-bottom:10px">${g.group}</h3> <div class="stack"> ${g.items.map(it =>
-
-${it.title}${it.prof}
-Assistir aula ↗
-).join("")} </div> </div>).join("");
-}
-renderRepertorios();
-renderRedacaoRegistro();
-}
-const AXIS_COLORS = {
-"Educação": "c-fis",
-"Grupos Vulneráveis": "c-port",
-"Tecnologia": "c-mat",
-"Meio Ambiente": "c-bio",
-"Saúde": "c-qui",
-"Cultura": "c-hist",
-"Trabalho e Economia": "c-lit",
-"Segurança e Justiça": "c-soc"
-};
-function renderRepertorios() {
-const grid = document.getElementById("repertoriosGrid");
-if (!grid) return;
-const q = (document.getElementById("repSearchInput")?.value || "").toLowerCase();
-const axis = document.getElementById("repAxisSelect")?.value || "Todos";
-const type = document.getElementById("repTypeSelect")?.value || "Todos";
-const filtered = REPERTORIOS_DATA.filter(r => {
-if (axis !== "Todos" && r.axis !== axis) return false;
-if (type !== "Todos" && !r.type.includes(type)) return false;
-if (q && !${r.title} ${r.author} ${r.synthesis} ${r.usage} ${r.axis}.toLowerCase().includes(q)) return false;
-return true;
-});
-grid.innerHTML = filtered.map(r =>  <div class="rep-card ${AXIS_COLORS[r.axis] || "c-sim"}"> <div class="row"> <span class="rep-type-badge">${r.type}</span> <span class="pill" style="font-size:11px">${r.axis}</span> </div> <h4>${r.title}</h4> <div class="small" style="font-weight:650;opacity:.85">👤 ${r.author}</div> <div class="rep-inner-box"><strong>📌 Síntese:</strong> ${r.synthesis}</div> <div class="rep-inner-box"><strong>🎯 Para que serve / Como encaixar:</strong> ${r.usage}</div> </div>).join("");
-}
-document.getElementById("repSearchInput")?.addEventListener("input", renderRepertorios);
-document.getElementById("repAxisSelect")?.addEventListener("change", renderRepertorios);
-document.getElementById("repTypeSelect")?.addEventListener("change", renderRepertorios);
-document.getElementById("copyGeminiPrompt")?.addEventListener("click", () => {
-const txt = document.getElementById("geminiPromptText").textContent;
-navigator.clipboard.writeText(txt);
-const btn = document.getElementById("copyGeminiPrompt");
-btn.textContent = "✅ Instrução copiada!";
-setTimeout(() => btn.textContent = "📋 Copiar instrução", 2000);
-});
-function renderRedacaoRegistro() {
-const list = document.getElementById("regList");
-if (!list) return;
-const total = state.redacoes.length;
-document.getElementById("regTotal").textContent = total;
-if (!total) {
-document.getElementById("regAvg").textContent = "—";
-document.getElementById("regMax").textContent = "—";
-list.innerHTML = <div class="muted small">Nenhuma redação registrada ainda.</div>;
-return;
-}
-const scores = state.redacoes.map(r => r.total);
-const avg = Math.round(scores.reduce((a, b) => a + b, 0) / total);
-const max = Math.max(...scores);
-document.getElementById("regAvg").textContent = avg;
-document.getElementById("regMax").textContent = max;
-list.innerHTML = state.redacoes.map(r => <div class="rep-inner-box"> <div class="row"> <strong>${r.theme}</strong> <span class="pill" style="background:var(--ink);color:var(--panel)">Nota: ${r.total}</span> </div> <div class="small muted" style="margin:4px 0">Data: ${r.date} · C1: ${r.c1} | C2: ${r.c2} | C3: ${r.c3} | C4: ${r.c4} | C5: ${r.c5}</div> ${r.notes ?📝 ${r.notes} : ""} </div>).join("");
-}
-document.getElementById("saveRedacaoBtn")?.addEventListener("click", () => {
-const theme = document.getElementById("regTheme").value.trim();
-const date = document.getElementById("regDate").value || new Date().toLocaleDateString("pt-BR");
-const c1 = Number(document.getElementById("regC1").value || 0);
-const c2 = Number(document.getElementById("regC2").value || 0);
-const c3 = Number(document.getElementById("regC3").value || 0);
-const c4 = Number(document.getElementById("regC4").value || 0);
-const c5 = Number(document.getElementById("regC5").value || 0);
-const notes = document.getElementById("regNotes").value.trim();
-if (!theme) return;
-state.redacoes.unshift({ id: "red_" + Date.now(), theme, date, c1, c2, c3, c4, c5, total: c1 + c2 + c3 + c4 + c5, notes });
-document.getElementById("regTheme").value = "";
-document.getElementById("regNotes").value = "";
-saveState();
-renderRedacaoRegistro();
-});
-/* CANAIS DO YOUTUBE POR MATÉRIA */
-function renderChannels() {
-const container = document.getElementById("channelsContainer");
-if (!container) return;
-const filter = document.getElementById("channelSubFilter")?.value || "Todas";
-const groups = filter === "Todas" ? YOUTUBE_CHANNELS : YOUTUBE_CHANNELS.filter(g => g.subject === filter);
-container.innerHTML = groups.map(g => <div class="channel-subject-page ${g.color}"> <div class="channel-subject-header"> <h3 class="channel-subject-title">${g.subject}</h3> <span class="pill">${g.channels.length} canal(is)</span> </div> <div class="channel-cards-grid"> ${g.channels.map(ch =>
-
-${ch.name}
-
-Acessar canal
-
-).join("")} </div> </div>).join("");
-}
-document.getElementById("channelSubFilter")?.addEventListener("change", renderChannels);
-/* UNIVERSIDADES DIREITO NOTURNO */
-function renderUniversities() {
-const grid = document.getElementById("unisGrid");
-if (!grid) return;
-grid.innerHTML = UNIVERSITIES_NOTURNO.map(u => `
-
-
-${u.year}
-Direito Noturno
-
-${u.uni}
-${u.campus}
-
-Ampla Concorrência${u.ampla}
-Modalidades de Cotas${u.cotas}
-${u.note}
-`).join("");
-}
-/* TIMER DE ESTUDOS (IDs sincronizados com o HTML) */
-let timerSeconds = 50 * 60;
-let timerInitial = 50 * 60;
-let timerInterval = null;
-function updateClockDisplay() {
-const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-const s = String(timerSeconds % 60).padStart(2, "0");
-const el = document.getElementById("clockDisplay");
-if (el) el.textContent = ${m}:${s};
-}
-function setTimerMode(mins) {
-clearInterval(timerInterval);
-timerInterval = null;
-timerInitial = mins * 60;
-timerSeconds = timerInitial;
-updateClockDisplay();
-}
-document.getElementById("timerStartBtn")?.addEventListener("click", () => {
-if (timerInterval) return;
-timerInterval = setInterval(() => {
-if (timerSeconds > 0) {
-timerSeconds--;
-updateClockDisplay();
-} else {
-clearInterval(timerInterval);
-timerInterval = null;
-alert("Sessão concluída! Clique em 'Salvar sessão' para registrar.");
-}
-}, 1000);
-});
-document.getElementById("timerPauseBtn")?.addEventListener("click", () => {
-clearInterval(timerInterval);
-timerInterval = null;
-});
-document.getElementById("timerResetBtn")?.addEventListener("click", () => {
-setTimerMode(Math.round(timerInitial / 60));
-});
-document.getElementById("timerFinishBtn")?.addEventListener("click", () => {
-const elapsed = Math.max(1, Math.round((timerInitial - timerSeconds) / 60) || Math.round(timerInitial / 60));
-const subject = document.getElementById("timerSubject").value;
-state.sessions.unshift({ id: "ses_" + Date.now(), subject, minutes: elapsed, date: new Date().toLocaleDateString("pt-BR") });
-saveState();
-renderSessionHistory();
-alert(Sessão de ${elapsed} min em ${subject} salva no histórico!);
-});
-/* ESTATÍSTICAS DA HOME */
-function updateHomeStats() {
-const totalMins = state.sessions.reduce((acc, s) => acc + (s.minutes || 0), 0);
-const h = Math.floor(totalMins / 60);
-const m = String(totalMins % 60).padStart(2, "0");
-document.getElementById("hoursTotal").textContent = ${h}h ${m}min;
-document.getElementById("doneTotal").textContent = Object.values(state.doneBlocks).filter(Boolean).length;
-document.getElementById("cardsTotal").textContent = Object.values(state.masteredFc).filter(Boolean).length;
-document.getElementById("errorsTotal").textContent = state.errors.length;
-}
-/* ==========================================================================
-   DADOS COMPLETOS: 44 SEMANAS (CRONOGRAMA ENEM 2027) + CHECKLIST ENEM
-   ========================================================================== */
-
+const YOUTUBE_CHANNELS = [
+  { subject:"Matemática", color:"c-mat", channels:[
+    { name:"Mestres da Matemática", url: YT_BASE + "@MestresdaMatematica" },
+    { name:"Prof. Ferretto", url: YT_BASE + "@professorferretto" },
+    { name:"Prof. Gabs", url: YT_BASE + "@profgabs" }
+  ]},
+  { subject:"Física", color:"c-fis", channels:[
+    { name:"Mestres da Matemática", url: YT_BASE + "@MestresdaMatematica" },
+    { name:"Boaro", url: YT_BASE + "@professorboaro" },
+    { name:"Fisiquei", url: YT_BASE + "@Fisiquei" },
+    { name:"Ricci", url: YT_BASE + "@ProfessorRicci" },
+    { name:"Prof. Gabs", url: YT_BASE + "@profgabs" },
+    { name:"Felipe Guisoli (Universo Narrado)", url: YT_BASE + "@UniversoNarrado" }
+  ]},
+  { subject:"Química", color:"c-qui", channels:[
+    { name:"Marcelão da Química", url: YT_BASE + "@MarcelaodaQuimica" },
+    { name:"Química do Monstro", url: YT_BASE + "@QuimicadoMonstro" },
+    { name:"Café com Química (Michel)", url: YT_BASE + "@CafecomQuimica" }
+  ]},
+  { subject:"Biologia", color:"c-bio", channels:[
+    { name:"Guilherme Goulart (Gui Goulart)", url: YT_BASE + "@ProfGuiGoulart" },
+    { name:"Samuel Cunha", url: YT_BASE + "@BiologiacomSamuelCunha" }
+  ]},
+  { subject:"História, Sociologia e Filosofia", color:"c-hist", channels:[
+    { name:"Pedro Rennó (Parabólica)", url: YT_BASE + "@Parabolica" },
+    { name:"História Online", url: YT_BASE + "@HistoriaOnline" },
+    { name:"Débora Aladim", url: YT_BASE + "@deboraaladim" }
+  ]},
+  { subject:"Geografia", color:"c-geo", channels:[
+    { name:"Thaís Formagio", url: YT_BASE + "@ProfThaisFormagio" },
+    { name:"Ricardo Marcílio", url: YT_BASE + "@ProfessorRicardoMarcilio" }
+  ]},
+  { subject:"Português e Gramática", color:"c-port", channels:[
+    { name:"Português com Letícia", url: YT_BASE + "@PortuguescomLeticia" },
+    { name:"Professor Noslen", url: YT_BASE + "@ProfessorNoslen" },
+    { name:"Canal do Estratégia (Playlist do Zero ao Topo)", url: YT_BASE + "@EstrategiaVestibulares/playlists" }
+  ]},
+  { subject:"Literatura", color:"c-lit", channels:[
+    { name:"Alencar", url: YT_BASE + "@ProfessorAlencar" }
+  ]},
+  { subject:"Redação", color:"c-red", channels:[
+    { name:"Bella Nazar", url: YT_BASE + "@BellaNazar" }
+  ]},
+  { subject:"Geral / Várias matérias", color:"c-soc", channels:[
+    { name:"Pedro Assaad", url: YT_BASE + "@PedroAssaad" }
+  ]}
+];
 const SCHEDULE_WEEKS = [
   { num:1, days:[
     { name:"SEG", blocks:[{subject:"Matemática",text:"Conjuntos numéricos e operações básicas [BASE]"},{subject:"Português",text:"Classes de palavras: substantivo, adjetivo e artigo [BASE]"}]},
@@ -1643,8 +981,7 @@ const SCHEDULE_WEEKS = [
     { name:"DOM", blocks:[]}
   ]},
   { num:9, days:[
-Use o código com cuidado.
-{ name:"SEG", blocks:[{subject:"Matemática",text:"Geometria Plana: ângulos, retas paralelas e polígonos [ALTA]"},{subject:"Português",text:"Concordância verbal: regra geral e casos especiais [ALTA]"}]},
+    { name:"SEG", blocks:[{subject:"Matemática",text:"Geometria Plana: ângulos, retas paralelas e polígonos [ALTA]"},{subject:"Português",text:"Concordância verbal: regra geral e casos especiais [ALTA]"}]},
 { name:"TER", blocks:[{subject:"Física",text:"Trabalho, potência e rendimento mecânico [ALTA]"},{subject:"História",text:"Revolução Industrial e movimento operário [ALTA]"}]},
 { name:"QUA", blocks:[{subject:"Química",text:"Grandezas químicas: massa atômica, mol e massa molar [ALTA]"},{subject:"Geografia",text:"Migrações internas no Brasil e fluxos migratórios globais [ALTA]"}]},
 { name:"QUI", blocks:[{subject:"Biologia",text:"Sistema cardiovascular e linfático [MÉDIA]"},{subject:"Sociologia",text:"Movimentos sociais, cidadania e direitos humanos [ALTA]"}]},
@@ -1769,7 +1106,7 @@ Use o código com cuidado.
 { name:"SÁB", blocks:[{subject:"Redação",text:"Treino de Conclusão Nota 1000 + Redação 22 [ALTA]"},{subject:"Simulado",text:"Revisão geral do 1º Semestre"}]},
 { name:"DOM", blocks:[]}
 ]},
- { num:23, days:[
+  { num:23, days:[
     { name:"SEG", blocks:[{subject:"Matemática",text:"Revisão de Função Afim e Quadrática com questões ENEM [ALTA]"},{subject:"Português",text:"Estilística: figuras de pensamento e de construção [MÉDIA]"}]},
     { name:"TER", blocks:[{subject:"Física",text:"Eletrostática: carga elétrica, processos de eletrização e Lei de Coulomb [ALTA]"},{subject:"História",text:"República Populista (1945–1964): Dutra, Vargas, JK, Jânio e Jango [ALTA]"}]},
     { name:"QUA", blocks:[{subject:"Química",text:"Funções Orgânicas Oxigenadas: álcool, fenol, éter, aldeído, cetona [ALTA]"},{subject:"Geografia",text:"Urbanização mundial, megacidades e cidades globais [MÉDIA]"}]},
@@ -1836,7 +1173,6 @@ Use o código com cuidado.
     { name:"SEG", blocks:[{subject:"Matemática",text:"Resolução de provas antigas de Matemática ENEM (bloco 4) [ALTA]"},{subject:"Português",text:"Coesão referencial e sequencial [ALTA]"}]},
     { name:"TER", blocks:[{subject:"Física",text:"Indução eletromagnética: Lei de Faraday-Lenz e transformadores [ALTA]"},{subject:"História",text:"Patrimônio histórico e memória política no Brasil [MÉDIA]"}]},
     { name:"QUA", blocks:[{subject:"Química",text:"Polímeros sintéticos e naturais, plásticos e reciclagem [ALTA]"},{subject:"Geografia",text:"Climatologia avançada: El Niño, La Niña, ilhas de calor e inversão térmica [ALTA]"}]},
-Use o código com cuidado.
 { name:"QUI", blocks:[{subject:"Biologia",text:"Zoologia: vertebrados e fisiologia comparada [MÉDIA]"},{subject:"Filosofia",text:"Filosofia Moderna: Iluminismo e Direitos Naturais [ALTA]"}]},
 { name:"SEX", blocks:[{subject:"Matemática",text:"Trigonometria aplicada a situações-problema [MÉDIA]"},{subject:"Literatura",text:"Poesia marginal, Tropicália e literatura contemporânea [MÉDIA]"}]},
 { name:"SÁB", blocks:[{subject:"Simulado",text:"8º Simulado Completo (Dia 2 — Natureza + Matemática) [ALTA]"},{subject:"Redação",text:"Redação Temática 30"}]},
@@ -1970,102 +1306,440 @@ Use o código com cuidado.
 ]}
 ];
 const CHECKLIST_DATA = [
-{ area:"1. Linguagens e Códigos", items:[
-"Interpretação de textos verbais e não verbais (charges, tirinhas, infográficos)",
-"Funções da linguagem (referencial, emotiva, conativa, fática, metalinguística, poética)",
-"Figuras de linguagem (metáfora, metonímia, ironia, antítese, paradoxo, eufemismo)",
-"Variação linguística (regional, social, histórica, situacional) e preconceito linguístico",
-"Coesão e coerência textual + Operadores argumentativos",
-"Gêneros textuais e digitais",
-"Classes de palavras (substantivo, adjetivo, pronome, verbo, advérbio, conjunção)",
-"Sintaxe: termos da oração e período composto (coordenação e subordinação)",
-"Concordância verbal e nominal",
-"Regência verbal e nominal + Crase",
-"Pontuação e efeitos de sentido",
-"Literatura: Trovadorismo, Humanismo, Quinhentismo, Barroco e Arcadismo",
-"Literatura: Romantismo, Realismo, Naturalismo, Parnasianismo e Simbolismo",
-"Literatura: Pré-Modernismo e Modernismo (1ª, 2ª e 3ª fases)",
-"Literatura Contemporânea, Afro-brasileira e Feminina",
-"Artes: Vanguardas Europeias, Semana de 22, Arte Contemporânea e Patrimônio Cultural",
-"Inglês: Estratégias de leitura, cognatos e interpretação de textos"
-]},
-{ area:"2. Ciências Humanas", items:[
-"História Antiga: Grécia e Roma",
-"Idade Média: Feudalismo e Igreja Católica",
-"Idade Moderna: Expansão Marítima, Absolutismo, Renascimento e Iluminismo",
-"Revolução Industrial e Revolução Francesa",
-"Brasil Colônia: Economia açucareira, escravidão, mineração e revoltas",
-"Brasil Império: Independência, Primeiro Reinado, Regências e Segundo Reinado",
-"Primeira República: Oligarquias, Coronelismo e revoltas sociais",
-"Era Vargas (1930–1945) e República Populista (1945–1964)",
-"Regime Militar (1964–1985) e Redemocratização / Constituição de 1988",
-"História Contemporânea: 1ª e 2ª Guerras Mundiais, Crise de 29 e Guerra Fria",
-"História da África, Cultura Afro-Brasileira e Povos Indígenas",
-"Geografia Física: Cartografia, escalas, fusos horários, geologia, relevo e solos",
-"Climatologia, Hidrografia e Biomas / Domínios Morfoclimáticos do Brasil",
-"Questões ambientais globais, recursos hídricos e matriz energética",
-"Demografia, migrações e urbanização brasileira",
-"Geografia Agrária: estrutura fundiária, agronegócio e conflitos no campo",
-"Industrialização brasileira, globalização, blocos econômicos e geopolítica",
-"Filosofia Antiga: Pré-Socráticos, Sócrates, Platão e Aristóteles",
-"Filosofia Moderna: Racionalismo, Empirismo, Contratualismo e Kant",
-"Filosofia Contemporânea: Nietzsche, Existencialismo, Escola de Frankfurt, Foucault e Arendt",
-"Sociologia Clássica: Durkheim, Weber e Marx",
-"Sociologia Contemporânea: Cultura, Indústria Cultural, Trabalho, Cidadania e Movimentos Sociais"
-]},
-{ area:"3. Ciências da Natureza", items:[
-"Física — Cinemática (MRU, MRUV, queda livre, lançamentos e MCU)",
-"Física — Dinâmica (Leis de Newton, forças, trabalho, potência, energia e impulsão)",
-"Física — Estática e Hidrostática (densidade, pressão, Pascal e Arquimedes)",
-"Física — Termologia (escalas, dilatação, calorimetria, propagação e termodinâmica)",
-"Física — Óptica Geométrica (reflexão, espelhos, refração, lentes e visão)",
-"Física — Ondulatória e Acústica (equação fundamental, fenômenos ondulatórios e som)",
-"Física — Eletrostática e Eletrodinâmica (Leis de Ohm, circuitos, potência e consumo)",
-"Física — Eletromagnetismo (campo magnético, força magnética e indução)",
-"Química — Propriedades da matéria, separação de misturas e modelos atômicos",
-"Química — Tabela Periódica, ligações químicas, geometria e forças intermoleculares",
-"Química — Funções Inorgânicas (ácidos, bases, sais e óxidos) e reações",
-"Química — Grandezas químicas (mol) e Cálculo Estequiométrico",
-"Química — Soluções (concentração, diluição e mistura)",
-"Química — Termoquímica (entalpia e Lei de Hess), Cinética e Equilíbrio Químico",
-"Química — Eletroquímica (oxirredução, pilhas e eletrólise) e Radioatividade",
-"Química — Química Orgânica (cadeias, funções, isomeria, reações e polímeros)",
-"Química Ambiental (chuva ácida, efeito estufa, tratamento de água e lixo)",
-"Biologia — Bioquímica celular e Citologia (membrana, organelas e divisão celular)",
-"Biologia — Metabolismo energético (respiração celular, fermentação e fotossíntese)",
-"Biologia — Fisiologia Humana (digestório, respiratório, cardiovascular, nervoso, endócrino)",
-"Biologia — Imunologia (vacinas, soros) e Programas de Saúde (viroses, bacterioses, protozooses, verminoses)",
-"Biologia — Genética (1ª e 2ª Leis de Mendel, heredogramas, ABO/Rh e Biotecnologia)",
-"Biologia — Evolução (Lamarck, Darwin, Neodarwinismo e especiação)",
-"Biologia — Ecologia (cadeias alimentares, ciclos biogeoquímicos, relações ecológicas e impactos)"
-]},
-{ area:"4. Matemática", items:[
-"Conjuntos numéricos, operações básicas, potenciação e radiciação",
-"Múltiplos, divisores, MMC e MDC",
-"Razão, proporção, regra de três simples e composta e escalas",
-"Porcentagem, juros simples e juros compostos",
-"Equações e sistemas do 1º e 2º graus",
-"Funções: Afim, Quadrática, Exponencial e Logarítmica",
-"Progressão Aritmética (PA) e Progressão Geométrica (PG)",
-"Geometria Plana: ângulos, triângulos, Pitágoras, polígonos, círculos e áreas",
-"Geometria Espacial: prismas, cilindros, pirâmides, cones, esferas e projeções",
-"Trigonometria no triângulo retângulo e no ciclo trigonométrico",
-"Análise Combinatória (PFC, Permutação, Arranjo e Combinação)",
-"Probabilidade (simples, união, interseção e condicional)",
-"Estatística (média, moda, mediana, variância, desvio padrão e gráficos)",
-"Noções de Geometria Analítica (ponto, reta e circunferência)"
-]},
-{ area:"5. Redação", items:[
-"Estrutura do texto dissertativo-argumentativo (Introdução, D1, D2 e Conclusão)",
-"Competência 1: Domínio da norma culta e estrutura sintática",
-"Competência 2: Compreensão do tema e uso produtivo de repertório sociocultural",
-"Competência 3: Projeto de texto e aprofundamento argumentativo",
-"Competência 4: Mecanismos de coesão (conectivos inter e intraparágrafos)",
-"Competência 5: Proposta de intervenção completa (Agente, Ação, Meio, Detalhamento e Finalidade)",
-"Repertórios por eixo: Educação, Grupos Vulneráveis, Tecnologia, Meio Ambiente, Saúde, Cultura e Justiça"
-]}
+  { area:"1. Linguagens e Códigos", items:[
+    "Interpretação de textos verbais e não verbais (charges, tirinhas, infográficos)",
+    "Funções da linguagem (referencial, emotiva, conativa, fática, metalinguística, poética)",
+    "Figuras de linguagem (metáfora, metonímia, ironia, antítese, paradoxo, eufemismo)",
+    "Variação linguística (regional, social, histórica, situacional) e preconceito linguístico",
+    "Coesão e coerência textual + Operadores argumentativos",
+    "Gêneros textuais e digitais",
+    "Classes de palavras (substantivo, adjetivo, pronome, verbo, advérbio, conjunção)",
+    "Sintaxe: termos da oração e período composto (coordenação e subordinação)",
+    "Concordância verbal e nominal",
+    "Regência verbal e nominal + Crase",
+    "Pontuação e efeitos de sentido",
+    "Literatura: Trovadorismo, Humanismo, Quinhentismo, Barroco e Arcadismo",
+    "Literatura: Romantismo, Realismo, Naturalismo, Parnasianismo e Simbolismo",
+    "Literatura: Pré-Modernismo e Modernismo (1ª, 2ª e 3ª fases)",
+    "Literatura Contemporânea, Afro-brasileira e Feminina",
+    "Artes: Vanguardas Europeias, Semana de 22, Arte Contemporânea e Patrimônio Cultural",
+    "Inglês: Estratégias de leitura, cognatos e interpretação de textos"
+  ]},
+  { area:"2. Ciências Humanas", items:[
+    "História Antiga: Grécia e Roma",
+    "Idade Média: Feudalismo e Igreja Católica",
+    "Idade Moderna: Expansão Marítima, Absolutismo, Renascimento e Iluminismo",
+    "Revolução Industrial e Revolução Francesa",
+    "Brasil Colônia: Economia açucareira, escravidão, mineração e revoltas",
+    "Brasil Império: Independência, Primeiro Reinado, Regências e Segundo Reinado",
+    "Primeira República: Oligarquias, Coronelismo e revoltas sociais",
+    "Era Vargas (1930–1945) e República Populista (1945–1964)",
+    "Regime Militar (1964–1985) e Redemocratização / Constituição de 1988",
+    "História Contemporânea: 1ª e 2ª Guerras Mundiais, Crise de 29 e Guerra Fria",
+    "História da África, Cultura Afro-Brasileira e Povos Indígenas",
+    "Geografia Física: Cartografia, escalas, fusos horários, geologia, relevo e solos",
+    "Climatologia, Hidrografia e Biomas / Domínios Morfoclimáticos do Brasil",
+    "Questões ambientais globais, recursos hídricos e matriz energética",
+    "Demografia, migrações e urbanização brasileira",
+    "Geografia Agrária: estrutura fundiária, agronegócio e conflitos no campo",
+    "Industrialização brasileira, globalização, blocos econômicos e geopolítica",
+    "Filosofia Antiga: Pré-Socráticos, Sócrates, Platão e Aristóteles",
+    "Filosofia Moderna: Racionalismo, Empirismo, Contratualismo e Kant",
+    "Filosofia Contemporânea: Nietzsche, Existencialismo, Escola de Frankfurt, Foucault e Arendt",
+    "Sociologia Clássica: Durkheim, Weber e Marx",
+    "Sociologia Contemporânea: Cultura, Indústria Cultural, Trabalho, Cidadania e Movimentos Sociais"
+  ]},
+  { area:"3. Ciências da Natureza", items:[
+    "Física — Cinemática (MRU, MRUV, queda livre, lançamentos e MCU)",
+    "Física — Dinâmica (Leis de Newton, forças, trabalho, potência, energia e impulsão)",
+    "Física — Estática e Hidrostática (densidade, pressão, Pascal e Arquimedes)",
+    "Física — Termologia (escalas, dilatação, calorimetria, propagação e termodinâmica)",
+    "Física — Óptica Geométrica (reflexão, espelhos, refração, lentes e visão)",
+    "Física — Ondulatória e Acústica (equação fundamental, fenômenos ondulatórios e som)",
+    "Física — Eletrostática e Eletrodinâmica (Leis de Ohm, circuitos, potência e consumo)",
+    "Física — Eletromagnetismo (campo magnético, força magnética e indução)",
+    "Química — Propriedades da matéria, separação de misturas e modelos atômicos",
+    "Química — Tabela Periódica, ligações químicas, geometria e forças intermoleculares",
+    "Química — Funções Inorgânicas (ácidos, bases, sais e óxidos) e reações",
+    "Química — Grandezas químicas (mol) e Cálculo Estequiométrico",
+    "Química — Soluções (concentração, diluição e mistura)",
+    "Química — Termoquímica (entalpia e Lei de Hess), Cinética e Equilíbrio Químico",
+    "Química — Eletroquímica (oxirredução, pilhas e eletrólise) e Radioatividade",
+    "Química — Química Orgânica (cadeias, funções, isomeria, reações e polímeros)",
+    "Química Ambiental (chuva ácida, efeito estufa, tratamento de água e lixo)",
+    "Biologia — Bioquímica celular e Citologia (membrana, organelas e divisão celular)",
+    "Biologia — Metabolismo energético (respiração celular, fermentação e fotossíntese)",
+    "Biologia — Fisiologia Humana (digestório, respiratório, cardiovascular, nervoso, endócrino)",
+    "Biologia — Imunologia (vacinas, soros) e Programas de Saúde (viroses, bacterioses, protozooses, verminoses)",
+    "Biologia — Genética (1ª e 2ª Leis de Mendel, heredogramas, ABO/Rh e Biotecnologia)",
+    "Biologia — Evolução (Lamarck, Darwin, Neodarwinismo e especiação)",
+    "Biologia — Ecologia (cadeias alimentares, ciclos biogeoquímicos, relações ecológicas e impactos)"
+  ]},
+  { area:"4. Matemática", items:[
+    "Conjuntos numéricos, operações básicas, potenciação e radiciação",
+    "Múltiplos, divisores, MMC e MDC",
+    "Razão, proporção, regra de três simples e composta e escalas",
+    "Porcentagem, juros simples e juros compostos",
+    "Equações e sistemas do 1º e 2º graus",
+    "Funções: Afim, Quadrática, Exponencial e Logarítmica",
+    "Progressão Aritmética (PA) e Progressão Geométrica (PG)",
+    "Geometria Plana: ângulos, triângulos, Pitágoras, polígonos, círculos e áreas",
+    "Geometria Espacial: prismas, cilindros, pirâmides, cones, esferas e projeções",
+    "Trigonometria no triângulo retângulo e no ciclo trigonométrico",
+    "Análise Combinatória (PFC, Permutação, Arranjo e Combinação)",
+    "Probabilidade (simples, união, interseção e condicional)",
+    "Estatística (média, moda, mediana, variância, desvio padrão e gráficos)",
+    "Noções de Geometria Analítica (ponto, reta e circunferência)"
+  ]},
+  { area:"5. Redação", items:[
+    "Estrutura do texto dissertativo-argumentativo (Introdução, D1, D2 e Conclusão)",
+    "Competência 1: Domínio da norma culta e estrutura sintática",
+    "Competência 2: Compreensão do tema e uso produtivo de repertório sociocultural",
+    "Competência 3: Projeto de texto e aprofundamento argumentativo",
+    "Competência 4: Mecanismos de coesão (conectivos inter e intraparágrafos)",
+    "Competência 5: Proposta de intervenção completa (Agente, Ação, Meio, Detalhamento e Finalidade)",
+    "Repertórios por eixo: Educação, Grupos Vulneráveis, Tecnologia, Meio Ambiente, Saúde, Cultura e Justiça"
+  ]}
 ];
-/* INICIALIZAÇÃO GERAL */
+
+const STORE_KEY = "studyspace_enem2027_v2";
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null") || {
+  dark: false, startDate: "2027-01-04", doneBlocks: {}, checklist: {},
+  masteredFc: {}, myFlashcards: [], errors: [], sessions: [], redacoes: []
+};
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  updateHomeStats();
+}
+
+function updateGreeting() {
+  const h = new Date().getHours();
+  const el = document.getElementById("greeting");
+  if (!el) return;
+  if (h >= 5 && h < 12) el.textContent = "Bom dia.";
+  else if (h >= 12 && h < 18) el.textContent = "Boa tarde.";
+  else el.textContent = "Boa noite.";
+}
+
+function showView(viewId) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll("#mainNav button").forEach(b => b.classList.toggle("active", b.dataset.view === viewId));
+  const target = document.getElementById(viewId);
+  if (target) target.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+document.querySelectorAll("#mainNav button").forEach(btn => btn.addEventListener("click", () => showView(btn.dataset.view)));
+
+function bindSubtabs(navId) {
+  const nav = document.getElementById(navId);
+  if (!nav) return;
+  nav.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      nav.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      nav.parentElement.querySelectorAll(".subpanel").forEach(p => p.classList.remove("active"));
+      const sub = document.getElementById(btn.dataset.sub);
+      if (sub) sub.classList.add("active");
+    });
+  });
+}
+bindSubtabs("revTabs");
+bindSubtabs("redTabs");
+
+if (state.dark) document.body.classList.add("dark");
+document.getElementById("themeBtn")?.addEventListener("click", () => {
+  state.dark = !state.dark;
+  document.body.classList.toggle("dark", state.dark);
+  saveState();
+});
+document.getElementById("backupBtn")?.addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "study-space-enem2027-backup.json";
+  a.click();
+});
+
+const MONTH_MAP = [
+  { name:"Janeiro", weeks:[1,2,3,4] }, { name:"Fevereiro", weeks:[5,6,7,8] },
+  { name:"Março", weeks:[9,10,11,12,13] }, { name:"Abril", weeks:[14,15,16,17] },
+  { name:"Maio", weeks:[18,19,20,21] }, { name:"Junho", weeks:[22,23,24,25,26] },
+  { name:"Julho", weeks:[27,28,29,30] }, { name:"Agosto", weeks:[31,32,33,34] },
+  { name:"Setembro", weeks:[35,36,37,38,39] }, { name:"Outubro", weeks:[40,41,42,43] },
+  { name:"Novembro", weeks:[44] }
+];
+
+function getWeekDates(weekIndex) {
+  const base = new Date((state.startDate || "2027-01-04") + "T00:00:00");
+  const start = new Date(base);
+  start.setDate(base.getDate() + weekIndex * 7);
+  const days = [];
+  const names = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    const dd = String(d.getDate()).padStart(2, "0");
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+days.push({ label: names[i], dateStr: dd + "/" + mm, iso: d.toISOString().slice(0, 10) });
+}
+return days;
+}
+function getCurrentWeekNumber() {
+const base = new Date((state.startDate || "2027-01-04") + "T00:00:00");
+const diffDays = Math.floor((new Date() - base) / 86400000);
+if (diffDays < 0) return 1;
+return Math.min(Math.max(Math.floor(diffDays / 7) + 1, 1), 44);
+}
+function renderSchedule() {
+const container = document.getElementById("scheduleContainer");
+if (!container) return;
+const search = (document.getElementById("weekSearch")?.value || "").toLowerCase();
+const mFilter = document.getElementById("monthFilter")?.value || "Todos";
+const currentWk = getCurrentWeekNumber();
+const todayIso = new Date().toISOString().slice(0, 10);
+let html = "";
+MONTH_MAP.forEach(m => {
+if (mFilter !== "Todos" && mFilter !== m.name) return;
+const monthWeeks = SCHEDULE_WEEKS.filter(w => m.weeks.includes(w.num));
+let monthHtml = "";
+monthWeeks.forEach(w => {
+const wDays = getWeekDates(w.num - 1);
+if (search && !JSON.stringify(w).toLowerCase().includes(search)) return;
+const isCurrent = w.num === currentWk;
+const colsHtml = wDays.map((dObj, dIdx) => {
+const dayData = w.days[dIdx] || { name: dObj.label, blocks: [] };
+const isSat = dIdx === 5, isSun = dIdx === 6, isToday = dObj.iso === todayIso;
+let blocksHtml = "";
+if (isSun && !dayData.blocks.length) {
+blocksHtml = '🌿 Domingo Livre
+Descanso e recuperação mental.';
+} else {
+dayData.blocks.forEach((blk, bIdx) => {
+const bId = "w" + w.num + "_d" + dIdx + "_b" + bIdx;
+const checked = !!state.doneBlocks[bId];
+const cls = getSubClass(blk.subject || blk.text);
+blocksHtml += '<input type="checkbox" ' + (checked ? 'checked' : '') + ' onchange="toggleBlock('' + bId + '')">' + blk.subject + ': ' + blk.text + '';
+});
+}
+return '' + dObj.label + ' · ' + dObj.dateStr + '' + blocksHtml + '';
+}).join("");
+monthHtml += 'Semana ' + String(w.num).padStart(2, "0") + ' · ' + wDays[0].dateStr + ' a ' + wDays[6].dateStr + '' + (isCurrent ? ' Semana Atual' : '') + 'Ver grade semanal ▾' + colsHtml + '';
+});
+if (monthHtml) html += '📅 ' + m.name + ' 2027' + monthHtml + '';
+});
+container.innerHTML = html;
+const days = getWeekDates(currentWk - 1);
+const titleEl = document.getElementById("homeWeekTitle");
+const stripEl = document.getElementById("homeMiniDays");
+if (titleEl) titleEl.textContent = "Semana " + String(currentWk).padStart(2, "0") + " (" + days[0].dateStr + " a " + days[6].dateStr + ")";
+if (stripEl) stripEl.innerHTML = days.map(d => '' + d.label + '' + d.dateStr.slice(0, 2) + '').join("");
+}
+function toggleBlock(bId) { state.doneBlocks[bId] = !state.doneBlocks[bId]; saveState(); renderSchedule(); }
+document.getElementById("startDateInput")?.addEventListener("change", e => { state.startDate = e.target.value || "2027-01-04"; saveState(); renderSchedule(); });
+document.getElementById("weekSearch")?.addEventListener("input", renderSchedule);
+document.getElementById("monthFilter")?.addEventListener("change", renderSchedule);
+document.getElementById("expandAllWeeks")?.addEventListener("click", () => document.querySelectorAll("#scheduleContainer .week-body").forEach(b => b.style.display = "block"));
+document.getElementById("collapseAllWeeks")?.addEventListener("click", () => document.querySelectorAll("#scheduleContainer .week-body").forEach(b => b.style.display = "none"));
+document.getElementById("recoverBtn")?.addEventListener("click", () => {
+const box = document.getElementById("recoveryLogBox");
+const currentWk = getCurrentWeekNumber();
+let pending = [];
+SCHEDULE_WEEKS.forEach(w => {
+if (w.num >= currentWk) return;
+w.days.forEach((d, dIdx) => {
+if (dIdx === 6) return;
+d.blocks.forEach((blk, bIdx) => {
+if (!state.doneBlocks["w" + w.num + "_d" + dIdx + "_b" + bIdx]) pending.push("Sem. " + w.num + " (" + d.name + "): " + blk.subject + " — " + blk.text);
+});
+});
+});
+box.style.display = "block";
+if (!pending.length) {
+box.innerHTML = '✨ Tudo em dia! Nenhum conteúdo atrasado antes da Semana ' + String(currentWk).padStart(2, "0") + '.';
+} else {
+const perDay = Math.min(2, Math.ceil(pending.length / 6));
+box.innerHTML = '↻ Recuperação Inteligente (' + pending.length + ' pendências)FecharDilua até ' + perDay + ' tópico(s) extra(s) por dia de Segunda a Sábado (preservando o domingo livre):' + pending.slice(0, 8).map(p => '• ' + p + '').join("") + '';
+}
+});
+function renderChecklist() {
+const container = document.getElementById("checklistContainer");
+if (!container) return;
+const areaFilter = document.getElementById("chkAreaFilter")?.value || "Todas";
+const q = (document.getElementById("chkSearch")?.value || "").toLowerCase();
+let total = 0, studied = 0;
+container.innerHTML = CHECKLIST_DATA.map((a, aIdx) => {
+if (areaFilter !== "Todas" && !a.area.toLowerCase().includes(areaFilter.toLowerCase())) return "";
+const filtered = a.items.filter(label => {
+total++;
+const id = "chk_" + aIdx + "" + label.slice(0, 22);
+if (state.checklist[id]?.e) studied++;
+return !q || label.toLowerCase().includes(q);
+});
+if (!filtered.length) return "";
+return '' + a.area + '' + filtered.length + ' tópicos' + filtered.map(label => {
+const id = "chk" + aIdx + "_" + label.slice(0, 22);
+const st = state.checklist[id] || { e: false, x: false, r: false };
+return '' + label + '<input type="checkbox" ' + (st.e ? 'checked' : '') + ' onchange="toggleChk('' + id + '','e')">Estudado<input type="checkbox" ' + (st.x ? 'checked' : '') + ' onchange="toggleChk('' + id + '','x')">Exercícios<input type="checkbox" ' + (st.r ? 'checked' : '') + ' onchange="toggleChk('' + id + '','r')">Revisado';
+}).join("") + '';
+}).join("");
+const badge = document.getElementById("chkGlobalBadge");
+if (badge) badge.textContent = (total ? Math.round((studied / total) * 100) : 0) + "% estudado";
+}
+function toggleChk(id, k) {
+if (!state.checklist[id]) state.checklist[id] = { e: false, x: false, r: false };
+state.checklist[id][k] = !state.checklist[id][k];
+saveState(); renderChecklist();
+}
+document.getElementById("chkAreaFilter")?.addEventListener("change", renderChecklist);
+document.getElementById("chkSearch")?.addEventListener("input", renderChecklist);
+let fcFiltered = [...READY_FLASHCARDS], fcIndex = 0, fcFlipped = false;
+function filterReadyFlashcards() {
+const sub = document.getElementById("fcSubFilter")?.value || "Todas";
+const topicSel = document.getElementById("fcTopicFilter");
+const curTopic = topicSel?.value || "Todos";
+const bySub = sub === "Todas" ? READY_FLASHCARDS : READY_FLASHCARDS.filter(c => c.sub === sub);
+if (topicSel) {
+const topics = ["Todos", ...new Set(bySub.map(c => c.topic))];
+topicSel.innerHTML = topics.map(t => '<option value="' + t + '"' + (t === curTopic ? ' selected' : '') + '>' + (t === "Todos" ? "Todos os assuntos" : t) + '').join("");
+}
+const finalTopic = topicSel?.value || "Todos";
+fcFiltered = finalTopic === "Todos" ? bySub : bySub.filter(c => c.topic === finalTopic);
+fcIndex = 0; fcFlipped = false; renderReadyCard();
+}
+function renderReadyCard() {
+const box = document.getElementById("fcCardBox");
+if (!box || !fcFiltered.length) return;
+const card = fcFiltered[fcIndex], cls = getSubClass(card.sub);
+box.className = cls;
+document.getElementById("fcCounter").textContent = (fcIndex + 1) + " / " + fcFiltered.length;
+document.getElementById("fcDiffLabel").textContent = "Nível: " + card.diff;
+document.getElementById("fcTagsRow").innerHTML = '' + card.sub + '' + card.topic + '' + card.subtopic + '';
+box.innerHTML = !fcFlipped
+? 'PERGUNTA · CLIQUE PARA VIRAR' + card.q + ''
+: 'RESPOSTA & EXPLICAÇÃO' + card.a + '💡 ' + card.exp + '';
+const mCount = Object.values(state.masteredFc).filter(Boolean).length;
+document.getElementById("fcMasteredCount").textContent = mCount;
+document.getElementById("fcMasteredBar").style.width = Math.round((mCount / READY_FLASHCARDS.length) * 100) + "%";
+}
+function flipReadyCard() { fcFlipped = !fcFlipped; renderReadyCard(); }
+function nextReadyCard() { if (fcFiltered.length) { fcIndex = (fcIndex + 1) % fcFiltered.length; fcFlipped = false; renderReadyCard(); } }
+function prevReadyCard() { if (fcFiltered.length) { fcIndex = (fcIndex - 1 + fcFiltered.length) % fcFiltered.length; fcFlipped = false; renderReadyCard(); } }
+document.getElementById("fcSubFilter")?.addEventListener("change", () => { document.getElementById("fcTopicFilter").value = "Todos"; filterReadyFlashcards(); });
+document.getElementById("fcTopicFilter")?.addEventListener("change", filterReadyFlashcards);
+document.getElementById("fcShuffleBtn")?.addEventListener("click", () => { fcFiltered.sort(() => Math.random() - 0.5); fcIndex = 0; fcFlipped = false; renderReadyCard(); });
+document.getElementById("fcMarkMasteredBtn")?.addEventListener("click", () => { if (fcFiltered.length) { const id = fcFiltered[fcIndex].id; state.masteredFc[id] = !state.masteredFc[id]; saveState(); renderReadyCard(); } });
+function renderMyFlashcards() {
+const list = document.getElementById("myFcList");
+if (!list) return;
+document.getElementById("myFcCount").textContent = state.myFlashcards.length + " cartões";
+list.innerHTML = state.myFlashcards.length ? state.myFlashcards.map(c => '' + c.subject + ' ' + (c.topic || '') + 'EditarExcluirP: ' + c.front + 'R: ' + c.back + '').join("") : 'Nenhum cartão pessoal criado ainda.';
+}
+document.getElementById("saveMyFcBtn")?.addEventListener("click", () => {
+const editId = document.getElementById("myFcEditId").value, subject = document.getElementById("myFcSubject").value, topic = document.getElementById("myFcTopic").value.trim(), front = document.getElementById("myFcFront").value.trim(), back = document.getElementById("myFcBack").value.trim();
+if (!front || !back) return;
+if (editId) { const i = state.myFlashcards.findIndex(x => x.id === editId); if (i > -1) state.myFlashcards[i] = { id: editId, subject, topic, front, back }; }
+else state.myFlashcards.unshift({ id: "myfc_" + Date.now(), subject, topic, front, back });
+document.getElementById("myFcEditId").value = ""; document.getElementById("myFcTopic").value = ""; document.getElementById("myFcFront").value = ""; document.getElementById("myFcBack").value = "";
+document.getElementById("myFcFormTitle").textContent = "Criar Flashcard Pessoal"; document.getElementById("cancelEditMyFcBtn").style.display = "none";
+saveState(); renderMyFlashcards();
+});
+function editMyFc(id) {
+const c = state.myFlashcards.find(x => x.id === id); if (!c) return;
+document.getElementById("myFcEditId").value = c.id; document.getElementById("myFcSubject").value = c.subject; document.getElementById("myFcTopic").value = c.topic; document.getElementById("myFcFront").value = c.front; document.getElementById("myFcBack").value = c.back;
+document.getElementById("myFcFormTitle").textContent = "Editar Flashcard"; document.getElementById("cancelEditMyFcBtn").style.display = "inline-block";
+}
+function deleteMyFc(id) { if (confirm("Excluir este flashcard?")) { state.myFlashcards = state.myFlashcards.filter(x => x.id !== id); saveState(); renderMyFlashcards(); } }
+function renderErrors() {
+const list = document.getElementById("errList");
+if (!list) return;
+document.getElementById("errCount").textContent = state.errors.length + " erros";
+list.innerHTML = state.errors.length ? state.errors.map(e => '' + e.subject + ' ' + e.topic + ' · ' + e.reason + 'Excluir' + e.note + '').join("") : 'Nenhum erro registrado ainda.';
+}
+document.getElementById("saveErrorBtn")?.addEventListener("click", () => {
+const subject = document.getElementById("errSubject").value, topic = document.getElementById("errTopic").value.trim(), reason = document.getElementById("errReason").value, note = document.getElementById("errNote").value.trim();
+if (!topic || !note) return;
+state.errors.unshift({ id: "err_" + Date.now(), subject, topic, reason, note });
+document.getElementById("errTopic").value = ""; document.getElementById("errNote").value = "";
+saveState(); renderErrors();
+});
+function deleteError(id) { if (confirm("Excluir este erro?")) { state.errors = state.errors.filter(x => x.id !== id); saveState(); renderErrors(); } }
+function renderSessionHistory() {
+const list = document.getElementById("sessionHistoryList");
+if (!list) return;
+list.innerHTML = state.sessions.length ? state.sessions.map(s => '' + s.subject + ' ' + s.minutes + ' min · ' + s.date + 'Excluir sessão').join("") : 'Nenhuma sessão registrada ainda.';
+}
+function deleteSession(id) { if (confirm("Excluir apenas esta sessão?")) { state.sessions = state.sessions.filter(x => x.id !== id); saveState(); renderSessionHistory(); } }
+const AXIS_COLORS = { "Educação":"c-fis","Grupos Vulneráveis":"c-port","Tecnologia":"c-mat","Meio Ambiente":"c-bio","Saúde":"c-qui","Cultura":"c-hist","Trabalho e Economia":"c-lit","Segurança e Justiça":"c-soc" };
+function renderRedacaoHub() {
+const colors = ["c-port", "c-mat", "c-hist", "c-bio", "c-fis"];
+document.getElementById("competenciasList").innerHTML = COMPETENCIAS_ENEM.map((c, i) => '' + c.num + ' — ' + c.title + '' + c.pts + '' + c.desc + '💡 Dica prática: ' + c.tip + '').join("");
+document.getElementById("redacaoAulasList").innerHTML = REDACAO_AULAS.map(g => '' + g.group + '' + g.items.map(it => '' + it.title + '' + it.prof + 'Assistir aula ↗').join("") + '').join("");
+renderRepertorios(); renderRedacaoRegistro();
+}
+function renderRepertorios() {
+const q = (document.getElementById("repSearchInput")?.value || "").toLowerCase();
+const axis = document.getElementById("repAxisSelect")?.value || "Todos";
+const type = document.getElementById("repTypeSelect")?.value || "Todos";
+const filtered = REPERTORIOS_DATA.filter(r => (axis === "Todos" || r.axis === axis) && (type === "Todos" || r.type.includes(type)) && (!q || (r.title + r.author + r.synthesis + r.usage).toLowerCase().includes(q)));
+document.getElementById("repertoriosGrid").innerHTML = filtered.map(r => '<div class="rep-card ' + (AXIS_COLORS[r.axis] || "c-sim") + '">' + r.type + '' + r.axis + '' + r.title + '👤 ' + r.author + '📌 Síntese: ' + r.synthesis + '🎯 Para que serve / Como encaixar: ' + r.usage + '').join("");
+}
+document.getElementById("repSearchInput")?.addEventListener("input", renderRepertorios);
+document.getElementById("repAxisSelect")?.addEventListener("change", renderRepertorios);
+document.getElementById("repTypeSelect")?.addEventListener("change", renderRepertorios);
+document.getElementById("copyGeminiPrompt")?.addEventListener("click", () => {
+navigator.clipboard.writeText(document.getElementById("geminiPromptText").textContent);
+const btn = document.getElementById("copyGeminiPrompt"); btn.textContent = "✅ Instrução copiada!";
+setTimeout(() => btn.textContent = "📋 Copiar instrução", 2000);
+});
+function renderRedacaoRegistro() {
+const total = state.redacoes.length;
+document.getElementById("regTotal").textContent = total;
+if (!total) { document.getElementById("regAvg").textContent = "—"; document.getElementById("regMax").textContent = "—"; document.getElementById("regList").innerHTML = 'Nenhuma redação registrada ainda.'; return; }
+const scores = state.redacoes.map(r => r.total);
+document.getElementById("regAvg").textContent = Math.round(scores.reduce((a, b) => a + b, 0) / total);
+document.getElementById("regMax").textContent = Math.max(...scores);
+document.getElementById("regList").innerHTML = state.redacoes.map(r => '' + r.theme + 'Nota: ' + r.total + 'Data: ' + r.date + ' · C1: ' + r.c1 + ' | C2: ' + r.c2 + ' | C3: ' + r.c3 + ' | C4: ' + r.c4 + ' | C5: ' + r.c5 + '' + (r.notes ? '📝 ' + r.notes + '' : '') + '').join("");
+}
+document.getElementById("saveRedacaoBtn")?.addEventListener("click", () => {
+const theme = document.getElementById("regTheme").value.trim(), date = document.getElementById("regDate").value || new Date().toLocaleDateString("pt-BR");
+const c1 = Number(document.getElementById("regC1").value || 0), c2 = Number(document.getElementById("regC2").value || 0), c3 = Number(document.getElementById("regC3").value || 0), c4 = Number(document.getElementById("regC4").value || 0), c5 = Number(document.getElementById("regC5").value || 0), notes = document.getElementById("regNotes").value.trim();
+if (!theme) return;
+state.redacoes.unshift({ id: "red_" + Date.now(), theme, date, c1, c2, c3, c4, c5, total: c1 + c2 + c3 + c4 + c5, notes });
+document.getElementById("regTheme").value = ""; document.getElementById("regNotes").value = "";
+saveState(); renderRedacaoRegistro();
+});
+function renderChannels() {
+const filter = document.getElementById("channelSubFilter")?.value || "Todas";
+const groups = filter === "Todas" ? YOUTUBE_CHANNELS : YOUTUBE_CHANNELS.filter(g => g.subject === filter);
+document.getElementById("channelsContainer").innerHTML = groups.map(g => '' + g.subject + '' + g.channels.length + ' canal(is)' + g.channels.map(ch => '' + ch.name + 'Acessar canal').join("") + '').join("");
+}
+document.getElementById("channelSubFilter")?.addEventListener("change", renderChannels);
+function renderUniversities() {
+document.getElementById("unisGrid").innerHTML = UNIVERSITIES_NOTURNO.map(u => '' + u.year + 'Direito Noturno' + u.uni + '' + u.campus + 'Ampla Concorrência' + u.ampla + 'Modalidades de Cotas' + u.cotas + '' + u.note + '').join("");
+}
+let timerSeconds = 50 * 60, timerInitial = 50 * 60, timerInterval = null;
+function updateClockDisplay() {
+const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0"), s = String(timerSeconds % 60).padStart(2, "0");
+document.getElementById("clockDisplay").textContent = m + ":" + s;
+}
+function setTimerMode(mins) { clearInterval(timerInterval); timerInterval = null; timerInitial = mins * 60; timerSeconds = timerInitial; updateClockDisplay(); }
+document.getElementById("timerStartBtn")?.addEventListener("click", () => { if (!timerInterval) timerInterval = setInterval(() => { if (timerSeconds > 0) { timerSeconds--; updateClockDisplay(); } else { clearInterval(timerInterval); timerInterval = null; alert("Sessão concluída!"); } }, 1000); });
+document.getElementById("timerPauseBtn")?.addEventListener("click", () => { clearInterval(timerInterval); timerInterval = null; });
+document.getElementById("timerResetBtn")?.addEventListener("click", () => setTimerMode(Math.round(timerInitial / 60)));
+document.getElementById("timerFinishBtn")?.addEventListener("click", () => {
+const elapsed = Math.max(1, Math.round((timerInitial - timerSeconds) / 60) || Math.round(timerInitial / 60));
+const subject = document.getElementById("timerSubject").value;
+state.sessions.unshift({ id: "ses_" + Date.now(), subject, minutes: elapsed, date: new Date().toLocaleDateString("pt-BR") });
+saveState(); renderSessionHistory(); alert("Sessão salva no histórico!");
+});
+function updateHomeStats() {
+const totalMins = state.sessions.reduce((acc, s) => acc + (s.minutes || 0), 0);
+document.getElementById("hoursTotal").textContent = Math.floor(totalMins / 60) + "h " + String(totalMins % 60).padStart(2, "0") + "min";
+document.getElementById("doneTotal").textContent = Object.values(state.doneBlocks).filter(Boolean).length;
+document.getElementById("cardsTotal").textContent = Object.values(state.masteredFc).filter(Boolean).length;
+document.getElementById("errorsTotal").textContent = state.errors.length;
+}
 updateGreeting();
 setInterval(updateGreeting, 60000);
 renderSchedule();
