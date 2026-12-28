@@ -236,6 +236,51 @@ body.dark .timer-face{background:linear-gradient(145deg,#53394c,#3b2a3d);border-
 body.dark .timer-card .eyebrow,body.dark .timer-card #timerStatus,body.dark .dial-caption{color:#e9c5dc}
 body.dark .timer-card input,body.dark .timer-card select{background:#392b3b;color:#fff0f8;border-color:#65485e}
 
+/* Superfícies coloridas e organização semanal */
+:root{--surface-shadow:0 1px 2px rgba(255,255,255,.78) inset,0 4px 8px rgba(63,39,60,.07),0 12px 24px rgba(63,39,60,.09)}
+.card,.rep,.day,.fc{box-shadow:var(--surface-shadow)}
+:is(.card,.rep,.fc,.blk)[class*="c-"]{
+  background-image:linear-gradient(145deg,rgba(255,255,255,.30),transparent 58%,rgba(78,47,76,.055));
+  box-shadow:0 1px 2px rgba(255,255,255,.8) inset,0 3px 6px rgba(69,41,65,.10),0 9px 18px rgba(69,41,65,.12);
+  border:1px solid rgba(255,255,255,.56);
+}
+.blk{margin:2px 0}
+.home-hero{box-shadow:0 1px 2px rgba(255,255,255,.85) inset,0 7px 18px rgba(114,71,108,.12),0 15px 30px rgba(114,71,108,.09)}
+.pill,.tabs button.active{box-shadow:0 1px 2px rgba(255,255,255,.55) inset,0 2px 5px rgba(74,50,68,.10)}
+.schedule-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:15px;align-items:start}
+.schedule-days .day{padding:14px;gap:10px}
+.schedule-days .day-head{font-size:15px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.schedule-days .day.sat .day-head{border-color:rgba(145,108,35,.25)}
+.annual-list{display:grid;gap:7px;margin-top:14px}
+.annual-row{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);box-shadow:0 1px 1px rgba(255,255,255,.5) inset,0 2px 5px rgba(65,42,60,.06);cursor:pointer}
+.annual-row input{width:18px;height:18px;flex:none;margin:2px 0 0;padding:0;accent-color:#926080}
+.annual-row:has(input:checked) span{text-decoration:line-through;opacity:.72}
+.annual-extra{margin-top:16px}.annual-extra summary{font-weight:700;cursor:pointer}
+body.dark{--surface-shadow:0 1px 2px rgba(255,255,255,.07) inset,0 8px 22px rgba(0,0,0,.28)}
+body.dark :is(.card,.rep,.fc,.blk)[class*="c-"]{background-image:linear-gradient(145deg,rgba(255,255,255,.035),transparent 70%,rgba(0,0,0,.08));border-color:rgba(255,255,255,.09);box-shadow:0 1px 2px rgba(255,255,255,.05) inset,0 6px 16px rgba(0,0,0,.28)}
+@media(max-width:600px){.schedule-days{grid-template-columns:1fr}}
+
+.c-Matemática{--shade:111,82,164}
+.c-Física{--shade:65,117,172}
+.c-Química{--shade:55,132,111}
+.c-Biologia{--shade:83,130,63}
+.c-Português{--shade:172,78,119}
+.c-Literatura{--shade:173,103,71}
+.c-Inglês{--shade:92,95,171}
+.c-Artes{--shade:143,77,163}
+.c-História{--shade:160,119,39}
+.c-Geografia{--shade:56,124,132}
+.c-Filosofia{--shade:127,102,81}
+.c-Sociologia{--shade:163,74,82}
+.c-Redação{--shade:169,72,109}
+.c-Simulado{--shade:89,107,135}
+:is(.card,.rep,.fc,.blk)[class*="c-"]{
+ box-shadow:0 1px 2px rgba(255,255,255,.8) inset,0 3px 6px rgba(var(--shade,69,41,65),.14),0 9px 18px rgba(var(--shade,69,41,65),.18)
+}
+body.dark :is(.card,.rep,.fc,.blk)[class*="c-"]{box-shadow:0 1px 2px rgba(255,255,255,.05) inset,0 6px 16px rgba(0,0,0,.28)}
+
+#v-cron .schedule-tabs button{background:transparent;color:var(--muted);border:0;box-shadow:none}
+#v-cron .schedule-tabs button.active{background:var(--panel);color:var(--ink);box-shadow:0 2px 6px rgba(74,50,68,.15)}
 </style>
 </head>
 <body>
@@ -327,6 +372,46 @@ function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart
 function monthLabel(key){ const [y,m]=key.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}); }
 function scheduleMonths(){ return Array.from(new Set(DATA.SCHEDULE_WEEKS.flatMap(w=>weekDates(w.num-1).map(monthKey)))); }
 let scheduleMode="week";
+let annualEntries=new Map();
+function checklistSubject(ai,ii,label){
+  if(ai===3)return "Matemática";
+  if(ai===4)return "Redação";
+  if(ai===0){if(label.startsWith("Literatura"))return "Literatura";if(label.startsWith("Artes"))return "Artes";if(label.startsWith("Inglês"))return "Inglês";return "Português";}
+  if(ai===1){if(ii<=10)return "História";if(ii<=16)return "Geografia";if(ii<=19)return "Filosofia";return "Sociologia";}
+  if(ai===2){if(ii<=7)return "Física";if(ii<=16)return "Química";return "Biologia";}
+  return "";
+}
+function getAnnualTopics(sub){
+  const topics=new Map(), norm=t=>t.toLocaleLowerCase("pt-BR").trim();
+  DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((day,di)=>day.blocks.forEach((b,bi)=>{
+    if(b.subject!==sub)return;
+    const label=parseTag(b.text).txt, key=norm(label);
+    if(!topics.has(key))topics.set(key,{label,keys:[]});
+    topics.get(key).keys.push("w"+w.num+"_d"+di+"_b"+bi);
+  })));
+  return Array.from(topics.values());
+}
+function renderAnnual(sub){
+  annualEntries=new Map();
+  const topics=getAnnualTopics(sub), extras=[];
+  DATA.CHECKLIST_DATA.forEach((area,ai)=>area.items.forEach((label,ii)=>{
+    if(checklistSubject(ai,ii,label)===sub)extras.push({label,id:"c"+ai+"_"+ii});
+  }));
+  const query=$("monthSearch").value.trim().toLowerCase();
+  S.annual=S.annual||{};
+  const isDone=t=>S.annual[sub+"|"+t.label] ?? t.keys.some(k=>S.done[k]);
+  const completed=topics.filter(isDone).length;
+  const rows=topics.map((t,i)=>{
+    const id="annual_"+i;annualEntries.set(id,{...t,annualKey:sub+"|"+t.label});
+    if(query&&!t.label.toLowerCase().includes(query))return "";
+    const checked=isDone(t);
+    return '<label class="annual-row"><input type="checkbox" data-annual="'+id+'"'+(checked?' checked':'')+'><span>'+esc(t.label)+'</span></label>';
+  }).join("");
+  const extraRows=extras.filter(t=>!query||t.label.toLowerCase().includes(query)).map(t=>'<label class="annual-row"><input type="checkbox" data-chk="'+t.id+'|e"'+((S.chk[t.id]||{}).e?' checked':'')+'><span>'+esc(t.label)+'</span></label>').join("");
+  const pct=topics.length?Math.round(completed/topics.length*100):0;
+  $("wkBody").innerHTML='<div class="card annual-card"><div class="row"><h3>'+esc(sub)+' · checklist anual</h3><span class="pill">'+completed+' / '+topics.length+' estudados</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="annual-list">'+(rows||'<div class="muted">Nenhum conteúdo encontrado.</div>')+'</div>'
+   +(extraRows?'<details class="annual-extra" open><summary>Conteúdos complementares</summary><div class="annual-list">'+extraRows+'</div></details>':'')+'</div>';
+}
 function renderWeek(){
   const months=scheduleMonths(), now=monthKey(new Date());
   if(!Number.isInteger(S.week)||S.week<1||S.week>DATA.SCHEDULE_WEEKS.length) S.week=currentWeek();
@@ -335,39 +420,39 @@ function renderWeek(){
   document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.classList.toggle("active",b.dataset.scheduleMode===scheduleMode));
   $("scheduleNav").style.display=scheduleMode==="subject"?"none":"";
   subject.options[0].disabled=scheduleMode==="subject";
-  if(scheduleMode==="subject"&&!subject.value) subject.value=MATERIAS[0];
+  if(scheduleMode==="subject"&&!subject.value)subject.value=MATERIAS[0];
   if(scheduleMode==="week"){
     sel.innerHTML=DATA.SCHEDULE_WEEKS.map(w=>{const d=weekDates(w.num-1);return '<option value="'+w.num+'">Semana '+String(w.num).padStart(2,"0")+' · '+fmt(d[0])+' a '+fmt(d[6])+'</option>';}).join("");
-    sel.value=String(S.week);
-    $("wkPrev").disabled=S.week<=1; $("wkNext").disabled=S.week>=DATA.SCHEDULE_WEEKS.length;
-    $("wkNow").textContent="Semana atual";
+    sel.value=String(S.week);$("wkPrev").disabled=S.week<=1;$("wkNext").disabled=S.week>=DATA.SCHEDULE_WEEKS.length;$("wkNow").textContent="Semana atual";
   }else if(scheduleMode==="month"){
     sel.innerHTML=months.map(k=>'<option value="'+k+'">'+esc(monthLabel(k))+'</option>').join("");
-    sel.value=S.month;
-    $("wkPrev").disabled=months.indexOf(S.month)<=0; $("wkNext").disabled=months.indexOf(S.month)>=months.length-1;
-    $("wkNow").textContent="Mês atual";
+    sel.value=S.month;$("wkPrev").disabled=months.indexOf(S.month)<=0;$("wkNext").disabled=months.indexOf(S.month)>=months.length-1;$("wkNow").textContent="Mês atual";
   }
+  if(scheduleMode==="subject"){renderAnnual(subject.value);$("startIn").value=S.start;return;}
   const sub=subject.value, query=$("monthSearch").value.trim().toLowerCase(), groups=new Map();
   let total=0,done=0;
   DATA.SCHEDULE_WEEKS.forEach(w=>{
     if(scheduleMode==="week"&&w.num!==S.week)return;
     w.days.forEach((day,di)=>{
       if(scheduleMode==="month"&&monthKey(weekDates(w.num-1)[di])!==S.month)return;
+      const blocks=[];
       day.blocks.forEach((block,bi)=>{
         if(sub&&block.subject!==sub)return;
         total++;if(S.done["w"+w.num+"_d"+di+"_b"+bi])done++;
         if(query&&!(block.subject+" "+block.text).toLowerCase().includes(query))return;
-        const key=scheduleMode==="subject"?"Semana "+String(w.num).padStart(2,"0"):block.subject;
-        if(!groups.has(key))groups.set(key,[]);
-        groups.get(key).push(blockHtml(w.num,di,bi,block));
+        blocks.push(blockHtml(w.num,di,bi,block));
       });
+      if(scheduleMode==="week"||blocks.length){
+        const key=scheduleMode==="week"?di:day.name+" "+fmt(weekDates(w.num-1)[di]);
+        groups.set(key,{blocks,di,date:weekDates(w.num-1)[di]});
+      }
     });
   });
-  const dates=weekDates(S.week-1);
-  const title=scheduleMode==="week"?"Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]):scheduleMode==="month"?monthLabel(S.month):sub;
+  const dates=weekDates(S.week-1),title=scheduleMode==="week"?"Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]):monthLabel(S.month);
   const pct=total?Math.round(done/total*100):0;
   $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
-    +(groups.size?'<div class="month-grid">'+Array.from(groups,([name,blocks])=>'<article class="card"><h3>'+esc(name)+'</h3><div class="stack">'+blocks.join("")+'</div></article>').join("")+'</div>':'<div class="card muted">Nenhum conteúdo encontrado.</div>');
+   +'<div class="schedule-days">'+Array.from(groups.values(),g=>'<article class="day'+(g.di===5?' sat':g.di===6?' dom':'')+'"><div class="day-head">'+DIAS[g.di]+'<span>'+fmt(g.date)+'</span></div>'
+   +(g.blocks.length?g.blocks.join(""):'<div class="small muted">'+(g.di===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'</article>').join("")+'</div>';
   $("startIn").value=S.start;
 }
 function renderDayView(){}
@@ -527,8 +612,16 @@ function bind(){
   });
   document.addEventListener("change", function(e){
     const t = e.target;
-    if (t.dataset.blk) { S.done[t.dataset.blk] = t.checked; save(); renderWeek(); renderDayView(); return renderHome(); }
-    if (t.dataset.chk) { const p = t.dataset.chk.split("|"); S.chk[p[0]] = S.chk[p[0]] || {}; S.chk[p[0]][p[1]] = t.checked; save(); return renderChk(); }
+    if (t.dataset.annual) {
+      const entry=annualEntries.get(t.dataset.annual);if(!entry)return;
+      S.annual=S.annual||{};S.annual[entry.annualKey]=t.checked;
+      if(entry.keys.length===1)S.done[entry.keys[0]]=t.checked;
+      save();renderWeek();renderHome();return;
+    }
+    if (t.dataset.blk) { S.done[t.dataset.blk] = t.checked;
+      if(S.annual) DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((d,di)=>d.blocks.forEach((b,bi)=>{if("w"+w.num+"_d"+di+"_b"+bi===t.dataset.blk)delete S.annual[b.subject+"|"+parseTag(b.text).txt];})));
+      save(); renderWeek(); renderDayView(); return renderHome(); }
+    if (t.dataset.chk) { const p = t.dataset.chk.split("|"); S.chk[p[0]] = S.chk[p[0]] || {}; S.chk[p[0]][p[1]] = t.checked; save(); renderChk(); if(scheduleMode==="subject")renderWeek(); return; }
     if (t.dataset.rv) { S.chk["rv_" + t.dataset.rv] = t.checked; save(); }
   });
   document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.addEventListener("click",()=>{
