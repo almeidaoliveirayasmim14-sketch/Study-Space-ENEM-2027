@@ -607,6 +607,40 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
 #ssGameHub .sg-feedback{padding:12px;border:1px solid var(--sg-line);border-radius:12px;background:var(--sg-soft)}
 #ssGameHub .sg-quiz-exit{margin-top:12px}
 </style>
+<style id="ss-motion-style">/* Explicit question surfaces and text colors in both themes. */
+body{--question-bg:#fffdfd;--question-ink:#202036;--question-secondary:#49475f;--answer-bg:#f0ecfa;--answer-ink:#272142}
+body[data-ss-theme=dark]{--question-bg:#242a3e;--question-ink:#f6f4ff;--question-secondary:#d4d4e6;--answer-bg:#30394f;--answer-ink:#f6f4ff}
+#towerSituationText,#towerQuestionText,#trapsSituationText,#trapsQuestionText,
+#routeSituationText,#routeQuestionText,#towerTopicText,#trapsTopicText,#routeTopicText,
+#trapsStatementText,#benchLeftList button,#benchRightList button{color:var(--question-ink)!important;opacity:1!important;text-shadow:none!important}
+#towerSituationText,#trapsSituationText,#routeSituationText,#craftSituationText{color:var(--question-secondary)!important}
+.journal-card:has(#towerQuestionText),.journal-card:has(#trapsQuestionText),
+.journal-card:has(#routeQuestionText),.journal-card:has(#trapsStatementText),
+.journal-card:has(#benchLeftList),.journal-card:has(#benchRightList){
+ background:var(--question-bg)!important;color:var(--question-ink)!important;border:1px solid var(--sg-line)!important;opacity:1!important
+}
+body .choice-card:not(.is-right):not(.is-wrong),body .sg-answers button:not(.sg-right):not(.sg-wrong){
+ background:var(--answer-bg)!important;color:var(--answer-ink)!important;border-color:var(--sg-line)!important;opacity:1!important
+}
+body .choice-card *,body .sg-answers button *,#ssGameHub .sg-card h3,#ssGameHub .sg-card p{opacity:1!important}
+#ssGameHub .sg-card h3,#ssGameHub .sg-card p:not(.sg-muted){color:var(--question-ink)!important}
+body .choice-card:disabled{opacity:1!important}
+button,.sg-card,.cozy-card,.journal-card,.sg-mode,.sg-node{
+ transition:transform .22s cubic-bezier(.22,.8,.25,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease
+}
+button:not(:disabled):active{transform:scale(.97)}
+@media(hover:hover){button:not(:disabled):hover{box-shadow:0 5px 14px #6553aa26}}
+#ssGameHub .sg-card{animation:ssGameEnter .3s cubic-bezier(.22,.8,.25,1) both}
+@keyframes ssGameEnter{from{transform:translateY(5px)}to{transform:translateY(0)}}
+#ssGameHub .sg-progress i{transition:width .4s cubic-bezier(.22,.8,.25,1)}
+#jViewport{animation:ssSceneEnter .4s cubic-bezier(.22,.8,.25,1) both}
+@keyframes ssSceneEnter{from{transform:translateY(8px) scale(.99)}to{transform:translateY(0) scale(1)}}
+#jActor.j-jumping{filter:drop-shadow(0 5px 5px #8c80d980)}
+#ssGameHub .sg-node:hover .sg-ring{filter:drop-shadow(0 0 6px #9eeeff)}
+.ss-touch-wave{position:fixed;z-index:99999;pointer-events:none;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(.15);animation:ssTouchWave .48s cubic-bezier(.22,.8,.25,1) forwards}
+@keyframes ssTouchWave{0%{opacity:.15;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ss-touch-wave{display:none!important}#ssGameHub .sg-card{animation:none!important}}
+</style>
 </head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
@@ -3351,6 +3385,22 @@ body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!importan
     const report=()=>parent.postMessage({type:'ss-game-height',height:Math.ceil(shell.getBoundingClientRect().height+12)},'*');
     new ResizeObserver(report).observe(shell);window.addEventListener('load',report);report();
   }
+})();
+</script>
+<script>(()=>{
+  if(!window.matchMedia)return;
+  document.addEventListener('pointerdown',e=>{
+    if(e.button!==0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const target=e.target.closest('button,a.btn,[role="button"],.nav button');
+    if(!target||target.disabled)return;
+    const r=target.getBoundingClientRect(),size=Math.min(160,Math.max(44,Math.hypot(r.width,r.height)));
+    const wave=document.createElement('span');
+    wave.className='ss-touch-wave';wave.setAttribute('aria-hidden','true');
+    Object.assign(wave.style,{left:e.clientX+'px',top:e.clientY+'px',width:size+'px',height:size+'px',color:getComputedStyle(target).color});
+    document.body.appendChild(wave);
+    wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+    setTimeout(()=>wave.remove(),700);
+  },{passive:true});
 })();
 </script>
 </body>
