@@ -356,6 +356,7 @@ body.dark .pod-intro{background:linear-gradient(115deg,#30433b,#3c344b);color:#f
 body.dark .pod-intro p{color:#d0bfd0}
 body.dark .pod-art,body.dark .pod-symbol{background:rgba(255,255,255,.09);box-shadow:none}
 
+.question-links{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -413,7 +414,7 @@ function podcastView(){
 function renderPodcasts(){
   const q=$("podSearch").value.trim().toLowerCase(),area=$("podFilter").value;
   const list=PODCASTS.filter(p=>(!area||p[2]===area)&&(!q||(p[1]+" "+p[2]).toLowerCase().includes(q)));
-  $("podList").innerHTML=list.map(([id,title,subject,color])=>'<article class="card pod-card '+color+'"><div class="pod-card-top"><span class="pod-symbol">'+navIcon("pod")+'</span><span class="pill">'+esc(subject)+'</span></div><h3>'+esc(title)+'</h3><div class="row"><button data-pod="'+id+'">▶ Ouvir aqui</button><label class="pod-heard"><input type="checkbox" data-heard="'+id+'"'+((S.podHeard||{})[id]?' checked':'')+'> Ouvido</label></div></article>').join("")||'<div class="card muted">Nenhum podcast encontrado.</div>';
+  $("podList").innerHTML=list.map(([id,title,subject,color])=>'<article class="card pod-card '+color+'"><div class="pod-card-top"><span class="pod-symbol">'+navIcon("pod")+'</span><span class="pill">'+esc(subject)+'</span></div><h3>'+esc(title)+'</h3><div class="row"><button data-pod="'+id+'">▶ Ouvir aqui</button></div></article>').join("")||'<div class="card muted">Nenhum podcast encontrado.</div>';
 }
 function bindPodcasts(){
   $("podSearch").addEventListener("input",renderPodcasts);$("podFilter").addEventListener("change",renderPodcasts);
@@ -425,7 +426,6 @@ function bindPodcasts(){
     $("podExternal").href="https://open.spotify.com/show/"+p[0];$("podExternal").hidden=false;
     $("podPlayer").scrollIntoView({behavior:"smooth",block:"nearest"});
   });
-  $("podList").addEventListener("change",e=>{const id=e.target.dataset.heard;if(!id)return;S.podHeard=S.podHeard||{};S.podHeard[id]=e.target.checked;save();});
   renderPodcasts();
 }
 function build(){
@@ -440,7 +440,7 @@ function build(){
     + '<div class="toolbar"><select id="monthSubject" aria-label="Matéria"><option value="">Todas as matérias</option>'+MATERIAS.concat(["Inglês","Artes","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="monthSearch" placeholder="Buscar conteúdo..."></div>'
     + '<div id="wkBody"></div><div class="row small muted" style="margin-top:12px"><label for="startIn">Data de início do cronograma</label><input type="date" id="startIn" style="width:auto"></div>';
   V.chk = '<div class="head"><div class="eyebrow">Edital verticalizado</div><h2>Checklist de Conteúdos</h2><div class="muted small">Marque teoria, exercícios e revisão de cada tópico.</div></div><div class="row" style="margin-bottom:12px"><span class="pill" id="chkBadge">0% estudado</span></div><div class="toolbar"><select id="chkArea"><option value="">Todas as áreas</option>'+DATA.CHECKLIST_DATA.map(a=>'<option>'+esc(a.area)+'</option>').join("")+'</select><input id="chkQ" placeholder="Buscar tópico..."></div><div class="stack" id="chkBody"></div>';
-  V.quest = '<div class="head"><div class="eyebrow">Prática dentro do site</div><h2>Questões e Erros</h2><div class="muted small">Registre as questões que você resolve e acompanhe o desempenho por matéria. Sem links externos.</div></div><div class="tabs" data-tabs="quest"><button data-t="reg" class="active">Registro de questões</button><button data-t="err">Caderno de erros</button></div>'
+  V.quest = '<div class="head"><div class="eyebrow">Prática dentro do site</div><h2>Questões e Erros</h2><div class="muted small">Registre as questões que você resolve e acompanhe o desempenho por matéria.</div></div><div class="question-links"><a class="btn ghost" href="https://aluno.repertorioenem.com.br/questions/filter" target="_blank" rel="noopener noreferrer">Repertório ENEM ↗</a><a class="btn ghost" href="https://estudeprisma.com/questoes" target="_blank" rel="noopener noreferrer">Prisma ↗</a></div><div class="tabs" data-tabs="quest"><button data-t="reg" class="active">Registro de questões</button><button data-t="err">Caderno de erros</button></div>'
    + '<div class="panel active" id="quest-reg"><div class="grid"><div class="card s5"><h3>Registrar prática</h3><div class="stack"><select id="qMat">'+MATERIAS.slice(0,10).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="qTopic" placeholder="Assunto (ex.: Estequiometria)"><input id="qFonte" placeholder="Origem (ex.: ENEM 2023, simulado, apostila)"><div class="row" style="flex-wrap:nowrap"><input id="qTot" type="number" min="1" placeholder="Questões feitas"><input id="qOk" type="number" min="0" placeholder="Acertos"></div><button id="qSave">Salvar</button></div></div><div class="card s7"><h3>Desempenho por matéria</h3><div id="qStats" class="stack"></div></div><div class="card s12"><h3>Histórico</h3><div id="qList" class="stack"></div></div></div></div>'
    + '<div class="panel" id="quest-err"><div class="grid"><div class="card s5"><h3>Registrar erro</h3><div class="stack"><select id="eMat">'+MATERIAS.slice(0,10).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="eTopic" placeholder="Assunto"><select id="eWhy"><option>Falta de base teórica</option><option>Erro de interpretação / leitura</option><option>Erro de conta / atenção</option><option>Falta de tempo</option></select><textarea id="eNote" placeholder="O que você errou e como resolver da próxima vez..."></textarea><button id="eSave">Salvar erro</button></div></div><div class="card s7"><div class="row"><h3>Caderno de erros</h3><span class="pill" id="eCount">0 erros</span></div><div id="eList" class="stack"></div></div></div></div>';
   V.flash = '<div class="head"><div class="eyebrow">Revisão ativa</div><h2>Flashcards</h2></div><div class="tabs" data-tabs="flash"><button data-t="prontos" class="active">Biblioteca pronta</button><button data-t="meus">Meus flashcards</button></div>'
