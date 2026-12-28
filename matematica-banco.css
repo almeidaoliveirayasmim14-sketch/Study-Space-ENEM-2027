@@ -1,0 +1,19 @@
+.math-bank{margin:18px 0;background:var(--panel);color:var(--ink)}
+.math-bank h3{font-size:22px;margin:4px 0}
+.math-summary,.math-filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.math-summary span{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.math-summary b{font-size:18px}
+.math-filters label{display:grid;gap:5px;flex:1 1 160px;font-weight:650;min-width:0}
+.math-check{display:flex;align-items:center;gap:8px;margin:12px 0}
+.math-check input{width:18px;height:18px}
+.math-guide{margin-top:16px;color:var(--muted)}
+.math-guide summary{cursor:pointer;font-weight:650}
+.math-question{line-height:1.5!important;font-size:19px!important;margin:18px 0!important}
+.math-options{display:grid;gap:8px;margin:12px 0}
+.math-options button{text-align:left;background:var(--soft);color:var(--ink);border:1px solid var(--line);opacity:1}
+.math-options .right{background:#d8f1e3;color:#174c30;border-color:#4d9670}
+.math-options .wrong{background:#f9dce3;color:#70203b;border-color:#b8617e}
+.math-explanation{background:var(--soft);color:var(--ink);padding:14px;border-radius:14px;margin:12px 0}
+.math-bank button:disabled{cursor:default;opacity:.65}
+.math-options button:disabled{opacity:1}
+.math-bank .bar{margin:12px 0}
