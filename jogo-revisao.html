@@ -641,6 +641,7 @@ button:not(:disabled):active{transform:scale(.97)}
 @keyframes ssTouchWave{0%{opacity:.15;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.ss-touch-wave{display:none!important}#ssGameHub .sg-card{animation:none!important}}
 </style>
+<style>.sg-week-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.sg-week-nav select{max-width:100%;padding:10px;border:1px solid var(--sg-line);border-radius:10px;background:var(--sg-card);color:var(--sg-ink)}.sg-week-related{display:block;width:100%;margin:6px 0;text-align:left}</style>
 </head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
@@ -3155,8 +3156,8 @@ button:not(:disabled):active{transform:scale(.97)}
     body:[['none','Sem item'],['scarf','Cachecol'],['cape','Capa']]
   };
   const names={head:'Cabeça',body:'Tronco'};
-  const areas=['Todas','Humanas','Natureza','Matemática','Linguagens'];
-  let tab='map',slot='head',selected='',mode='tower',area=playerProfile.studyArea||'Todas',subject=playerProfile.studySubject||'',quiz=null;
+  const areas=['Todas','Humanas','Natureza','Matemática','Linguagens','Redação'];
+  let tab='week',slot='head',selected='',mode='tower',area=playerProfile.studyArea||'Todas',subject=playerProfile.studySubject||'',quiz=null;
   const key=q=>q.area+'|'+q.topic;
   function discipline(q){
     const t=q.topic||'';
@@ -3170,10 +3171,10 @@ button:not(:disabled):active{transform:scale(.97)}
   window.ssQuestionDiscipline=discipline;
   window.ssStudySubject=subject;
   const eligible=q=>(area==='Todas'||q.area===area)&&(!subject||discipline(q)===subject);
-  const subjects=()=>Array.from(new Set(questionsBank.filter(q=>area==='Todas'||q.area===area).map(discipline))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const subjects=()=>Array.from(new Set(tab==='week'?weekly.weeks.flatMap(w=>w.topics).filter(t=>area==='Todas'||t.area===area).map(t=>t.subject):questionsBank.filter(q=>area==='Todas'||q.area===area).map(discipline))).sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const topics=()=>Array.from(new Map(questionsBank.filter(eligible).map(q=>[key(q),{key:key(q),area:q.area,topic:q.topic}])).values());
-  const goal=k=>Math.min(3,questionsBank.filter(q=>key(q)===k).length)||1;
-  const score=k=>Math.min(goal(k),(playerProfile.topicSolved?.[k]||[]).length);
+  const goal=k=>k.startsWith('sem|')?1:Math.min(3,questionsBank.filter(q=>key(q)===k).length)||1;
+  const score=k=>k.startsWith('sem|')?(weekly.weeks.flatMap(w=>w.topics).find(t=>t.key===k)?.keys.every(id=>!!weekly.done[id])?1:0):Math.min(goal(k),(playerProfile.topicSolved?.[k]||[]).length);
   function loadout(){
     if(!playerProfile.loadout)playerProfile.loadout={head:'none',body:'none'};
     delete playerProfile.loadout.back;
@@ -3284,6 +3285,64 @@ button:not(:disabled):active{transform:scale(.97)}
       '<h3 style="margin-top:18px">Torres</h3><div class="sg-tower-list">'+list.map((t,i)=>'<button class="sg-option" data-sg-node="'+i+'" aria-pressed="'+(t.key===selected)+'"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+esc(t.topic)+'</span></button>').join('')+'</div>'+
       '<p class="sg-muted">Selecione uma torre no mapa. Ela é superada ao acertar questões diferentes do assunto.</p></div></div>';
   }
+  // Weekly route follows the study plan received from the parent page.
+  let weekly={current:1,weeks:[]},weekNumber=null;
+  const subjectArea={
+    'História':'Humanas','Geografia':'Humanas','Filosofia':'Humanas','Sociologia':'Humanas',
+    'Física':'Natureza','Química':'Natureza','Biologia':'Natureza','Matemática':'Matemática',
+    'Português':'Linguagens','Literatura':'Linguagens','Artes':'Linguagens','Inglês':'Linguagens','Espanhol':'Linguagens','Redação':'Redação'
+  };
+  const normalizeWeek=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const stopWeek=new Set(['para','como','com','dos','das','uma','por','revisao','estudo','sobre','questoes','prova','basica','basico']);
+  const wordsWeek=s=>normalizeWeek(s).match(/[a-z0-9]+/g)?.filter(w=>w.length>=4&&!stopWeek.has(w))||[];
+  function relatedWeek(t){
+    const terms=new Set(wordsWeek(t.topic));
+    return Array.from(new Map(questionsBank.filter(q=>discipline(q)===t.subject).map(q=>[key(q),q])).values())
+      .map(q=>({q,n:wordsWeek(q.topic).filter(w=>terms.has(w)).length}))
+      .filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,3).map(x=>x.q);
+  }
+  function weekTopics(){
+    const w=weekly.weeks.find(w=>w.num===weekNumber);
+    return (w?.topics||[]).filter(t=>(area==='Todas'||t.area===area)&&(!subject||t.subject===subject));
+  }
+  function weeklyView(){
+    if(!weekly.weeks.length)return '<div class="sg-card sg-card-pad"><h2>Mapa semanal</h2><p>Abra o jogo pelo Study Space para carregar o cronograma.</p></div>';
+    if(!weekNumber)weekNumber=weekly.current;
+    const w=weekly.weeks.find(w=>w.num===weekNumber),list=weekTopics();
+    if(!list.some(t=>t.key===selected))selected=list[0]?.key||'';
+    const t=list.find(t=>t.key===selected),related=t?relatedWeek(t):[];
+    const complete=t=>(t.keys||[]).every(k=>!!weekly.done?.[k]);
+    const total=list.filter(complete).length;
+    // The existing illustrated map uses these values for tower markers.
+    const mapList=list.map(t=>({...t,topic:t.subject+' · '+t.topic}));
+    return '<div class="sg-card sg-card-pad"><div class="sg-kicker">Cronograma de estudos</div><h2>Mapa semanal</h2>'+
+      '<div class="sg-week-nav"><button data-sg-week-step="-1" '+(weekNumber<=1?'disabled':'')+'>←</button>'+
+      '<select id="sgWeekSelect" aria-label="Semana do mapa">'+weekly.weeks.map(w=>'<option value="'+w.num+'" '+(w.num===weekNumber?'selected':'')+'>Semana '+w.num+' · '+esc(w.label)+'</option>').join('')+'</select>'+
+      '<button data-sg-week-step="1" '+(weekNumber>=weekly.weeks.length?'disabled':'')+'>→</button>'+
+      '<button data-sg-week-now>Semana atual</button></div><p class="sg-muted">'+total+' / '+list.length+' assuntos estudados nesta seleção.</p></div>'+
+      (list.length?'<div class="sg-map-layout" style="margin-top:14px"><div class="sg-card"><div class="sg-map-art">'+
+      art(mapList).replace(/data-node="/g,'data-sg-week-node="')+'</div></div><div class="sg-card sg-card-pad">'+
+      '<div class="sg-kicker">'+esc(t.subject)+' · '+esc(t.area)+'</div><h2>'+esc(t.topic)+'</h2>'+
+      '<p class="sg-muted">'+(complete(t)?'Estudado no cronograma':'Pendente no cronograma')+'</p>'+
+      '<button class="sg-primary" data-sg-week-done>'+(complete(t)?'Desmarcar estudo':'Marcar como estudado')+'</button>'+
+      (related.length?'<h3 style="margin-top:18px">Questões relacionadas</h3>'+related.map((q,i)=>'<button class="sg-week-related" data-sg-related="'+i+'">'+esc(q.topic)+' →</button>').join(''):'<p class="sg-muted" style="margin-top:14px">Ainda não há questões relacionadas identificadas para este assunto no banco.</p>')+
+      '<h3 style="margin-top:18px">Assuntos da semana</h3><div class="sg-tower-list">'+list.map((a,i)=>'<button class="sg-option" data-sg-week-node="'+i+'" aria-pressed="'+(a.key===selected)+'"><span>'+String(i+1).padStart(2,'0')+(complete(a)?' ✓':'')+'</span><span>'+esc(a.subject+' · '+a.topic)+'</span></button>').join('')+'</div></div></div>':
+      '<div class="sg-card sg-card-pad" style="margin-top:14px"><p>Nenhum assunto nesta semana para o filtro escolhido.</p></div>');
+  }
+  function handleWeekly(el){
+    if(el.dataset.sgWeekStep!==undefined){weekNumber=Math.max(1,Math.min(weekly.weeks.length,(weekNumber||weekly.current)+Number(el.dataset.sgWeekStep)));selected='';render();return true;}
+    if(el.hasAttribute('data-sg-week-now')){weekNumber=weekly.current;selected='';render();return true;}
+    if(el.dataset.sgWeekNode!==undefined){selected=weekTopics()[Number(el.dataset.sgWeekNode)]?.key||'';render();return true;}
+    const t=weekTopics().find(t=>t.key===selected);
+    if(el.hasAttribute('data-sg-week-done')&&t){
+      const done=!t.keys.every(k=>!!weekly.done[k]);t.keys.forEach(k=>weekly.done[k]=done);
+      if(parent!==window)parent.postMessage({type:'ss-week-complete',keys:t.keys,done},'*');
+      render();return true;
+    }
+    if(el.dataset.sgRelated!==undefined&&t){const q=relatedWeek(t)[Number(el.dataset.sgRelated)];if(q){area=q.area;subject=discipline(q);window.ssStudySubject=subject;start({...q,key:key(q)});}return true;}
+    return false;
+  }
+
   function profileView(){
     const l=loadout(),items=slots[slot];
     return '<div class="sg-profile-grid"><div class="sg-card sg-card-pad"><div class="sg-portrait">'+window.ssCharacter(playerProfile.avatar||'fox',Object.values(l),'ssPortrait')+'</div>'+
@@ -3321,9 +3380,9 @@ button:not(:disabled):active{transform:scale(.97)}
   }
   function render(){
     hub.innerHTML='<div class="sg-head"><div><div class="sg-kicker">Revisão ativa</div><h1>Jornada ENEM</h1><p class="sg-muted">Explore a trilha, pratique e personalize seu personagem.</p></div></div>'+
-      '<div class="sg-tabs" role="tablist">'+[['map','Mapa de evolução'],['profile','Perfil e acessórios'],['modes','Modos de jogo']].map(([id,n])=>'<button role="tab" data-sg-tab="'+id+'" aria-selected="'+(tab===id)+'">'+n+'</button>').join('')+'</div>'+
-      (tab==='quiz'?quizView():((tab==='map'||tab==='modes')?'<div class="sg-area"><label for="sgArea">Área de estudo</label><select id="sgArea">'+areas.map(a=>'<option value="'+a+'" '+(area===a?'selected':'')+'>'+esc(a==='Todas'?'Todas as áreas':a==='Natureza'?'Ciências da Natureza':a==='Humanas'?'Ciências Humanas':a)+'</option>').join('')+'</select><label for="sgSubject">Disciplina</label><select id="sgSubject"><option value="">Todas as disciplinas</option>'+subjects().map(s=>'<option value="'+esc(s)+'" '+(subject===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>':'')+
-      (tab==='map'?mapView():tab==='profile'?profileView():modesView()));
+      '<div class="sg-tabs" role="tablist">'+[['week','Mapa semanal'],['map','Banco geral'],['profile','Perfil e acessórios'],['modes','Modos de jogo']].map(([id,n])=>'<button role="tab" data-sg-tab="'+id+'" aria-selected="'+(tab===id)+'">'+n+'</button>').join('')+'</div>'+
+      (tab==='quiz'?quizView():((tab==='week'||tab==='map'||tab==='modes')?'<div class="sg-area"><label for="sgArea">Área de estudo</label><select id="sgArea">'+areas.map(a=>'<option value="'+a+'" '+(area===a?'selected':'')+'>'+esc(a==='Todas'?'Todas as áreas':a==='Natureza'?'Ciências da Natureza':a==='Humanas'?'Ciências Humanas':a)+'</option>').join('')+'</select><label for="sgSubject">Disciplina</label><select id="sgSubject"><option value="">Todas as disciplinas</option>'+subjects().map(s=>'<option value="'+esc(s)+'" '+(subject===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>':'')+
+      (tab==='week'?weeklyView():tab==='map'?mapView():tab==='profile'?profileView():modesView()));
   }
   function start(topic){
     if(!topic&&mode==='sim'){startQuiz();return;}
@@ -3332,6 +3391,7 @@ button:not(:disabled):active{transform:scale(.97)}
     launchSelectedMode();
   }
   hub.addEventListener('change',e=>{
+    if(e.target.id==='sgWeekSelect'){weekNumber=Number(e.target.value);selected='';render();return;}
     if(e.target.id==='sgArea'){area=e.target.value;subject='';}
     else if(e.target.id==='sgSubject')subject=e.target.value;
     else return;
@@ -3339,8 +3399,9 @@ button:not(:disabled):active{transform:scale(.97)}
     saveProfile();selected='';render();
   });
   hub.addEventListener('click',e=>{
-    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start],[data-sg-answer],[data-sg-quiz-next],[data-sg-quiz-exit]');
+    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start],[data-sg-answer],[data-sg-quiz-next],[data-sg-quiz-exit],[data-sg-week-step],[data-sg-week-now],[data-sg-week-node],[data-sg-week-done],[data-sg-related]');
     if(!el)return;
+    if(handleWeekly(el))return;
     if(el.hasAttribute('data-sg-answer')&&quiz&&quiz.choice===null){
       quiz.choice=Number(el.dataset.sgAnswer);
       const q=quiz.items[quiz.index];
@@ -3355,7 +3416,7 @@ button:not(:disabled):active{transform:scale(.97)}
     }
     if(el.hasAttribute('data-sg-quiz-next')&&quiz){quiz.index++;quiz.choice=null;render();return;}
     if(el.hasAttribute('data-sg-quiz-exit')){quiz=null;tab='modes';render();return;}
-    if(el.dataset.sgTab){tab=el.dataset.sgTab;render();return;}
+    if(el.dataset.sgTab){tab=el.dataset.sgTab;if(tab!=='week'){if(area==='Redação')area='Todas';if(subject&&!questionsBank.some(q=>discipline(q)===subject&&(area==='Todas'||q.area===area)))subject='';window.ssStudySubject=subject;}render();return;}
     if(el.dataset.sgNode!==undefined||el.dataset.node!==undefined){selected=topics()[Number(el.dataset.sgNode??el.dataset.node)]?.key||'';render();return;}
     if(el.dataset.sgSlot){slot=el.dataset.sgSlot;render();return;}
     if(el.dataset.sgItem){loadout()[slot]=el.dataset.sgItem;saveProfile();render();return;}
@@ -3365,11 +3426,12 @@ button:not(:disabled):active{transform:scale(.97)}
     if(el.hasAttribute('data-sg-start'))start(null);
   });
   hub.addEventListener('keydown',e=>{
-    if(e.target.matches('[data-node]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+    if(e.target.matches('[data-node],[data-sg-week-node]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
   });
   window.addEventListener('message',e=>{
     if(e.source!==parent||!e.data||e.data.type!=='ss-game-init')return;
     document.body.dataset.ssTheme=e.data.dark?'dark':'light';
+    if(e.data.weekly){const wasCurrent=!weekNumber||weekNumber===weekly.current;weekly=e.data.weekly;if(wasCurrent)weekNumber=weekly.current;render();}
     if(e.data.profile&&typeof e.data.profile==='object'){
       Object.assign(playerProfile,e.data.profile);
       area=areas.includes(playerProfile.studyArea)?playerProfile.studyArea:'Todas';
@@ -3379,7 +3441,7 @@ button:not(:disabled):active{transform:scale(.97)}
   });
   document.body.dataset.ssTheme=new URLSearchParams(location.search).get('tema')==='dark'?'dark':'light';
   render();
-  document.getElementById('backToHubBtn').addEventListener('click',()=>{tab='map';render();});
+  document.getElementById('backToHubBtn').addEventListener('click',()=>{tab='week';render();});
   if(parent!==window){
     const shell=document.querySelector('.shell-wrap');
     const report=()=>parent.postMessage({type:'ss-game-height',height:Math.ceil(shell.getBoundingClientRect().height+12)},'*');
