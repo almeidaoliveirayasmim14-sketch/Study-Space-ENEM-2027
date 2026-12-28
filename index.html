@@ -357,6 +357,10 @@ body.dark .pod-intro p{color:#d0bfd0}
 body.dark .pod-art,body.dark .pod-symbol{background:rgba(255,255,255,.09);box-shadow:none}
 
 .question-links{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.review-games{background:linear-gradient(135deg,#f9e1ed,#e8e0f6);color:#49364a;border-color:#e3c6d9}
+.review-games h3{font-size:22px;margin:5px 0}.review-games p{max-width:560px;color:#675268}
+body.dark .review-games{background:linear-gradient(135deg,#493544,#3c3048);color:#fff0f8;border-color:#65485e}
+body.dark .review-games p{color:#dfc6d8}
 </style>
 </head>
 <body>
@@ -805,6 +809,10 @@ function arrangeReview(){
   const tabs=flash.querySelector('[data-tabs="flash"]');
   const errTab=document.createElement("button"); errTab.dataset.t="erros";errTab.textContent="Caderno de erros";tabs.appendChild(errTab);
   errors.id="flash-erros";flash.appendChild(errors);
+  const gamesTab=document.createElement("button");gamesTab.dataset.t="jogos";gamesTab.textContent="Jogos de revisão";tabs.appendChild(gamesTab);
+  const games=document.createElement("div");games.className="panel";games.id="flash-jogos";
+  games.innerHTML='<div class="card review-games"><div class="eyebrow">Revisão de simulados</div><h3>Jogos de revisão</h3><p class="muted">Espaço para seus jogos de revisão. O jogo do Gemini poderá ser integrado aqui quando você enviar o arquivo.</p><span class="pill">Aguardando o primeiro jogo</span></div>';
+  flash.appendChild(games);
   const questTabs=quest.querySelector('[data-tabs="quest"]');questTabs.remove();
   const link=document.createElement("button");link.className="ghost";link.textContent="Abrir caderno de erros";link.onclick=()=>{show("flash");setTab("flash","erros");};
   quest.querySelector(".head").appendChild(link);
