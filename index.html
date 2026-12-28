@@ -380,6 +380,22 @@ body.dark #v-flash .tabs .games-tab{background:#493548;color:#f1d7e8;border-colo
 .review-game-entry h2{margin:3px 0;font-size:24px}.review-game-entry p{margin:0;color:var(--ink)}.review-game-entry button{white-space:nowrap}
 .game-back{background:var(--panel)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 </style>
+<style id="ss-motion-style">/* Motion keeps text fully opaque throughout. */
+:root{--motion-ease:cubic-bezier(.22,.8,.25,1)}
+button,a.btn,select,.card,.day,.fc,.pill,.nav button,.games-feature{
+ transition:transform .22s var(--motion-ease),background-color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+button:active,a.btn:active{transform:scale(.965)}
+@media(hover:hover){
+ .card:hover,.games-feature:hover{box-shadow:0 12px 30px rgba(52,40,77,.13)}
+ .nav button:hover{transform:translateX(3px)}
+}
+.view.active,.panel.active{animation:ssScreenIn .32s var(--motion-ease) both}
+@keyframes ssScreenIn{from{transform:translateY(7px) scale(.994)}to{transform:translateY(0) scale(1)}}
+.ss-touch-wave{position:fixed;z-index:99999;pointer-events:none;border-radius:50%;background:currentColor;opacity:0;transform:translate(-50%,-50%) scale(.15);animation:ssTouchWave .48s var(--motion-ease) forwards}
+@keyframes ssTouchWave{0%{opacity:.15;transform:translate(-50%,-50%) scale(.15)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ss-touch-wave{display:none!important}.view.active,.panel.active{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -869,6 +885,22 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
     if(e.data.type==='ss-game-save'&&e.data.profile&&typeof e.data.profile==='object'){S.jogo=e.data.profile;save();}
     if(e.data.type==='ss-game-height'&&Number.isFinite(e.data.height))frame.style.height=Math.max(500,Math.min(6000,e.data.height))+'px';
   });
+})();
+</script>
+<script>(()=>{
+  if(!window.matchMedia)return;
+  document.addEventListener('pointerdown',e=>{
+    if(e.button!==0||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const target=e.target.closest('button,a.btn,[role="button"],.nav button');
+    if(!target||target.disabled)return;
+    const r=target.getBoundingClientRect(),size=Math.min(160,Math.max(44,Math.hypot(r.width,r.height)));
+    const wave=document.createElement('span');
+    wave.className='ss-touch-wave';wave.setAttribute('aria-hidden','true');
+    Object.assign(wave.style,{left:e.clientX+'px',top:e.clientY+'px',width:size+'px',height:size+'px',color:getComputedStyle(target).color});
+    document.body.appendChild(wave);
+    wave.addEventListener('animationend',()=>wave.remove(),{once:true});
+    setTimeout(()=>wave.remove(),700);
+  },{passive:true});
 })();
 </script>
 </body>
