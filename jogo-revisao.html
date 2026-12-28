@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornada ENEM — Trilha de Domínio</title>
+  <style>.hidden{display:none!important}
+.relative{position:relative}
+.border{border:1px solid #d7cce8}
+.flex{display:flex}
+.tabular-nums{font-variant-numeric:tabular-nums}
+.max-w-6xl{max-width:72rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.p-4{padding:1rem}
+.mb-5{margin-bottom:1.25rem}
+.flex-col{flex-direction:column}
+.gap-4{gap:1rem}
+.items-center{align-items:center}
+.gap-3\2e 5{gap:0.875rem}
+.w-12{width:3rem}
+.h-12{height:3rem}
+.rounded-2xl{border-radius:18px}
+.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-from,#eee),var(--tw-to,#ddd))}
+.from-\5b \23 8b79f5\5d {--tw-from:#8b79f5}
+.to-\5b \23 f59e6c\5d {--tw-to:#f59e6c}
+.justify-center{justify-content:center}
+.text-white{color:white}
+.shrink-0{flex-shrink:0}
+.shadow-sm{box-shadow:0 2px 5px #302e4920}
+.flex-wrap{flex-wrap:wrap}
+.gap-2{gap:0.5rem}
+.text-lg{font-size:1.125rem}
+.font-extrabold{font-weight:800}
+.tracking-tight{letter-spacing:-.025em}
+.text-\5b \23 2b2238\5d {color:#2b2238}
+.px-2\2e 5{padding-left:0.625rem;padding-right:0.625rem}
+.py-0\2e 5{padding-top:0.125rem;padding-bottom:0.125rem}
+.rounded-full{border-radius:9999px}
+.text-xs{font-size:.75rem}
+.font-bold{font-weight:700}
+.bg-\5b \23 efeaff\5d {background-color:#efeaff}
+.text-\5b \23 5c48d4\5d {color:#5c48d4}
+.border-\5b \23 d6cbfa\5d {border-color:#d6cbfa}
+.text-\5b \23 5c506e\5d {color:#5c506e}
+.py-1\2e 5{padding-top:0.375rem;padding-bottom:0.375rem}
+.bg-\5b \23 fff5eb\5d {background-color:#fff5eb}
+.border-\5b \23 f2d4b8\5d {border-color:#f2d4b8}
+.text-\5b \23 7c3f18\5d {color:#7c3f18}
+.gap-1\2e 5{gap:0.375rem}
+.text-\5b \23 b68967\5d {color:#b68967}
+.bg-\5b \23 f2eeff\5d {background-color:#f2eeff}
+.text-\5b \23 4936bd\5d {color:#4936bd}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.px-3\2e 5{padding-left:0.875rem;padding-right:0.875rem}
+.space-y-5 > :not([hidden]) ~ :not([hidden]){margin-top:1.25rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.gap-5{gap:1.25rem}
+.w-16{width:4rem}
+.h-16{height:4rem}
+.rounded-3xl{border-radius:24px}
+.from-\5b \23 fde9d9\5d {--tw-from:#fde9d9}
+.to-\5b \23 e9e3ff\5d {--tw-to:#e9e3ff}
+.border-2{border:2px solid #d7cce8}
+.border-white{border-color:white}
+.shadow-md{box-shadow:0 5px 14px #302e4927}
+.text-2xl{font-size:1.5rem}
+.uppercase{text-transform:uppercase}
+.tracking-wider{letter-spacing:.08em}
+.mt-0\2e 5{margin-top:0.125rem}
+.min-w-0{min-width:0}
+.flex-1{flex:1}
+.text-base{font-size:1rem}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bg-\5b \23 7c69ef\5d {background-color:#7c69ef}
+.mt-2\2e 5{margin-top:0.625rem}
+.justify-between{justify-content:space-between}
+.mb-1{margin-bottom:0.25rem}
+.w-full{width:100%}
+.h-2\2e 5{height:0.625rem}
+.bg-\5b \23 ede4d6\5d {background-color:#ede4d6}
+.overflow-hidden{overflow:hidden}
+.h-full{height:100%}
+.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-from,#eee),var(--tw-to,#ddd))}
+.from-\5b \23 7c69ef\5d {--tw-from:#7c69ef}
+.space-y-3 > :not([hidden]) ~ :not([hidden]){margin-top:0.75rem}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gap-2\2e 5{gap:0.625rem}
+.pt-1{padding-top:0.25rem}
+.gap-3{gap:0.75rem}
+.pb-4{padding-bottom:1rem}
+.border-b{border-bottom:1px solid #d7cce8}
+.border-\5b \23 ebe3f5\5d {border-color:#ebe3f5}
+.text-sm{font-size:.875rem}
+.mb-4{margin-bottom:1rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.bg-\5b \23 f4effc\5d {background-color:#f4effc}
+.text-left{text-align:left}
+.border-\5b \23 7c69ef\5d {border-color:#7c69ef}
+.bg-\5b \23 fdfaff\5d {background-color:#fdfaff}
+.items-start{align-items:flex-start}
+.mb-2{margin-bottom:0.5rem}
+.border-transparent{border-color:transparent}
+.bg-\5b \23 fff1e6\5d {background-color:#fff1e6}
+.text-\5b \23 b8561d\5d {color:#b8561d}
+.bg-\5b \23 e6f7f0\5d {background-color:#e6f7f0}
+.text-\5b \23 1f7d5c\5d {color:#1f7d5c}
+.bg-\5b \23 eef5ff\5d {background-color:#eef5ff}
+.text-\5b \23 2c5aa0\5d {color:#2c5aa0}
+.mt-5{margin-top:1.25rem}
+.pt-4{padding-top:1rem}
+.border-t{border-top:1px solid #d7cce8}
+.font-semibold{font-weight:600}
+.px-7{padding-left:1.75rem;padding-right:1.75rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.text-center{text-align:center}
+.p-3\2e 5{padding:0.875rem}
+.from-\5b \23 ece6ff\5d {--tw-from:#ece6ff}
+.via-\5b \23 f8eefc\5d {--tw-via:#f8eefc}
+.to-\5b \23 fff0e1\5d {--tw-to:#fff0e1}
+.border-\5b \23 dfd4f3\5d {border-color:#dfd4f3}
+.z-10{z-index:10}
+.text-xl{font-size:1.25rem}
+.mb-3{margin-bottom:0.75rem}
+.space-y-2\2e 5 > :not([hidden]) ~ :not([hidden]){margin-top:0.625rem}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-3{padding:0.75rem}
+.text-\5b \23 827594\5d {color:#827594}
+.text-\5b \23 c76932\5d {color:#c76932}
+.mb-1\2e 5{margin-bottom:0.375rem}
+.py-3\2e 5{padding-top:0.875rem;padding-bottom:0.875rem}
+.space-y-2 > :not([hidden]) ~ :not([hidden]){margin-top:0.5rem}
+.mt-4{margin-top:1rem}
+.pt-3{padding-top:0.75rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-2\2e 5{padding-top:0.625rem;padding-bottom:0.625rem}
+.mb-2\2e 5{margin-bottom:0.625rem}
+.border-\5b \23 2ea87e\5d {border-color:#2ea87e}
+.bg-\5b \23 f4fcf8\5d {background-color:#f4fcf8}
+.text-\5b \23 14533c\5d {color:#14533c}
+.bg-white\2f 80{background-color:rgba(255,255,255,0.8)}
+.mt-3\2e 5{margin-top:0.875rem}
+.justify-end{justify-content:flex-end}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.p-6{padding:1.5rem}
+.text-3xl{font-size:1.875rem}
+.max-w-lg{max-width:32rem}
+.max-w-xl{max-width:36rem}
+.overflow-y-auto{overflow-y:auto}
+.p-5{padding:1.25rem}
+.pb-3{padding-bottom:0.75rem}
+.block{display:block}
+.rounded-xl{border-radius:12px}
+.border-\5b \23 d7cce8\5d {border-color:#d7cce8}
+.bg-white{background-color:white}
+.text-\5b \23 9b2c44\5d {color:#9b2c44}
+.mb-0\2e 5{margin-bottom:0.125rem}
+.max-w-2xl{max-width:42rem}
+.border-\5b \23 e6d6c3\5d {border-color:#e6d6c3}
+.max-h-56{max-height:14rem}
+.pr-1{padding-right:0.25rem}
+.bg-white\2f 90{background-color:rgba(255,255,255,0.9)}
+.p-2\2e 5{padding:0.625rem}
+.h-1\2e 5{height:0.375rem}
+.bg-\5b \23 efe7dc\5d {background-color:#efe7dc}
+.text-\5b \23 9e4716\5d {color:#9e4716}
+.border-\5b \23 f5cfb0\5d {border-color:#f5cfb0}
+.bg-\5b \23 dcf5ea\5d {background-color:#dcf5ea}
+.border-\5b \23 d6536d\5d {border-color:#d6536d}
+.bg-\5b \23 fff5f7\5d {background-color:#fff5f7}
+.text-\5b \23 831832\5d {color:#831832}
+.bg-\5b \23 ffe0e6\5d {background-color:#ffe0e6}
+.w-6{width:1.5rem}
+.h-6{height:1.5rem}
+.bg-\5b \23 2ea87e\5d {background-color:#2ea87e}
+.border-\5b \23 5c48d4\5d {border-color:#5c48d4}
+.mr-1\2e 5{margin-right:0.375rem}
+.bg-white\2f 75{background-color:rgba(255,255,255,0.75)}
+@media(min-width:640px){.sm\3a px-6{padding-left:1.5rem;padding-right:1.5rem}}
+@media(min-width:640px){.sm\3a py-7{padding-top:1.75rem;padding-bottom:1.75rem}}
+@media(min-width:640px){.sm\3a p-5{padding:1.25rem}}
+@media(min-width:1024px){.lg\3a flex-row{flex-direction:row}}
+@media(min-width:1024px){.lg\3a items-center{align-items:center}}
+@media(min-width:1024px){.lg\3a justify-between{justify-content:space-between}}
+@media(min-width:640px){.sm\3a text-2xl{font-size:1.5rem}}
+@media(min-width:640px){.sm\3a text-sm{font-size:.875rem}}
+@media(min-width:640px){.sm\3a gap-2\2e 5{gap:0.625rem}}
+@media(min-width:640px){.sm\3a p-6{padding:1.5rem}}
+@media(min-width:1024px){.lg\3a grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(min-width:1024px){.lg\3a col-span-5{grid-column:span 5 / span 5}}
+@media(min-width:640px){.sm\3a w-20{width:5rem}}
+@media(min-width:640px){.sm\3a h-20{height:5rem}}
+@media(min-width:640px){.sm\3a text-3xl{font-size:1.875rem}}
+@media(min-width:640px){.sm\3a text-lg{font-size:1.125rem}}
+@media(min-width:1024px){.lg\3a col-span-7{grid-column:span 7 / span 7}}
+@media(min-width:640px){.sm\3a grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:640px){.sm\3a flex-row{flex-direction:row}}
+@media(min-width:640px){.sm\3a items-center{align-items:center}}
+@media(min-width:640px){.sm\3a justify-between{justify-content:space-between}}
+@media(min-width:768px){.md\3a flex-row{flex-direction:row}}
+@media(min-width:768px){.md\3a items-center{align-items:center}}
+@media(min-width:768px){.md\3a justify-between{justify-content:space-between}}
+@media(min-width:640px){.sm\3a text-base{font-size:1rem}}
+@media(min-width:640px){.sm\3a gap-2{gap:0.5rem}}
+@media(min-width:768px){.md\3a grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.sm\3a gap-4{gap:1rem}}
+@media(min-width:640px){.sm\3a w-auto{width:auto}}
+@media(min-width:640px){.sm\3a p-4{padding:1rem}}
+@media(min-width:640px){.sm\3a gap-3{gap:0.75rem}}
+@media(min-width:640px){.sm\3a grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.lg\3a grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.sm\3a p-8{padding:2rem}}
+@media(min-width:640px){.sm\3a text-xl{font-size:1.25rem}}
+@media(min-width:640px){.sm\3a grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px){.sm\3a col-span-2{grid-column:span 2 / span 2}}</style>
+  <style>
+    /* ========================================================================
+       ESTÉTICA COZY ILUSTRADA + UI LIMPA (INSPIRADA NAS IMAGENS ENVIADAS)
+       Gradientes lavanda/pêssego/creme, cartões de caderno/ilustração,
+       botões táteis arredondados e adaptação responsiva celular + notebook.
+       ======================================================================== */
+    :root {
+      --bg-grad: linear-gradient(145deg, #efeaff 0%, #fdf4ec 48%, #f8eef8 100%);
+      --card-cream: #fffdf9;
+      --card-parchment: #fbf5ea;
+      --surface-tint: #f4effc;
+      --ink-main: #2b2238;
+      --ink-soft: #5c506e;
+      --ink-muted: #827594;
+      --line-soft: #e3d9ee;
+      --line-warm: #e6d6c3;
+      --accent-lavender: #7c69ef;
+      --accent-lavender-dark: #5c48d4;
+      --accent-peach: #f59e6c;
+      --accent-peach-dark: #d97742;
+      --accent-mint: #2ea87e;
+      --accent-mint-soft: #e6f7f0;
+      --accent-rose: #d6536d;
+      --accent-rose-soft: #fdecef;
+      --shadow-cozy: 0 12px 30px rgba(72, 52, 104, 0.08);
+      --shadow-tactile: 0 4px 0 rgba(72, 52, 104, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-grad);
+      color: var(--ink-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Padrão pontilhado sutil de caderno */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(124, 105, 239, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      z-index: 0;
+    }
+
+    .shell-wrap {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cozy-card {
+      background: var(--card-cream);
+      border: 1.5px solid var(--line-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-cozy);
+    }
+
+    .journal-card {
+      background: var(--card-parchment);
+      border: 1.5px solid var(--line-warm);
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(120, 88, 52, 0.06);
+    }
+
+    /* Botões táteis macios inspirados em kits de interface lúdicos */
+    .tactile-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1.5px solid rgba(43, 34, 56, 0.14);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .tactile-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .tactile-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .tactile-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-lavender {
+      background: linear-gradient(135deg, #8b79f5 0%, #6d59e6 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #4d39bd;
+    }
+
+    .btn-peach {
+      background: linear-gradient(135deg, #ffae7d 0%, #f28d52 100%);
+      color: #2b1a10;
+      box-shadow: 0 4px 0 #c76932;
+    }
+
+    .btn-soft {
+      background: #f4effc;
+      color: var(--ink-main);
+      box-shadow: 0 3px 0 #d5cae8;
+    }
+
+    .btn-mint {
+      background: linear-gradient(135deg, #56c29b 0%, #2ea87e 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1f7d5c;
+    }
+
+    /* Animações leves de personagem e flutuação */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .float-anim {
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    .choice-card {
+      width: 100%;
+      text-align: left;
+      min-height: 54px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line-soft);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .choice-card:hover:not(:disabled) {
+      border-color: var(--accent-lavender);
+      background: #f8f5ff;
+      transform: translateY(-1px);
+    }
+
+    .choice-card:disabled {
+      cursor: default;
+    }
+
+    .choice-card.is-right {
+      background: var(--accent-mint-soft);
+      border-color: var(--accent-mint);
+      color: #14533c;
+      font-weight: 700;
+    }
+
+    .choice-card.is-wrong {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+      color: #7c1d32;
+    }
+
+    .bench-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line-warm);
+      background: #ffffff;
+      color: var(--ink-main);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bench-item:hover:not(:disabled) {
+      border-color: var(--accent-peach-dark);
+      background: #fff9f2;
+    }
+
+    .bench-item.is-selected {
+      border-color: var(--accent-lavender-dark);
+      border-width: 2px;
+      background: #f2eeff;
+      box-shadow: 0 3px 0 rgba(109, 89, 230, 0.22);
+    }
+
+    .bench-item.is-done {
+      background: var(--accent-mint-soft);
+      border-color: var(--accent-mint);
+      color: #14533c;
+      opacity: 0.88;
+      cursor: default;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(34, 24, 48, 0.56);
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>:root{
+ --bg-grad:linear-gradient(145deg,#161c30,#26304a 60%,#20243c);
+ --card-cream:#273249;--card-parchment:#202a40;--surface-tint:#303c55;
+ --ink-main:#f5ebd5;--ink-soft:#c4d0e0;--ink-muted:#acb9d0;
+ --line-soft:#4b5973;--line-warm:#4b5973;--accent-lavender:#68aab7;
+ --accent-lavender-dark:#82c7cd;--accent-peach:#d99d53;--accent-peach-dark:#e9b971;
+ --shadow-cozy:0 8px 20px #0b10244d;--shadow-tactile:0 3px 0 #101522;
+}
+html,body{color:var(--ink-main)!important;background:var(--bg-grad)!important}
+body::before{opacity:.18}
+.shell-wrap{max-width:1120px;margin:auto;padding:20px}
+.cozy-card,.journal-card{background:#28334a!important;border-color:#4b5973!important;color:var(--ink-main)!important;box-shadow:0 4px 0 #151a2a,0 12px 26px #10152435!important}
+.journal-card{background:#202a40!important;box-shadow:none!important}
+body h1,body h2,body h3,body p{color:inherit!important}
+body .text-\[\#5c506e\],body .text-\[\#827594\]{color:#c4cce0!important}
+body .text-\[\#2b2238\]{color:#f5ebd5!important}
+body .text-\[\#5c48d4\],body .text-\[\#4936bd\]{color:#a7e0df!important}
+body .tactile-btn,body .choice-card,body .mode-option-card{
+ background:#33435b!important;color:#f5ebd5!important;border:1px solid #586983!important;box-shadow:0 3px 0 #151a2a!important
+}
+body .tactile-btn:hover,body .choice-card:hover,body .mode-option-card:hover{background:#40546c!important}
+body .btn-lavender,body .btn-peach{background:#426a75!important;color:#fff5e2!important;border-color:#72a5ad!important}
+body .mode-option-card.border-\[\#7c69ef\]{border-color:#e0ac68!important;background:#364e5c!important}
+body .choice-card.is-right{background:#285849!important;color:#e2ffe9!important;border-color:#62b394!important}
+body .choice-card.is-wrong{background:#613747!important;color:#ffe5e5!important;border-color:#cc7890!important}
+body .bg-white,body .bg-white\/75,body .bg-white\/90,body .bg-white\/80,body .bg-\[\#f2eeff\],body .bg-\[\#efeaff\],body .bg-\[\#fdfaff\],body .bg-\[\#fff5eb\]{
+ background-color:#33435b!important;color:#f5ebd5!important;border-color:#52607a!important
+}
+body .bg-\[\#f4fcf8\],body .bg-\[\#fff5f7\]{color:#282c3c!important}
+body .bg-\[\#f4fcf8\] p,body .bg-\[\#fff5f7\] p{color:#282c3c!important}
+body .bg-gradient-to-r,body .bg-gradient-to-br{background-image:linear-gradient(125deg,#426a75,#53658a)!important}
+body .border,body .border-2{border-color:#4c5974}
+.j-chooser,.j-arena,.j-map-open{
+ border:1px solid #52647f;border-radius:18px;background:#253149;color:#f5ebd5;
+ box-shadow:0 4px 0 #141a2c,0 12px 25px #10152445;margin-bottom:16px;overflow:hidden
+}
+.j-chooser{padding:18px}
+.j-chooser small,.j-arena small,.j-map-header small,.j-map-detail small{
+ font:800 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.13em;color:#f2bc6b
+}
+.j-chooser h2,.j-arena h2,.j-map-header h2{font-size:clamp(20px,3vw,30px);font-weight:850;margin:4px 0 12px}
+.j-chooser h3{font-size:15px;font-weight:800;margin:16px 0 8px}
+.j-chooser p,.j-arena span,.j-map-header p,.j-map-detail p{font-size:13px;color:#c3cde0!important}
+#jHeroes,#jGear{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.j-hero,.j-gear,.j-controls button,.j-map-open,.j-map-detail button,#jMapClose{
+ color:#f4e9d3;background:#34445e;border:1px solid #60738e;border-radius:12px;
+ cursor:pointer;font-weight:750;box-shadow:0 3px 0 #182239
+}
+.j-hero,.j-gear{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px;font-size:13px}
+.j-hero svg{width:100%;height:100px;background:radial-gradient(ellipse at 50% 80%,#526383,#303b54 70%);border-radius:9px}
+.j-gear svg{width:52px;height:60px}
+.j-hero[aria-pressed=true],.j-gear[aria-pressed=true]{border-color:#f5bd69;background:#46576d;box-shadow:0 3px 0 #a5753e}
+.j-arena-head,.j-map-header,.j-map-detail{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.j-arena-head{padding:12px 16px}
+.j-arena h2{margin:3px 0 0}
+#jStageCount{background:#384a63;border-radius:8px;padding:7px 10px;color:#f2c47d!important;font-weight:750}
+#jViewport{overflow-x:auto;background:#5a8baa;line-height:0;scrollbar-width:thin}
+#jViewport svg{width:100%;height:auto;display:block}
+#jActor .j-leg-left,#jActor .j-leg-right,#jActor .j-arm-left,#jActor .j-arm-right{transform-box:fill-box;transform-origin:50% 10%}
+#jActor.j-walking .j-leg-left,#jActor.j-walking .j-arm-right{animation:jStride .24s infinite alternate ease-in-out}
+#jActor.j-walking .j-leg-right,#jActor.j-walking .j-arm-left{animation:jStride .24s infinite alternate-reverse ease-in-out}
+@keyframes jStride{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+.j-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px}
+.j-controls button{min-height:42px;padding:8px 14px}
+.j-controls span{font-size:12px}
+.j-map-open{display:flex;width:100%;align-items:center;gap:12px;padding:13px 16px;text-align:left;background:linear-gradient(110deg,#284c66,#394567)}
+.j-map-open strong,.j-map-open small{display:block}
+.j-map-open strong{font-size:17px}
+.j-map-open small{font-size:12px;font-weight:500;color:#ced9e7}
+.j-map-open span:last-child{margin-left:auto;font-size:22px;color:#efbd73}
+.j-map-icon{font-size:25px;color:#f3c77d}
+.j-map-dialog{border:1px solid #637891;border-radius:20px;background:#263249;color:#f5ebd5;padding:16px;width:min(930px,96vw);max-height:94vh;overflow:auto;box-shadow:0 18px 70px #101629aa}
+.j-map-dialog::backdrop{background:#11192cbd}
+.j-map-header{align-items:flex-start}
+.j-map-header h2{margin:3px 0}
+.j-map-header p{margin:0}
+#jMapClose{padding:8px 12px;min-height:40px}
+.j-map-legend{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;font-size:12px;font-weight:700;color:#e6c78d}
+.j-map-scroll{max-height:52vh;overflow:auto;border:1px solid #6284a0;border-radius:13px;background:#377da3}
+.j-map-scroll svg{display:block;width:100%;min-width:620px;height:auto}
+.j-map-node{cursor:pointer;outline:none}
+.j-map-node:hover,.j-map-node:focus-visible{filter:brightness(1.18)}
+.j-map-detail{padding:13px 0 0;flex-wrap:wrap}
+.j-map-detail h3,.j-map-detail p{margin:3px 0}
+.j-map-detail button{padding:11px 15px}
+button:focus-visible{outline:3px solid #f0b969!important;outline-offset:3px}
+@media(max-width:640px){
+ .shell-wrap{padding:10px!important}.j-chooser{padding:12px}
+ #jHeroes,#jGear{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .j-hero svg{height:76px}
+ #jViewport svg{width:620px;max-width:none}
+ .j-map-dialog{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+<style>body{--sg-bg:#f4f1fa;--sg-card:#fffdfd;--sg-ink:#202036;--sg-muted:#53546c;--sg-line:#d8d3e8;--sg-soft:#eeebf9;--sg-accent:#5136a5;--sg-active:#e6ddff;background:var(--sg-bg)!important;color:var(--sg-ink)!important}
+body[data-ss-theme=dark]{--sg-bg:#141721;--sg-card:#202536;--sg-ink:#f4f3ff;--sg-muted:#c6c9dd;--sg-line:#454d66;--sg-soft:#2b324a;--sg-accent:#c3afff;--sg-active:#393259}
+.shell-wrap{max-width:none!important;padding:0!important;margin:0!important;min-height:0!important;position:relative}
+.shell-wrap>header{display:none!important}
+#homeHubView>:not(#ssGameHub){display:none!important}
+#ssGameHub{font:500 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--sg-ink);padding:12px}
+#ssGameHub *{box-sizing:border-box}
+#ssGameHub h1,#ssGameHub h2,#ssGameHub h3,#ssGameHub p{margin:0;color:inherit}
+#ssGameHub h1{font-size:clamp(25px,4vw,38px);line-height:1.15;letter-spacing:-.04em}
+#ssGameHub h2{font-size:22px;line-height:1.25;letter-spacing:-.025em}
+#ssGameHub .sg-muted{color:var(--sg-muted);font-size:14px}
+#ssGameHub .sg-kicker{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sg-accent);font-weight:800}
+#ssGameHub .sg-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:16px}
+#ssGameHub .sg-tabs{display:flex;gap:6px;background:var(--sg-soft);padding:5px;border:1px solid var(--sg-line);border-radius:14px;flex-wrap:wrap;margin:16px 0}
+#ssGameHub button{font:700 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--sg-ink);background:var(--sg-card);border:1px solid var(--sg-line);border-radius:11px;padding:10px 14px;cursor:pointer;min-height:42px}
+#ssGameHub button:hover{border-color:var(--sg-accent)}
+#ssGameHub button:focus-visible,#ssGameHub [role=button]:focus-visible{outline:3px solid #8265ec;outline-offset:3px}
+#ssGameHub .sg-tabs button{background:transparent;border:1px solid transparent;color:var(--sg-muted)}
+#ssGameHub .sg-tabs button[aria-selected=true],#ssGameHub .sg-option[aria-pressed=true]{background:var(--sg-active);color:var(--sg-accent);border-color:var(--sg-accent)}
+#ssGameHub .sg-card{border:1px solid var(--sg-line);border-radius:20px;background:var(--sg-card);overflow:hidden;box-shadow:0 5px 18px #29214312}
+#ssGameHub .sg-card-pad{padding:18px}
+#ssGameHub .sg-map-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(210px,.75fr);gap:15px;align-items:start}
+#ssGameHub .sg-map-art{background:#101226;line-height:0}
+#ssGameHub .sg-map-art svg{display:block;width:100%;height:auto}
+#ssGameHub .sg-node{cursor:pointer;outline:none}
+#ssGameHub .sg-node:hover .sg-ring,#ssGameHub .sg-node:focus-visible .sg-ring{stroke:#fff;stroke-width:3}
+#ssGameHub .sg-progress{height:9px;border-radius:10px;background:var(--sg-soft);overflow:hidden;margin:12px 0}
+#ssGameHub .sg-progress i{display:block;height:100%;background:linear-gradient(90deg,#694dd3,#35b5c9);border-radius:10px}
+#ssGameHub .sg-strong{font-size:29px;font-weight:850;letter-spacing:-.04em}
+#ssGameHub .sg-primary{background:#583bc0;color:white;border-color:#583bc0;width:100%;margin-top:12px}
+body[data-ss-theme=dark] #ssGameHub .sg-primary{background:#7454d8;border-color:#a48bff;color:#fff}
+#ssGameHub .sg-profile-grid{display:grid;grid-template-columns:minmax(210px,.9fr) minmax(0,1.2fr);gap:16px}
+#ssGameHub .sg-portrait{height:325px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#66569f,#242b51 60%,#151b35);border-radius:16px}
+#ssGameHub .sg-portrait:before{content:"";position:absolute;width:230px;height:230px;border:2px solid #aa98ff66;border-radius:50%;box-shadow:0 0 0 15px #aa98ff12,0 0 0 30px #aa98ff0c}
+#ssGameHub .sg-portrait svg{height:88%;width:90%;position:relative;filter:drop-shadow(0 9px 6px #080e2d80)}
+#ssGameHub .sg-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:8px;margin:12px 0}
+#ssGameHub .sg-option{display:grid;place-items:center;gap:4px;padding:8px;font-size:12px}
+#ssGameHub .sg-option svg{height:37px;width:44px}
+#ssGameHub .sg-tower-list{display:grid;gap:7px;margin:12px 0}
+#ssGameHub .sg-tower-list button{display:flex;text-align:left;align-items:center;gap:9px;font-size:12px}
+#ssGameHub .sg-tower-list button span:first-child{font-weight:850;color:var(--sg-accent)}
+#ssGameHub .sg-mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+#ssGameHub .sg-mode{min-height:110px;text-align:left;background:linear-gradient(130deg,var(--sg-soft),var(--sg-card));display:grid;gap:5px}
+#ssGameHub .sg-mode small{font-weight:500;color:var(--sg-muted)}
+#ssGameHub [hidden]{display:none!important}
+body:not([data-ss-theme=dark]) .cozy-card,body:not([data-ss-theme=dark]) .journal-card{background:#fffdfd!important;color:#24243a!important;border-color:#d8d3e8!important}
+body:not([data-ss-theme=dark]) .play-arena-view{color:#24243a}
+body:not([data-ss-theme=dark]) .j-arena{background:#fffdfd!important;color:#24243a!important;border-color:#d8d3e8!important}
+body:not([data-ss-theme=dark]) .j-arena span,body:not([data-ss-theme=dark]) .j-arena h2{color:#34344f!important}
+body:not([data-ss-theme=dark]) .j-controls button,body:not([data-ss-theme=dark]) .choice-card,body:not([data-ss-theme=dark]) .tactile-btn{background:#f0ecfa!important;color:#272142!important;border-color:#c6bddf!important}
+body:not([data-ss-theme=dark]) .choice-card.is-right{background:#d9f4e6!important;color:#164b32!important}
+body:not([data-ss-theme=dark]) .choice-card.is-wrong{background:#fce1e7!important;color:#79203c!important}
+@media(max-width:700px){#ssGameHub{padding:5px}#ssGameHub .sg-map-layout,#ssGameHub .sg-profile-grid{grid-template-columns:1fr}#ssGameHub .sg-card-pad{padding:13px}#ssGameHub .sg-portrait{height:250px}}
+</style>
+</head>
+<body>
+  <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
+    <!-- ====================================================================
+         CABEÇALHO PRINCIPAL RESPONSIVO (CELULAR E NOTEBOOK)
+         ==================================================================== -->
+    <header class="cozy-card p-4 sm:p-5 mb-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#8b79f5] to-[#f59e6c] flex items-center justify-center text-white shrink-0 shadow-sm float-anim" aria-hidden="true">
+          <!-- Mascote raposa/estudante ilustrado em SVG -->
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <path d="M5 11L9 4L13 10H15L19 4L23 11L21 20C20.5 22.5 17.5 24 14 24C10.5 24 7.5 22.5 7 20L5 11Z" fill="#FFFDF9"/>
+            <circle cx="10.5" cy="15" r="1.8" fill="#2B2238"/>
+            <circle cx="17.5" cy="15" r="1.8" fill="#2B2238"/>
+            <path d="M12.5 18.5C13.3 19.4 14.7 19.4 15.5 18.5" stroke="#2B2238" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#2b2238]">
+              Jornada ENEM
+            </h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#efeaff] text-[#5c48d4] border border-[#d6cbfa]">
+              Simulados • 4 Modos
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#5c506e]">
+            Revisão ativa para Humanas, Natureza, Matemática e Linguagens com evolução salva.
+          </p>
+        </div>
+      </div>
+
+      <!-- Status rápido + botões de ação -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div class="px-3 py-1.5 rounded-full bg-[#fff5eb] border border-[#f2d4b8] text-xs font-bold text-[#7c3f18] flex items-center gap-1.5 tabular">
+          <span>♥</span>
+          <span id="hudHeartsText">5</span>
+          <span class="text-[#b68967]">vidas</span>
+        </div>
+
+        <div class="px-3 py-1.5 rounded-full bg-[#f2eeff] border border-[#d6cbfa] text-xs font-bold text-[#4936bd] flex items-center gap-1.5 tabular">
+          <span>✦</span>
+          <span id="hudXpBadge">Nv. 1 • 0 XP</span>
+        </div>
+
+        <button id="openProfileModalBtn" type="button" class="tactile-btn btn-soft text-xs sm:text-sm py-2 px-3.5">
+          <span>Perfil</span>
+        </button>
+
+        <button id="openRulesModalBtn" type="button" class="tactile-btn btn-soft text-xs sm:text-sm py-2 px-3.5">
+          <span>Regras</span>
+        </button>
+
+        <button id="openEditorModalBtn" type="button" class="tactile-btn btn-peach text-xs sm:text-sm py-2 px-3.5">
+          <span>Questões</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         HUB PRINCIPAL (TELA INICIAL): PERFIL DE EVOLUÇÃO + FILTRO + 4 MODOS
+         ==================================================================== -->
+    <section id="homeHubView" class="space-y-5">
+      <!-- Perfil de Evolução do Jogador (resumo visual sempre visível e adaptável) -->
+      <div class="journal-card p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <!-- Identidade, estágio de evolução do companheiro, XP e ofensiva -->
+          <div class="lg:col-span-5 flex items-center gap-4">
+            <div id="companionStageBadge" class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-[#fde9d9] to-[#e9e3ff] border-2 border-white shadow-md flex flex-col items-center justify-center shrink-0 float-anim">
+              <span id="companionGlyph" class="text-2xl sm:text-3xl font-extrabold text-[#5c48d4]">🌱</span>
+              <span id="companionStageName" class="text-[10px] font-extrabold uppercase tracking-wider text-[#5c506e] mt-0.5">Broto</span>
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 id="profileDisplayName" class="text-base sm:text-lg font-extrabold text-[#2b2238] truncate">
+                  Estudante ENEM
+                </h2>
+                <span id="profileLevelPill" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#7c69ef] text-white tabular">
+                  Nível 1
+                </span>
+              </div>
+              <p id="profileCompanionDesc" class="text-xs text-[#5c506e] mt-0.5">
+                Companheiro: Caderno Encantado • Estágio Broto
+              </p>
+
+              <!-- Barra de XP para o próximo nível -->
+              <div class="mt-2.5">
+                <div class="flex justify-between text-[11px] font-bold text-[#5c506e] mb-1 tabular">
+                  <span id="xpProgressLabel">0 / 100 XP</span>
+                  <span id="streakLabel">🔥 Ofensiva: 0 dias</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-[#ede4d6] overflow-hidden">
+                  <div id="xpProgressBar" class="h-full rounded-full bg-gradient-to-r from-[#7c69ef] to-[#f59e6c] transition-all duration-300" style="width: 0%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Domínio por área do ENEM + conquistas desbloqueadas -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="subjectMasteryGrid">
+              <!-- Preenchido via JS -->
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5" id="unlockedBadgesStrip">
+                <!-- Selos/conquistas via JS -->
+              </div>
+              <button id="quickCustomizeProfileBtn" type="button" class="text-xs font-bold text-[#5c48d4] hover:underline self-start sm:self-auto shrink-0">
+                Personalizar perfil →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro de Área + Seleção de Modo -->
+      <div class="cozy-card p-4 sm:p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-4 mb-5 border-b border-[#ebe3f5]">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#2b2238]">1. Filtrar área do simulado</h2>
+            <p class="text-xs text-[#5c506e]">Escolha uma área específica ou revise tudo junto.</p>
+          </div>
+          <div id="areaFilterButtons" class="flex flex-wrap gap-1.5 sm:gap-2" role="group" aria-label="Filtrar por área">
+            <button type="button" class="tactile-btn btn-lavender text-xs py-1.5 px-3.5" data-area="Todas">Todas</button>
+            <button type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5" data-area="Humanas">Humanas</button>
+            <button type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5" data-area="Natureza">Natureza</button>
+            <button type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5" data-area="Matemática">Matemática</button>
+            <button type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5" data-area="Linguagens">Linguagens</button>
+          </div>
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-[#2b2238]">2. Escolha um modo de revisão</h2>
+            <p class="text-xs text-[#5c506e]">Cada modo tem sua própria mecânica interativa de estudo.</p>
+          </div>
+          <span id="bankCountPill" class="text-xs font-bold px-3 py-1 rounded-full bg-[#f4effc] text-[#5c506e] tabular">
+            8 questões disponíveis
+          </span>
+        </div>
+
+        <!-- 4 Modos em grade responsiva (1 col mobile, 2 cols tablet/notebook) -->
+        <div id="modesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+          <button type="button" data-mode="tower" class="mode-option-card journal-card p-4 sm:p-5 text-left border-2 border-[#7c69ef] bg-[#fdfaff] transition cursor-pointer">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-sm sm:text-base font-extrabold text-[#2b2238]">🏰 Torre dos Degraus</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#efeaff] text-[#5c48d4]">Subida por Andares</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5c506e] leading-relaxed">
+              Suba os andares escolhendo o degrau certo para cada desafio do simulado. O companheiro avança na torre e cada erro custa 1 coração.
+            </p>
+          </button>
+
+          <button type="button" data-mode="traps" class="mode-option-card journal-card p-4 sm:p-5 text-left border-2 border-transparent hover:border-[#d9b8f5] transition cursor-pointer">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-sm sm:text-base font-extrabold text-[#2b2238]">⚡ Caça às Pegadinhas</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff1e6] text-[#b8561d]">Tempo + Combo</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5c506e] leading-relaxed">
+              Analise afirmações rápidas de simulado e decida antes do cronômetro zerar se são raciocínio coerente ou pegadinha, acumulando combo.
+            </p>
+          </button>
+
+          <button type="button" data-mode="bench" class="mode-option-card journal-card p-4 sm:p-5 text-left border-2 border-transparent hover:border-[#d9b8f5] transition cursor-pointer">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-sm sm:text-base font-extrabold text-[#2b2238]">🧪 Bancada de Conceitos</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e6f7f0] text-[#1f7d5c]">Forjar Conexão</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5c506e] leading-relaxed">
+              Selecione uma pista/caso à esquerda e o conceito, regra ou fórmula correspondente à direita, depois clique em Forjar Par antes do tempo acabar.
+            </p>
+          </button>
+
+          <button type="button" data-mode="route" class="mode-option-card journal-card p-4 sm:p-5 text-left border-2 border-transparent hover:border-[#d9b8f5] transition cursor-pointer">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-sm sm:text-base font-extrabold text-[#2b2238]">🗺️ Rota de Estações</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eef5ff] text-[#2c5aa0]">Biomas do Mapa</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#5c506e] leading-relaxed">
+              Viaje por Floresta, Gelo, Ruínas e Cidade em um mapa ilustrado: responder ao desafio de cada bioma destrava o próximo trecho da rota.
+            </p>
+          </button>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[#ebe3f5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div id="selectionSummaryLabel" class="text-xs sm:text-sm font-semibold text-[#5c506e]">
+            Selecionado: <strong class="text-[#2b2238]">Torre dos Degraus</strong> • Área: <strong class="text-[#2b2238]">Todas</strong>
+          </div>
+          <button id="startPlayBtn" type="button" class="tactile-btn btn-lavender px-7 py-3 text-sm w-full sm:w-auto">
+            <span>▶ Começar Revisão</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ÁREA DE JOGO ATIVO (EXIBE O MODO ESCOLHIDO)
+         ==================================================================== -->
+    <section id="playArenaView" class="hidden space-y-4">
+      <!-- Barra de navegação do modo -->
+      <div class="cozy-card px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
+        <button id="backToHubBtn" type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5">
+          <span>← Menu Inicial</span>
+        </button>
+        <div class="text-center">
+          <span id="activeModeTitle" class="text-sm sm:text-base font-extrabold text-[#2b2238]">Modo</span>
+        </div>
+        <button id="restartCurrentModeBtn" type="button" class="tactile-btn btn-peach text-xs py-1.5 px-3.5">
+          <span>↻ Reiniciar</span>
+        </button>
+      </div>
+
+      <!-- MODO 1: TORRE DOS DEGRAUS -->
+      <div id="modeTowerPanel" class="cozy-card p-4 sm:p-6 hidden">
+        <div class="journal-card p-3.5 sm:p-4 mb-4">
+          <div class="flex items-center justify-between text-xs font-bold text-[#5c506e] mb-2 tabular">
+            <span id="towerFloorLabel">Andar 1 de 5</span>
+            <span id="towerAltitudeLabel">Altitude: 0m</span>
+          </div>
+          <!-- Trilha visual de subida do personagem na torre -->
+          <div class="relative w-full h-12 rounded-2xl bg-gradient-to-r from-[#ece6ff] via-[#f8eefc] to-[#fff0e1] border border-[#dfd4f3] px-3 flex items-center justify-between overflow-hidden">
+            <div class="flex items-center gap-2 z-10">
+              <span id="towerRunnerAvatar" class="text-xl transition-all duration-300" aria-hidden="true">🦊</span>
+              <span id="towerProgressText" class="text-xs font-extrabold text-[#4936bd] tabular">0%</span>
+            </div>
+            <div class="flex items-center gap-1.5 z-10" id="towerStepsDots"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="towerAreaBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#efeaff] text-[#5c48d4]">ÁREA</span>
+          <span id="towerTopicText" class="text-xs font-bold text-[#5c506e]"></span>
+        </div>
+
+        <div class="journal-card p-4 mb-4">
+          <p id="towerSituationText" class="text-xs sm:text-sm text-[#5c506e] mb-2"></p>
+          <p id="towerQuestionText" class="text-sm sm:text-base font-extrabold text-[#2b2238]"></p>
+        </div>
+
+        <div id="towerChoicesBox" class="space-y-2.5"></div>
+      </div>
+
+      <!-- MODO 2: CAÇA ÀS PEGADINHAS -->
+      <div id="modeTrapsPanel" class="cozy-card p-4 sm:p-6 hidden">
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 mb-4">
+          <div class="journal-card p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-[#827594]">Desafio</div>
+            <div id="trapsProgressVal" class="text-sm sm:text-base font-extrabold text-[#2b2238] tabular">1 / 6</div>
+          </div>
+          <div class="journal-card p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-[#827594]">Combo</div>
+            <div id="trapsComboVal" class="text-sm sm:text-base font-extrabold text-[#5c48d4] tabular">0x</div>
+          </div>
+          <div class="journal-card p-3 text-center">
+            <div class="text-[11px] font-bold uppercase text-[#827594]">Tempo</div>
+            <div id="trapsClockVal" class="text-sm sm:text-base font-extrabold text-[#c76932] tabular">12.0s</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="trapsAreaBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#fff1e6] text-[#b8561d]">ÁREA</span>
+          <span id="trapsTopicText" class="text-xs font-bold text-[#5c506e]"></span>
+        </div>
+
+        <div class="journal-card p-4 sm:p-5 mb-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#827594] mb-1.5">
+            Afirmação de Simulado
+          </div>
+          <p id="trapsStatementText" class="text-sm sm:text-base font-bold text-[#2b2238] leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="trapValidBtn" type="button" class="tactile-btn btn-mint py-3.5 text-sm">
+            <span>✓ Raciocínio Coerente</span>
+          </button>
+          <button id="trapFakeBtn" type="button" class="tactile-btn btn-peach py-3.5 text-sm">
+            <span>⚠ É Pegadinha!</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MODO 3: BANCADA DE CONCEITOS -->
+      <div id="modeBenchPanel" class="cozy-card p-4 sm:p-6 hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-[#2b2238]">Bancada de Alquimia Conceitual</h3>
+            <p class="text-xs text-[#5c506e]">Escolha 1 caso à esquerda e 1 conceito/regra à direita, depois clique em Forjar Par.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="benchTimerBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fff1e6] text-[#b8561d] tabular">45s</span>
+            <span id="benchPairsBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#efeaff] text-[#5c48d4] tabular">0 / 4 Pares</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="journal-card p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#5c506e]">1. Situação / Pista</div>
+            <div id="benchLeftList" class="space-y-2"></div>
+          </div>
+
+          <div class="journal-card p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#5c506e]">2. Conceito / Regra / Relação</div>
+            <div id="benchRightList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#ebe3f5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <p id="benchHintText" class="text-xs text-[#5c506e]">Selecione um item em cada coluna para forjar a conexão.</p>
+          <button id="benchForgeBtn" type="button" class="tactile-btn btn-lavender px-6 py-2.5 text-xs sm:text-sm" disabled>
+            <span>✦ Forjar Par</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MODO 4: ROTA DE ESTAÇÕES (FLORESTA, GELO, RUÍNAS E CIDADE) -->
+      <div id="modeRoutePanel" class="cozy-card p-4 sm:p-6 hidden">
+        <!-- Mapa ilustrado de biomas em etapas -->
+        <div class="journal-card p-3.5 sm:p-4 mb-4">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#5c506e] mb-2.5">
+            Mapa da Expedição por Biomas
+          </div>
+          <div id="biomeMapNodes" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span id="routeBiomeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#e6f7f0] text-[#1f7d5c]">BIOMA</span>
+          <span id="routeAreaBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#efeaff] text-[#5c48d4]">ÁREA</span>
+          <span id="routeTopicText" class="text-xs font-bold text-[#5c506e]"></span>
+        </div>
+
+        <div class="journal-card p-4 mb-4">
+          <p id="routeSituationText" class="text-xs sm:text-sm text-[#5c506e] mb-2"></p>
+          <p id="routeQuestionText" class="text-sm sm:text-base font-extrabold text-[#2b2238]"></p>
+        </div>
+
+        <div id="routeChoicesBox" class="space-y-2.5"></div>
+      </div>
+
+      <!-- CAIXA DE EXPLICAÇÃO IMEDIATA E CURTA APÓS RESPOSTA -->
+      <div id="answerFeedbackCard" class="cozy-card p-4 sm:p-5 border-2 border-[#2ea87e] bg-[#f4fcf8] hidden" aria-live="polite">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <h4 id="feedbackHeading" class="text-sm sm:text-base font-extrabold text-[#14533c]"></h4>
+          <span id="feedbackXpTag" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/80 text-[#14533c] tabular"></span>
+        </div>
+        <p id="feedbackExplanation" class="text-xs sm:text-sm text-[#2b2238] leading-relaxed"></p>
+        <div class="mt-3.5 flex justify-end">
+          <button id="feedbackNextBtn" type="button" class="tactile-btn btn-mint text-xs sm:text-sm py-2 px-5">
+            <span>Continuar →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- RESUMO FINAL DA RODADA -->
+      <div id="roundCompleteCard" class="cozy-card p-6 sm:p-8 text-center hidden">
+        <div class="text-3xl mb-2">✨</div>
+        <h3 id="completeTitle" class="text-lg sm:text-xl font-extrabold text-[#2b2238] mb-2">Rodada Concluída!</h3>
+        <p id="completeSummaryText" class="text-xs sm:text-sm text-[#5c506e] max-w-lg mx-auto mb-5"></p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="completeReplayBtn" type="button" class="tactile-btn btn-lavender">Jogar Novamente</button>
+          <button id="completeHubBtn" type="button" class="tactile-btn btn-soft">Voltar ao Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: PERFIL DE EVOLUÇÃO DO JOGADOR (PERSONALIZAR + RESETAR)
+       ====================================================================== -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="cozy-card w-full max-w-xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ebe3f5]">
+        <div>
+          <h2 id="profileModalTitle" class="text-base sm:text-lg font-extrabold text-[#2b2238]">Perfil de Evolução</h2>
+          <p class="text-xs text-[#5c506e]">Acompanhe seu nível, domínio por área e personalize seu companheiro.</p>
+        </div>
+        <button id="closeProfileModalBtn" type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5">Fechar</button>
+      </div>
+
+      <form id="profileForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="profileNameInput" class="block text-xs font-bold text-[#2b2238] mb-1">Seu nome ou apelido</label>
+            <input id="profileNameInput" type="text" maxlength="28" class="w-full px-3.5 py-2 rounded-xl border border-[#d7cce8] bg-white text-sm font-semibold text-[#2b2238]" required />
+          </div>
+          <div>
+            <label for="profileAvatarSelect" class="block text-xs font-bold text-[#2b2238] mb-1">Companheiro de estudo</label>
+            <select id="profileAvatarSelect" class="w-full px-3.5 py-2 rounded-xl border border-[#d7cce8] bg-white text-sm font-semibold text-[#2b2238]">
+              <option value="fox">🦊 Raposinha Exploradora</option>
+              <option value="owl">🦉 Coruja Acadêmica</option>
+              <option value="cat">🐱 Gatinho da Bancada</option>
+              <option value="frog">🐸 Sapinho da Rota</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="journal-card p-3.5 space-y-2">
+          <div class="text-xs font-extrabold uppercase text-[#5c506e]">Estágios de Evolução do Companheiro</div>
+          <p class="text-xs text-[#5c506e]">
+            • Nível 1–2: <strong>Broto</strong> • Nível 3–4: <strong>Aprendiz</strong> • Nível 5–6: <strong>Guardião</strong> • Nível 7+: <strong>Mestre ENEM</strong>
+          </p>
+        </div>
+
+        <div id="modalMasteryBreakdown" class="grid grid-cols-2 gap-2.5"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#ebe3f5]">
+          <button id="resetProfileBtn" type="button" class="tactile-btn btn-soft text-xs text-[#9b2c44]">
+            Resetar Evolução
+          </button>
+          <button type="submit" class="tactile-btn btn-lavender text-xs sm:text-sm">
+            Salvar Perfil
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: REGRAS DOS 4 MODOS
+       ====================================================================== -->
+  <div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle">
+    <div class="cozy-card w-full max-w-xl max-h-[88vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ebe3f5]">
+        <h2 id="rulesModalTitle" class="text-base sm:text-lg font-extrabold text-[#2b2238]">Como Jogar Cada Modo</h2>
+        <button id="closeRulesModalBtn" type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3.5">Fechar</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm text-[#5c506e]">
+        <div class="journal-card p-3.5">
+          <strong class="text-[#2b2238] block mb-0.5">🏰 Torre dos Degraus</strong>
+          Escolha o degrau correto em cada andar para subir a torre e ganhar XP. Errar reduz 1 vida.
+        </div>
+        <div class="journal-card p-3.5">
+          <strong class="text-[#2b2238] block mb-0.5">⚡ Caça às Pegadinhas</strong>
+          Decida se a afirmação é coerente ou pegadinha antes do tempo acabar. Acertos seguidos aumentam o combo!
+        </div>
+        <div class="journal-card p-3.5">
+          <strong class="text-[#2b2238] block mb-0.5">🧪 Bancada de Conceitos</strong>
+          Marque um caso à esquerda e o conceito/fórmula correspondente à direita, depois clique em Forjar Par antes do tempo esgotar.
+        </div>
+        <div class="journal-card p-3.5">
+          <strong class="text-[#2b2238] block mb-0.5">🗺️ Rota de Estações</strong>
+          Avance por Floresta, Gelo, Ruínas e Cidade resolvendo os desafios de cada bioma para liberar o próximo trecho.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL: GERENCIADOR DE QUESTÕES (ADICIONAR, REMOVER, RESTAURAR PADRÃO)
+       ====================================================================== -->
+  <div id="editorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="cozy-card w-full max-w-2xl max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ebe3f5]">
+        <div>
+          <h2 id="editorModalTitle" class="text-base sm:text-lg font-extrabold text-[#2b2238]">Gerenciar Questões de Simulado</h2>
+          <p class="text-xs text-[#5c506e]">Adicione suas questões personalizadas (salvas no navegador).</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="restoreQuestionsBtn" type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3">Restaurar Padrão</button>
+          <button id="closeEditorModalBtn" type="button" class="tactile-btn btn-soft text-xs py-1.5 px-3">Fechar</button>
+        </div>
+      </div>
+
+      <form id="addQuestionForm" class="journal-card p-4 mb-4 space-y-3">
+        <div class="text-xs font-extrabold uppercase text-[#5c506e]">Nova Questão ENEM</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newQArea" class="block text-xs font-bold mb-1">Área</label>
+            <select id="newQArea" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm font-semibold">
+              <option value="Humanas">Humanas</option>
+              <option value="Natureza">Natureza</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Linguagens">Linguagens</option>
+            </select>
+          </div>
+          <div>
+            <label for="newQTopic" class="block text-xs font-bold mb-1">Assunto / Tópico</label>
+            <input id="newQTopic" type="text" placeholder="Ex.: Ecologia • Cadeia Alimentar" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+          </div>
+        </div>
+
+        <div>
+          <label for="newQSituation" class="block text-xs font-bold mb-1">Situação / Pista</label>
+          <input id="newQSituation" type="text" placeholder="Contexto curto da questão ou cenário..." class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+        </div>
+
+        <div>
+          <label for="newQQuestion" class="block text-xs font-bold mb-1">Pergunta</label>
+          <input id="newQQuestion" type="text" placeholder="O que a questão pede?" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="newQRight" class="block text-xs font-bold mb-1">Alternativa Correta</label>
+            <input id="newQRight" type="text" placeholder="Resposta certa" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+          </div>
+          <div>
+            <label for="newQWrong1" class="block text-xs font-bold mb-1">Incorreta 1</label>
+            <input id="newQWrong1" type="text" placeholder="Distrator 1" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+          </div>
+          <div>
+            <label for="newQWrong2" class="block text-xs font-bold mb-1">Incorreta 2</label>
+            <input id="newQWrong2" type="text" placeholder="Distrator 2" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="sm:col-span-2">
+            <label for="newQTrapStatement" class="block text-xs font-bold mb-1">Afirmação (Caça às Pegadinhas)</label>
+            <input id="newQTrapStatement" type="text" placeholder="Afirmação para avaliar se é coerente ou pegadinha..." class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+          </div>
+          <div>
+            <label for="newQIsTrap" class="block text-xs font-bold mb-1">Tipo da Afirmação</label>
+            <select id="newQIsTrap" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm font-semibold">
+              <option value="true">É Pegadinha</option>
+              <option value="false">Raciocínio Coerente</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="newQConcept" class="block text-xs font-bold mb-1">Conceito / Regra / Fórmula (Bancada)</label>
+          <input id="newQConcept" type="text" placeholder="Ex.: Magnificação trófica → acúmulo ao longo da cadeia" class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+        </div>
+
+        <div>
+          <label for="newQExplanation" class="block text-xs font-bold mb-1">Explicação Curta (mostrada após responder)</label>
+          <input id="newQExplanation" type="text" placeholder="Resumo direto do porquê da resposta..." class="w-full px-3 py-2 rounded-xl border border-[#e6d6c3] bg-white text-xs sm:text-sm" required />
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="tactile-btn btn-lavender text-xs sm:text-sm">+ Salvar Questão</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="text-xs font-extrabold uppercase text-[#5c506e] mb-2">
+          Questões Salvas (<span id="editorQuestionsCount" class="tabular">0</span>)
+        </div>
+        <div id="editorQuestionsList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       CHAVES DE ARMAZENAMENTO E BANCO INICIAL DE QUESTÕES DO ENEM
+       ======================================================================== */
+    const QUESTIONS_STORAGE_KEY = "estudio_enem_cozy_questions_v1";
+    const PROFILE_STORAGE_KEY = "estudio_enem_cozy_profile_v1";
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: "enem-hum-1",
+        area: "Humanas",
+        topic: "Geografia Urbana • Ilhas de Calor",
+        situation: "Áreas centrais densamente asfaltadas registram temperaturas mais altas que parques arborizados próximos.",
+        question: "Qual fator explica esse contraste térmico urbano?",
+        options: [
+          "Maior absorção térmica por asfalto/concreto e menor evapotranspiração vegetal.",
+          "Maior altitude média dos bairros centrais em relação às áreas verdes.",
+          "Ausência total de radiação solar sobre parques urbanos durante o dia."
+        ],
+        correctIndex: 0,
+        concept: "Ilhas de Calor → retenção térmica em superfícies impermeáveis + pouca vegetação",
+        trapStatement: "Ilha de calor urbana é sinônimo de aquecimento global e ocorre de forma homogênea em todo o planeta.",
+        isTrap: true,
+        explanation: "Ilha de calor é um fenômeno local/microclimático ligado à urbanização, materiais construtivos e cobertura vegetal."
+      },
+      {
+        id: "enem-hum-2",
+        area: "Humanas",
+        topic: "História do Brasil • Cidadania e Direitos",
+        situation: "Movimentos sociais e trabalhistas pressionaram por garantias legais ao longo do século XX.",
+        question: "Qual o papel histórico da organização coletiva na conquista de direitos?",
+        options: [
+          "Ampliar a participação política e pressionar por marcos legais e políticas públicas.",
+          "Eliminar a necessidade de participação popular nas decisões do Estado.",
+          "Substituir qualquer lei por acordos informais isolados."
+        ],
+        correctIndex: 0,
+        concept: "Cidadania ativa → mobilização social e ampliação de direitos",
+        trapStatement: "Direitos trabalhistas e sociais surgiram exclusivamente por concessão sem relação com pressões sociais.",
+        isTrap: true,
+        explanation: "A ampliação da cidadania no Brasil envolveu disputas, organização de grupos sociais e consolidação de leis."
+      },
+      {
+        id: "enem-nat-1",
+        area: "Natureza",
+        topic: "Ecologia • Relações Ecológicas",
+        situation: "Fungos e bactérias decompõem matéria orgânica morta no solo de uma floresta.",
+        question: "Qual função ecológica essencial esse grupo desempenha no ecossistema?",
+        options: [
+          "Recicla nutrientes minerais para o solo, permitindo o reaproveitamento pelos produtores.",
+          "Realiza fotossíntese para produzir glicose a partir de luz solar e CO₂.",
+          "Impede o fluxo de energia entre os níveis tróficos."
+        ],
+        correctIndex: 0,
+        concept: "Decompositores → ciclagem de nutrientes e retorno de sais ao solo",
+        trapStatement: "A energia química percorre um ciclo fechado no ecossistema, sendo totalmente reciclada pelos decompositores.",
+        isTrap: true,
+        explanation: "Nutrientes são ciclados, mas a energia flui de forma unidirecional e se dissipa principalmente como calor."
+      },
+      {
+        id: "enem-nat-2",
+        area: "Natureza",
+        topic: "Física • Consumo de Energia Elétrica",
+        situation: "Um aparelho de 1.200 W funciona durante 30 minutos por dia.",
+        question: "Qual energia elétrica ele consome em um dia, em kWh?",
+        options: [
+          "0,6 kWh",
+          "36,0 kWh",
+          "6,0 kWh"
+        ],
+        correctIndex: 0,
+        concept: "Energia (kWh) = Potência (kW) × Tempo (h) → 1,2 kW × 0,5 h = 0,6 kWh",
+        trapStatement: "Para calcular energia em kWh, basta multiplicar a potência em watts diretamente pelos minutos de uso.",
+        isTrap: true,
+        explanation: "1.200 W = 1,2 kW e 30 min = 0,5 h; logo, E = 1,2 × 0,5 = 0,6 kWh."
+      },
+      {
+        id: "enem-mat-1",
+        area: "Matemática",
+        topic: "Estatística • Média e Mediana",
+        situation: "Cinco alunos obtiveram notas 4, 5, 6, 7 e 10 em um simulado.",
+        question: "Qual é a mediana dessas notas ordenadas?",
+        options: [
+          "6",
+          "6,4",
+          "7"
+        ],
+        correctIndex: 0,
+        concept: "Mediana (5 dados ordenados) → termo central (3º valor) = 6",
+        trapStatement: "A mediana de um conjunto ordenado com número ímpar de elementos é sempre a média entre o menor e o maior valor.",
+        isTrap: true,
+        explanation: "Com 5 valores ordenados (4, 5, 6, 7, 10), o valor central é o 3º: 6."
+      },
+      {
+        id: "enem-mat-2",
+        area: "Matemática",
+        topic: "Probabilidade • Eventos Simples",
+        situation: "Uma caixa contém 3 bolas azuis, 2 vermelhas e 5 verdes, todas idênticas ao tato.",
+        question: "Qual a probabilidade de retirar ao acaso uma bola verde?",
+        options: [
+          "5/10 (ou 50%)",
+          "3/10 (ou 30%)",
+          "2/5 (ou 40%)"
+        ],
+        correctIndex: 0,
+        concept: "P(verde) = casos favoráveis / total → 5 / (3 + 2 + 5) = 5/10 = 0,5",
+        trapStatement: "A probabilidade de um evento pode ultrapassar 1 (100%) quando há muitos casos favoráveis.",
+        isTrap: true,
+        explanation: "São 10 bolas no total e 5 verdes: 5/10 = 1/2 = 50%."
+      },
+      {
+        id: "enem-lin-1",
+        area: "Linguagens",
+        topic: "Funções da Linguagem • Referencial e Apelativa",
+        situation: "Um cartaz de campanha de vacinação diz: 'Proteja quem você ama: procure o posto de saúde neste sábado.'",
+        question: "Qual função da linguagem predomina no enunciado?",
+        options: [
+          "Conativa ou apelativa, pois busca convencer e orientar a ação do leitor.",
+          "Metalinguística, pois explica o significado de palavras do dicionário.",
+          "Fática, pois testa apenas se o canal de comunicação está aberto."
+        ],
+        correctIndex: 0,
+        concept: "Função apelativa/conativa → foco no receptor, verbos no imperativo e persuasão",
+        trapStatement: "Textos publicitários e campanhas usam verbos no imperativo apenas para descrever fatos científicos neutros.",
+        isTrap: true,
+        explanation: "O foco no interlocutor e o chamado à ação ('Proteja', 'procure') caracterizam a função apelativa/conativa."
+      },
+      {
+        id: "enem-lin-2",
+        area: "Linguagens",
+        topic: "Coesão Textual • Conectivos",
+        situation: "Na redação, o autor escreve: 'A mobilidade urbana exige investimentos; entretanto, muitas cidades priorizam o transporte individual.'",
+        question: "Que relação de sentido o conectivo 'entretanto' estabelece?",
+        options: [
+          "Oposição ou contraste entre a necessidade apontada e o cenário observado.",
+          "Conclusão matemática inevitável da primeira frase.",
+          "Adição de um exemplo idêntico sem contraste."
+        ],
+        correctIndex: 0,
+        concept: "'Entretanto' → operador argumentativo de oposição/ressalva",
+        trapStatement: "Conectivos como 'entretanto', 'contudo' e 'todavia' introduzem conclusões finais equivalentes a 'portanto'.",
+        isTrap: true,
+        explanation: "'Entretanto' indica contraste/adversidade, articulando ideias de forma coerente na argumentação."
+      }
+    ];
+
+    const DEFAULT_PROFILE = {
+      name: "Estudante ENEM",
+      avatar: "fox",
+      xp: 0,
+      streakDays: 1,
+      lastStudyDate: new Date().toISOString().slice(0, 10),
+      mastery: {
+        "Humanas": 0,
+        "Natureza": 0,
+        "Matemática": 0,
+        "Linguagens": 0
+      },
+      badges: []
+    };
+
+    const AVATAR_META = {
+      fox: { emoji: "🦊", label: "Raposinha Exploradora" },
+      owl: { emoji: "🦉", label: "Coruja Acadêmica" },
+      cat: { emoji: "🐱", label: "Gatinho da Bancada" },
+      frog: { emoji: "🐸", label: "Sapinho da Rota" }
+    };
+
+    /* ========================================================================
+       CARREGAMENTO E PERSISTÊNCIA (LOCALSTORAGE)
+       ======================================================================== */
+    function loadQuestions() {
+      try {
+        const raw = localStorage.getItem(QUESTIONS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_QUESTIONS.map((q) => ({ ...q, options: q.options.slice() }));
+    }
+
+    function saveQuestions() {
+      try {
+        localStorage.setItem(QUESTIONS_STORAGE_KEY, JSON.stringify(questionsBank));
+      } catch (_) {}
+    }
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const today = new Date().toISOString().slice(0, 10);
+          const merged = {
+            ...DEFAULT_PROFILE,
+            ...parsed,
+            mastery: { ...DEFAULT_PROFILE.mastery, ...(parsed.mastery || {}) },
+            badges: Array.isArray(parsed.badges) ? parsed.badges.slice() : []
+          };
+          if (merged.lastStudyDate !== today) {
+            merged.streakDays = (merged.streakDays || 0) + 1;
+            merged.lastStudyDate = today;
+          }
+          return merged;
+        }
+      } catch (_) {}
+      return {
+        ...DEFAULT_PROFILE,
+        mastery: { ...DEFAULT_PROFILE.mastery },
+        badges: []
+      };
+    }
+
+    function saveProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(playerProfile));
+      } catch (_) {}
+    }
+
+    const extraTopics = [
+      ['Humanas','Geografia Urbana • Ilhas de Calor',
+        ['Em um bairro densamente construído, qual medida tende a reduzir a ilha de calor?','Ampliar a arborização e as áreas permeáveis.','Substituir árvores por asfalto.','Aumentar superfícies impermeáveis.','A sombra e a evapotranspiração ajudam a reduzir a temperatura local.'],
+        ['Por que a temperatura pode permanecer elevada no centro urbano à noite?','Os materiais construídos liberam calor acumulado durante o dia.','A vegetação urbana absorve toda a radiação noturna.','A luz solar aumenta depois do pôr do sol.','Concreto e asfalto armazenam energia e a liberam gradualmente.']],
+      ['Humanas','História do Brasil • Cidadania e Direitos',
+        ['A Constituição brasileira de 1988 ampliou a proteção de direitos sociais. Qual é um exemplo?','O reconhecimento da saúde como direito de todos e dever do Estado.','A extinção do direito à educação.','A proibição de participação em associações.','O artigo 196 estabelece a saúde como direito de todos e dever do Estado.'],
+        ['Movimentos sociais reivindicam políticas públicas. Como podem contribuir para a cidadania?','Ampliando a participação nas decisões e a defesa de direitos.','Eliminando toda forma de debate público.','Substituindo necessariamente as eleições.','A organização coletiva pode dar visibilidade a demandas e ampliar a participação política.']],
+      ['Natureza','Ecologia • Relações Ecológicas',
+        ['Uma abelha obtém néctar e transporta pólen entre flores. Qual relação descreve esse caso?','Mutualismo.','Parasitismo.','Competição.','Abelha e planta podem se beneficiar da troca.'],
+        ['Um carrapato retira sangue de um mamífero. Qual relação ocorre?','Parasitismo.','Comensalismo.','Mutualismo.','O parasita se beneficia enquanto o hospedeiro é prejudicado.']],
+      ['Natureza','Física • Consumo de Energia Elétrica',
+        ['Um aparelho de 1.000 W funciona por 2 horas. Qual energia consome?','2 kWh.','0,5 kWh.','1.000 kWh.','1.000 W correspondem a 1 kW. Multiplicando por 2 h, obtemos 2 kWh.'],
+        ['Uma lâmpada de 10 W fica ligada por 100 horas. Qual é o consumo?','1 kWh.','10 kWh.','0,01 kWh.','10 W = 0,01 kW. Assim, 0,01 × 100 = 1 kWh.']],
+      ['Matemática','Estatística • Média e Mediana',
+        ['As notas são 4, 6 e 8. Qual é a média aritmética?','6.','8.','4.','A soma é 18 e há três valores. Logo, 18 ÷ 3 = 6.'],
+        ['Os valores ordenados são 2, 4, 7 e 9. Qual é a mediana?','5,5.','7.','4.','Com quatro valores, a mediana é a média dos dois centrais: (4 + 7) ÷ 2.']],
+      ['Matemática','Probabilidade • Eventos Simples',
+        ['Um dado honesto de seis faces é lançado. Qual a chance de sair um número par?','1/2.','1/6.','2/3.','Há três resultados pares entre seis possíveis: 3/6 = 1/2.'],
+        ['Uma urna contém 2 bolas azuis e 3 verdes. Qual a chance de retirar uma azul?','2/5.','3/5.','1/2.','Há duas bolas azuis entre cinco bolas igualmente prováveis.']],
+      ['Linguagens','Funções da Linguagem • Referencial e Apelativa',
+        ['Uma notícia apresenta dados sobre a temperatura de uma cidade. Qual função predomina?','Referencial.','Fática.','Poética.','A função referencial prioriza informações sobre o contexto.'],
+        ['A frase “Inscreva-se hoje” aparece em uma campanha. Qual função predomina?','Apelativa.','Metalinguística.','Emotiva.','A função apelativa busca influenciar o destinatário.']],
+      ['Linguagens','Coesão Textual • Conectivos',
+        ['Em “Estudou, porém não terminou”, qual relação o conectivo estabelece?','Oposição.','Causa.','Conclusão.','“Porém” introduz uma ideia adversativa.'],
+        ['Em “Choveu, portanto a rua ficou molhada”, qual relação é marcada?','Conclusão ou consequência.','Alternância.','Explicação de uma ordem.','“Portanto” introduz uma conclusão derivada da informação anterior.']]
+    ];
+    extraTopics.forEach((entry,group)=>entry.slice(2).forEach((q,i)=>{
+      DEFAULT_QUESTIONS.push({
+        id:'jornada-extra-'+group+'-'+i,area:entry[0],topic:entry[1],
+        situation:'Questão de revisão do assunto '+entry[1]+'.',question:q[0],
+        options:[q[1],q[2],q[3]],correctIndex:0,concept:q[1],
+        trapStatement:q[0]+' Resposta proposta: '+q[2],isTrap:true,explanation:q[4]
+      });
+    }));
+
+    let questionsBank = loadQuestions();
+    for(const q of DEFAULT_QUESTIONS) if(q.id.startsWith("jornada-extra-") && !questionsBank.some(x=>x.id===q.id)) questionsBank.push({...q,options:q.options.slice()});
+    let playerProfile = loadProfile();
+
+    /* ========================================================================
+       ESTADO DO JOGO ATUAL
+       ======================================================================== */
+    const MAX_HEARTS = 5;
+
+    const gameState = {
+      selectedArea: "Todas",
+      selectedMode: "tower",
+      hearts: MAX_HEARTS,
+      sessionXp: 0,
+
+      // Torre dos Degraus
+      towerList: [],
+      towerIdx: 0,
+      towerLocked: false,
+
+      // Caça às Pegadinhas
+      trapsList: [],
+      trapsIdx: 0,
+      trapsCombo: 0,
+      trapsSeconds: 12.0,
+      trapsTimer: null,
+      trapsLocked: false,
+
+      // Bancada de Conceitos
+      benchItems: [],
+      benchLeftOrder: [],
+      benchRightOrder: [],
+      benchSelectedLeft: null,
+      benchSelectedRight: null,
+      benchMatchedIds: new Set(),
+      benchSeconds: 45,
+      benchTimer: null,
+      benchFinished: false,
+
+      // Rota de Estações (4 biomas: Floresta, Gelo, Ruínas, Cidade)
+      routeBiomes: [
+        { name: "Floresta", icon: "🌲" },
+        { name: "Gelo", icon: "❄️" },
+        { name: "Ruínas", icon: "🏛️" },
+        { name: "Cidade", icon: "🏙️" }
+      ],
+      routeList: [],
+      routeIdx: 0,
+      routeLocked: false
+    };
+
+    /* ========================================================================
+       REFERÊNCIAS DO DOM
+       ======================================================================== */
+    const el = {
+      hudHeartsText: document.getElementById("hudHeartsText"),
+      hudXpBadge: document.getElementById("hudXpBadge"),
+
+      // Perfil
+      companionGlyph: document.getElementById("companionGlyph"),
+      companionStageName: document.getElementById("companionStageName"),
+      profileDisplayName: document.getElementById("profileDisplayName"),
+      profileLevelPill: document.getElementById("profileLevelPill"),
+      profileCompanionDesc: document.getElementById("profileCompanionDesc"),
+      xpProgressLabel: document.getElementById("xpProgressLabel"),
+      streakLabel: document.getElementById("streakLabel"),
+      xpProgressBar: document.getElementById("xpProgressBar"),
+      subjectMasteryGrid: document.getElementById("subjectMasteryGrid"),
+      unlockedBadgesStrip: document.getElementById("unlockedBadgesStrip"),
+      quickCustomizeProfileBtn: document.getElementById("quickCustomizeProfileBtn"),
+
+      // Hub
+      homeHubView: document.getElementById("homeHubView"),
+      areaFilterButtons: document.getElementById("areaFilterButtons"),
+      modesGrid: document.getElementById("modesGrid"),
+      bankCountPill: document.getElementById("bankCountPill"),
+      selectionSummaryLabel: document.getElementById("selectionSummaryLabel"),
+      startPlayBtn: document.getElementById("startPlayBtn"),
+
+      // Arena
+      playArenaView: document.getElementById("playArenaView"),
+      backToHubBtn: document.getElementById("backToHubBtn"),
+      activeModeTitle: document.getElementById("activeModeTitle"),
+      restartCurrentModeBtn: document.getElementById("restartCurrentModeBtn"),
+
+      // Torre
+      modeTowerPanel: document.getElementById("modeTowerPanel"),
+      towerFloorLabel: document.getElementById("towerFloorLabel"),
+      towerAltitudeLabel: document.getElementById("towerAltitudeLabel"),
+      towerRunnerAvatar: document.getElementById("towerRunnerAvatar"),
+      towerProgressText: document.getElementById("towerProgressText"),
+      towerStepsDots: document.getElementById("towerStepsDots"),
+      towerAreaBadge: document.getElementById("towerAreaBadge"),
+      towerTopicText: document.getElementById("towerTopicText"),
+      towerSituationText: document.getElementById("towerSituationText"),
+      towerQuestionText: document.getElementById("towerQuestionText"),
+      towerChoicesBox: document.getElementById("towerChoicesBox"),
+
+      // Pegadinhas
+      modeTrapsPanel: document.getElementById("modeTrapsPanel"),
+      trapsProgressVal: document.getElementById("trapsProgressVal"),
+      trapsComboVal: document.getElementById("trapsComboVal"),
+      trapsClockVal: document.getElementById("trapsClockVal"),
+      trapsAreaBadge: document.getElementById("trapsAreaBadge"),
+      trapsTopicText: document.getElementById("trapsTopicText"),
+      trapsStatementText: document.getElementById("trapsStatementText"),
+      trapValidBtn: document.getElementById("trapValidBtn"),
+      trapFakeBtn: document.getElementById("trapFakeBtn"),
+
+      // Bancada
+      modeBenchPanel: document.getElementById("modeBenchPanel"),
+      benchTimerBadge: document.getElementById("benchTimerBadge"),
+      benchPairsBadge: document.getElementById("benchPairsBadge"),
+      benchLeftList: document.getElementById("benchLeftList"),
+      benchRightList: document.getElementById("benchRightList"),
+      benchHintText: document.getElementById("benchHintText"),
+      benchForgeBtn: document.getElementById("benchForgeBtn"),
+
+      // Rota
+      modeRoutePanel: document.getElementById("modeRoutePanel"),
+      biomeMapNodes: document.getElementById("biomeMapNodes"),
+      routeBiomeBadge: document.getElementById("routeBiomeBadge"),
+      routeAreaBadge: document.getElementById("routeAreaBadge"),
+      routeTopicText: document.getElementById("routeTopicText"),
+      routeSituationText: document.getElementById("routeSituationText"),
+      routeQuestionText: document.getElementById("routeQuestionText"),
+      routeChoicesBox: document.getElementById("routeChoicesBox"),
+
+      // Feedback & Conclusão
+      answerFeedbackCard: document.getElementById("answerFeedbackCard"),
+      feedbackHeading: document.getElementById("feedbackHeading"),
+      feedbackXpTag: document.getElementById("feedbackXpTag"),
+      feedbackExplanation: document.getElementById("feedbackExplanation"),
+      feedbackNextBtn: document.getElementById("feedbackNextBtn"),
+      roundCompleteCard: document.getElementById("roundCompleteCard"),
+      completeTitle: document.getElementById("completeTitle"),
+      completeSummaryText: document.getElementById("completeSummaryText"),
+      completeReplayBtn: document.getElementById("completeReplayBtn"),
+      completeHubBtn: document.getElementById("completeHubBtn"),
+
+      // Modais
+      openProfileModalBtn: document.getElementById("openProfileModalBtn"),
+      profileModal: document.getElementById("profileModal"),
+      closeProfileModalBtn: document.getElementById("closeProfileModalBtn"),
+      profileForm: document.getElementById("profileForm"),
+      profileNameInput: document.getElementById("profileNameInput"),
+      profileAvatarSelect: document.getElementById("profileAvatarSelect"),
+      modalMasteryBreakdown: document.getElementById("modalMasteryBreakdown"),
+      resetProfileBtn: document.getElementById("resetProfileBtn"),
+
+      openRulesModalBtn: document.getElementById("openRulesModalBtn"),
+      rulesModal: document.getElementById("rulesModal"),
+      closeRulesModalBtn: document.getElementById("closeRulesModalBtn"),
+
+      openEditorModalBtn: document.getElementById("openEditorModalBtn"),
+      editorModal: document.getElementById("editorModal"),
+      closeEditorModalBtn: document.getElementById("closeEditorModalBtn"),
+      restoreQuestionsBtn: document.getElementById("restoreQuestionsBtn"),
+      addQuestionForm: document.getElementById("addQuestionForm"),
+      newQArea: document.getElementById("newQArea"),
+      newQTopic: document.getElementById("newQTopic"),
+      newQSituation: document.getElementById("newQSituation"),
+      newQQuestion: document.getElementById("newQQuestion"),
+      newQRight: document.getElementById("newQRight"),
+      newQWrong1: document.getElementById("newQWrong1"),
+      newQWrong2: document.getElementById("newQWrong2"),
+      newQTrapStatement: document.getElementById("newQTrapStatement"),
+      newQIsTrap: document.getElementById("newQIsTrap"),
+      newQConcept: document.getElementById("newQConcept"),
+      newQExplanation: document.getElementById("newQExplanation"),
+      editorQuestionsCount: document.getElementById("editorQuestionsCount"),
+      editorQuestionsList: document.getElementById("editorQuestionsList")
+    };
+
+    /* ========================================================================
+       FUNÇÕES AUXILIARES E SISTEMA DE EVOLUÇÃO DO PERFIL
+       ======================================================================== */
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function computeLevelInfo(xp) {
+      const safeXp = Math.max(0, Number(xp) || 0);
+      const level = Math.floor(safeXp / 100) + 1;
+      const intoLevel = safeXp % 100;
+      let stageName = "Broto";
+      if (level >= 7) stageName = "Mestre ENEM";
+      else if (level >= 5) stageName = "Guardião";
+      else if (level >= 3) stageName = "Aprendiz";
+      return { level, intoLevel, stageName };
+    }
+
+    function evaluateBadges() {
+      const totalHits = Object.values(playerProfile.mastery).reduce((acc, v) => acc + v, 0);
+      const badgeSet = new Set(playerProfile.badges);
+      if (totalHits >= 1) badgeSet.add("Primeiro Passo");
+      if (totalHits >= 8) badgeSet.add("Foco de Simulado");
+      if (totalHits >= 16) badgeSet.add("Explorador ENEM");
+      if (
+        (playerProfile.mastery["Humanas"] || 0) >= 2 &&
+        (playerProfile.mastery["Natureza"] || 0) >= 2 &&
+        (playerProfile.mastery["Matemática"] || 0) >= 2 &&
+        (playerProfile.mastery["Linguagens"] || 0) >= 2
+      ) {
+        badgeSet.add("Quatro Eixos");
+      }
+      playerProfile.badges = Array.from(badgeSet);
+    }
+
+    function awardCorrectAnswer(area, xpGain = 25) {
+      playerProfile.xp += xpGain;
+      gameState.sessionXp += xpGain;
+      if (playerProfile.mastery[area] !== undefined) {
+        playerProfile.mastery[area] += 1;
+      }
+      evaluateBadges();
+      saveProfile();
+      renderProfileAndHud();
+    }
+
+    function renderProfileAndHud() {
+      const { level, intoLevel, stageName } = computeLevelInfo(playerProfile.xp);
+      const avatarInfo = AVATAR_META[playerProfile.avatar] || AVATAR_META.fox;
+
+      el.hudHeartsText.textContent = String(gameState.hearts);
+      el.hudXpBadge.textContent = `Nv. ${level} • ${playerProfile.xp} XP`;
+
+      el.companionGlyph.textContent = avatarInfo.emoji;
+      el.companionStageName.textContent = stageName;
+      el.profileDisplayName.textContent = playerProfile.name;
+      el.profileLevelPill.textContent = `Nível ${level}`;
+      el.profileCompanionDesc.textContent = `${avatarInfo.label} • Estágio ${stageName}`;
+      el.xpProgressLabel.textContent = `${intoLevel} / 100 XP para Nv. ${level + 1}`;
+      el.streakLabel.textContent = `🔥 Ofensiva: ${playerProfile.streakDays || 1}d`;
+      el.xpProgressBar.style.width = `${intoLevel}%`;
+
+      // Domínio por área (meta visual de 5 acertos por área)
+      const areas = ["Humanas", "Natureza", "Matemática", "Linguagens"];
+      el.subjectMasteryGrid.innerHTML = "";
+      areas.forEach((area) => {
+        const count = playerProfile.mastery[area] || 0;
+        const pct = Math.min(100, Math.round((count / 5) * 100));
+        const box = document.createElement("div");
+        box.className = "bg-white/90 border border-[#e6d6c3] rounded-2xl p-2.5";
+        box.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-[#2b2238] mb-1">
+            <span class="truncate">${area}</span>
+            <span class="tabular text-[#5c48d4]">${count}</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-[#efe7dc] overflow-hidden">
+            <div class="h-full rounded-full bg-[#7c69ef]" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        el.subjectMasteryGrid.appendChild(box);
+      });
+
+      // Selos desbloqueados
+      el.unlockedBadgesStrip.innerHTML = "";
+      if (playerProfile.badges.length === 0) {
+        el.unlockedBadgesStrip.innerHTML = `<span class="text-[11px] text-[#827594]">Responda questões para desbloquear selos de evolução.</span>`;
+      } else {
+        playerProfile.badges.forEach((b) => {
+          const pill = document.createElement("span");
+          pill.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fff1e6] text-[#9e4716] border border-[#f5cfb0]";
+          pill.textContent = `🏅 ${b}`;
+          el.unlockedBadgesStrip.appendChild(pill);
+        });
+      }
+    }
+
+    function updateHubLabels() {
+      const modeNames = {
+        tower: "Torre dos Degraus",
+        traps: "Caça às Pegadinhas",
+        bench: "Bancada de Conceitos",
+        route: "Rota de Estações"
+      };
+      el.bankCountPill.textContent = `${questionsBank.length} ${questionsBank.length === 1 ? "questão disponível" : "questões disponíveis"}`;
+      el.selectionSummaryLabel.innerHTML = `Selecionado: <strong class="text-[#2b2238]">${modeNames[gameState.selectedMode]}</strong> • Área: <strong class="text-[#2b2238]">${gameState.selectedArea}</strong>`;
+      renderProfileAndHud();
+    }
+
+    function pickQuestionSet(count) {
+      const filtered = gameState.selectedArea === "Todas"
+        ? questionsBank
+        : questionsBank.filter((q) => q.area === gameState.selectedArea);
+
+      if (filtered.length >= count) {
+        return shuffleArray(filtered).slice(0, count);
+      }
+      const rest = questionsBank.filter((q) => !filtered.includes(q));
+      const combined = shuffleArray(filtered).concat(shuffleArray(rest));
+      const result = [];
+      while (result.length < count && combined.length > 0) {
+        result.push(combined[result.length % combined.length]);
+      }
+      return result;
+    }
+
+    /* ========================================================================
+       CONTROLE DE TELAS, TIMERS E FEEDBACK
+       ======================================================================== */
+    function clearAllTimers() {
+      if (gameState.trapsTimer) {
+        clearInterval(gameState.trapsTimer);
+        gameState.trapsTimer = null;
+      }
+      if (gameState.benchTimer) {
+        clearInterval(gameState.benchTimer);
+        gameState.benchTimer = null;
+      }
+    }
+
+    function hideFeedbackCard() {
+      el.answerFeedbackCard.classList.add("hidden");
+    }
+
+    function showAnswerFeedback({ ok, title, xpText, explanation, nextLabel = "Continuar →", onNext }) {
+      el.answerFeedbackCard.classList.remove("hidden");
+      if (ok) {
+        el.answerFeedbackCard.className = "cozy-card p-4 sm:p-5 border-2 border-[#2ea87e] bg-[#f4fcf8]";
+        el.feedbackHeading.className = "text-sm sm:text-base font-extrabold text-[#14533c]";
+        el.feedbackXpTag.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#dcf5ea] text-[#14533c] tabular";
+      } else {
+        el.answerFeedbackCard.className = "cozy-card p-4 sm:p-5 border-2 border-[#d6536d] bg-[#fff5f7]";
+        el.feedbackHeading.className = "text-sm sm:text-base font-extrabold text-[#831832]";
+        el.feedbackXpTag.className = "px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#ffe0e6] text-[#831832] tabular";
+      }
+
+      el.feedbackHeading.textContent = title;
+      el.feedbackXpTag.textContent = xpText;
+      el.feedbackExplanation.textContent = explanation;
+      el.feedbackNextBtn.innerHTML = `<span>${nextLabel}</span>`;
+      el.feedbackNextBtn.onclick = () => {
+        hideFeedbackCard();
+        if (typeof onNext === "function") onNext();
+      };
+    }
+
+    function showRoundComplete(title, summary) {
+      clearAllTimers();
+      hideFeedbackCard();
+      el.modeTowerPanel.classList.add("hidden");
+      el.modeTrapsPanel.classList.add("hidden");
+      el.modeBenchPanel.classList.add("hidden");
+      el.modeRoutePanel.classList.add("hidden");
+      el.roundCompleteCard.classList.remove("hidden");
+      el.completeTitle.textContent = title;
+      el.completeSummaryText.textContent = summary;
+    }
+
+    function goBackToHub() {
+      clearAllTimers();
+      hideFeedbackCard();
+      el.roundCompleteCard.classList.add("hidden");
+      el.playArenaView.classList.add("hidden");
+      el.homeHubView.classList.remove("hidden");
+      if (gameState.hearts <= 0) gameState.hearts = MAX_HEARTS;
+      updateHubLabels();
+    }
+
+    /* ========================================================================
+       MODO 1: TORRE DOS DEGRAUS
+       ======================================================================== */
+    function startTowerMode() {
+      gameState.towerList = pickQuestionSet(5);
+      gameState.towerIdx = 0;
+      renderTowerFloor();
+    }
+
+    function renderTowerFloor() {
+      hideFeedbackCard();
+      el.roundCompleteCard.classList.add("hidden");
+      el.modeTowerPanel.classList.remove("hidden");
+      gameState.towerLocked = false;
+
+      const total = gameState.towerList.length;
+      const q = gameState.towerList[gameState.towerIdx];
+      const floorNum = gameState.towerIdx + 1;
+      const pct = Math.round((gameState.towerIdx / total) * 100);
+      const avatarInfo = AVATAR_META[gameState.playerProfile?.avatar] || AVATAR_META[playerProfile.avatar] || AVATAR_META.fox;
+
+      el.towerFloorLabel.textContent = `Andar ${floorNum} de ${total}`;
+      el.towerAltitudeLabel.textContent = `Altitude: ${gameState.towerIdx * 25}m`;
+      el.towerRunnerAvatar.textContent = avatarInfo.emoji;
+      el.towerProgressText.textContent = `${pct}%`;
+
+      el.towerStepsDots.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const dot = document.createElement("span");
+        dot.className = `w-6 h-6 rounded-full text-[11px] font-extrabold flex items-center justify-center border ${
+          i < gameState.towerIdx
+            ? "bg-[#2ea87e] text-white border-[#2ea87e]"
+            : i === gameState.towerIdx
+              ? "bg-[#7c69ef] text-white border-[#5c48d4]"
+              : "bg-white text-[#827594] border-[#d7cce8]"
+        }`;
+        dot.textContent = i < gameState.towerIdx ? "✓" : String(i + 1);
+        el.towerStepsDots.appendChild(dot);
+      }
+
+      el.towerAreaBadge.textContent = q.area;
+      el.towerTopicText.textContent = q.topic;
+      el.towerSituationText.textContent = q.situation;
+      el.towerQuestionText.textContent = q.question;
+
+      const choices = shuffleArray(
+        q.options.map((text, idx) => ({ text, isRight: idx === q.correctIndex }))
+      );
+
+      el.towerChoicesBox.innerHTML = "";
+      choices.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card";
+        btn.innerHTML = `
+          <span><strong class="text-[#5c48d4] mr-1.5">Degrau ${i + 1}:</strong> ${opt.text}</span>
+          <span class="text-xs font-extrabold text-[#5c48d4] shrink-0">Subir ↑</span>
+        `;
+        btn.addEventListener("click", () => handleTowerChoice(opt.isRight, btn, choices));
+        el.towerChoicesBox.appendChild(btn);
+      });
+    }
+
+    function handleTowerChoice(isRight, clickedBtn, choices) {
+      if (gameState.towerLocked) return;
+      gameState.towerLocked = true;
+
+      const q = gameState.towerList[gameState.towerIdx];
+      const buttons = Array.from(el.towerChoicesBox.querySelectorAll(".choice-card"));
+      buttons.forEach((b) => { b.disabled = true; });
+
+      const hasNext = gameState.towerIdx + 1 < gameState.towerList.length;
+
+      if (isRight) {
+        clickedBtn.classList.add("is-right");
+        awardCorrectAnswer(q.area, 25);
+        const nextFloor = gameState.towerIdx + 1;
+        const nextPct = Math.round((nextFloor / gameState.towerList.length) * 100);
+        el.towerAltitudeLabel.textContent = `Altitude: ${nextFloor * 25}m`;
+        el.towerProgressText.textContent = `${nextPct}%`;
+
+        showAnswerFeedback({
+          ok: true,
+          title: `Degrau firme! Você subiu para ${nextFloor * 25}m`,
+          xpText: `+25 XP • ${q.area}`,
+          explanation: q.explanation,
+          nextLabel: hasNext ? "Próximo Andar →" : "Concluir Torre",
+          onNext: () => {
+            if (hasNext) {
+              gameState.towerIdx += 1;
+              renderTowerFloor();
+            } else {
+              showRoundComplete(
+                "Topo da Torre Alcançado!",
+                `Você concluiu os ${gameState.towerList.length} andares e somou ${gameState.sessionXp} XP nesta rodada.`
+              );
+            }
+          }
+        });
+      } else {
+        clickedBtn.classList.add("is-wrong");
+        choices.forEach((opt, idx) => {
+          if (opt.isRight && buttons[idx]) buttons[idx].classList.add("is-right");
+        });
+
+        gameState.hearts = Math.max(0, gameState.hearts - 1);
+        renderProfileAndHud();
+
+        showAnswerFeedback({
+          ok: false,
+          title: "Degrau escorregadio! (-1 vida)",
+          xpText: `Vidas: ${gameState.hearts}`,
+          explanation: q.explanation,
+          nextLabel: gameState.hearts <= 0 ? "Ver Resumo" : hasNext ? "Próximo Andar →" : "Ver Resumo",
+          onNext: () => {
+            if (gameState.hearts <= 0) {
+              showRoundComplete("Vidas esgotadas", "Seu companheiro descansou na torre. Revise as explicações e tente novamente.");
+            } else if (hasNext) {
+              gameState.towerIdx += 1;
+              renderTowerFloor();
+            } else {
+              showRoundComplete("Rodada Finalizada", `Você completou a subida e acumulou ${gameState.sessionXp} XP.`);
+            }
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       MODO 2: CAÇA ÀS PEGADINHAS
+       ======================================================================== */
+    function startTrapsMode() {
+      clearAllTimers();
+      gameState.trapsList = pickQuestionSet(6);
+      gameState.trapsIdx = 0;
+      gameState.trapsCombo = 0;
+      renderTrapItem();
+    }
+
+    function renderTrapItem() {
+      clearAllTimers();
+      hideFeedbackCard();
+      el.roundCompleteCard.classList.add("hidden");
+      el.modeTrapsPanel.classList.remove("hidden");
+      gameState.trapsLocked = false;
+      gameState.trapsSeconds = 12.0;
+
+      const q = gameState.trapsList[gameState.trapsIdx];
+      el.trapsProgressVal.textContent = `${gameState.trapsIdx + 1} / ${gameState.trapsList.length}`;
+      el.trapsComboVal.textContent = `${gameState.trapsCombo}x`;
+      el.trapsClockVal.textContent = `${gameState.trapsSeconds.toFixed(1)}s`;
+      el.trapsAreaBadge.textContent = q.area;
+      el.trapsTopicText.textContent = q.topic;
+      el.trapsStatementText.textContent = q.trapStatement;
+
+      el.trapValidBtn.disabled = false;
+      el.trapFakeBtn.disabled = false;
+
+      gameState.trapsTimer = setInterval(() => {
+        if (gameState.trapsLocked) return;
+        gameState.trapsSeconds = Math.max(0, +(gameState.trapsSeconds - 0.1).toFixed(1));
+        el.trapsClockVal.textContent = `${gameState.trapsSeconds.toFixed(1)}s`;
+        if (gameState.trapsSeconds <= 0) {
+          handleTrapDecision(null, true);
+        }
+      }, 100);
+    }
+
+    function handleTrapDecision(choseTrap, timedOut = false) {
+      if (gameState.trapsLocked) return;
+      gameState.trapsLocked = true;
+      clearAllTimers();
+
+      el.trapValidBtn.disabled = true;
+      el.trapFakeBtn.disabled = true;
+
+      const q = gameState.trapsList[gameState.trapsIdx];
+      const isCorrect = !timedOut && choseTrap === q.isTrap;
+      const gabaritoLabel = q.isTrap ? "É Pegadinha" : "Raciocínio Coerente";
+      const hasNext = gameState.trapsIdx + 1 < gameState.trapsList.length;
+
+      if (isCorrect) {
+        gameState.trapsCombo += 1;
+        const bonusXp = gameState.trapsCombo >= 2 ? 10 : 0;
+        awardCorrectAnswer(q.area, 20 + bonusXp);
+        el.trapsComboVal.textContent = `${gameState.trapsCombo}x`;
+
+        showAnswerFeedback({
+          ok: true,
+          title: `Boa leitura! (${gabaritoLabel})`,
+          xpText: `+${20 + bonusXp} XP • Combo ${gameState.trapsCombo}x`,
+          explanation: q.explanation,
+          nextLabel: hasNext ? "Próxima Afirmação →" : "Finalizar Caça",
+          onNext: () => {
+            if (hasNext) {
+              gameState.trapsIdx += 1;
+              renderTrapItem();
+            } else {
+              showRoundComplete(
+                "Caça às Pegadinhas Concluída!",
+                `Combo final de ${gameState.trapsCombo}x e ${gameState.sessionXp} XP conquistados na rodada.`
+              );
+            }
+          }
+        });
+      } else {
+        gameState.trapsCombo = 0;
+        el.trapsComboVal.textContent = "0x";
+        gameState.hearts = Math.max(0, gameState.hearts - 1);
+        renderProfileAndHud();
+
+        showAnswerFeedback({
+          ok: false,
+          title: timedOut ? "Tempo esgotado! (-1 vida)" : "A pegadinha te pegou! (-1 vida)",
+          xpText: `Gabarito: ${gabaritoLabel}`,
+          explanation: q.explanation,
+          nextLabel: gameState.hearts <= 0 ? "Ver Resumo" : hasNext ? "Próxima Afirmação →" : "Ver Resumo",
+          onNext: () => {
+            if (gameState.hearts <= 0) {
+              showRoundComplete("Vidas esgotadas", "Você ficou sem vidas na caça às pegadinhas. Tente novamente!");
+            } else if (hasNext) {
+              gameState.trapsIdx += 1;
+              renderTrapItem();
+            } else {
+              showRoundComplete("Rodada Finalizada", `Você concluiu todas as afirmações com ${gameState.sessionXp} XP.`);
+            }
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       MODO 3: BANCADA DE CONCEITOS (PARES + CRONÔMETRO DE FORJA)
+       ======================================================================== */
+    function startBenchMode() {
+      clearAllTimers();
+      hideFeedbackCard();
+      el.roundCompleteCard.classList.add("hidden");
+      el.modeBenchPanel.classList.remove("hidden");
+
+      const sample = pickQuestionSet(4);
+      gameState.benchItems = sample;
+      gameState.benchLeftOrder = shuffleArray(sample.map((s) => s.id));
+      gameState.benchRightOrder = shuffleArray(sample.map((s) => s.id));
+      gameState.benchSelectedLeft = null;
+      gameState.benchSelectedRight = null;
+      gameState.benchMatchedIds = new Set();
+      gameState.benchSeconds = 45;
+      gameState.benchFinished = false;
+
+      renderBenchLists();
+
+      gameState.benchTimer = setInterval(() => {
+        if (gameState.benchFinished) return;
+        gameState.benchSeconds = Math.max(0, gameState.benchSeconds - 1);
+        el.benchTimerBadge.textContent = `${gameState.benchSeconds}s`;
+        if (gameState.benchSeconds <= 0) {
+          gameState.benchFinished = true;
+          clearAllTimers();
+          gameState.hearts = Math.max(0, gameState.hearts - 1);
+          renderProfileAndHud();
+          showRoundComplete(
+            "Tempo da Bancada Encerrado!",
+            `Você conectou ${gameState.benchMatchedIds.size} de ${gameState.benchItems.length} pares antes do cronômetro zerar.`
+          );
+        }
+      }, 1000);
+    }
+
+    function renderBenchLists() {
+      const total = gameState.benchItems.length;
+      const done = gameState.benchMatchedIds.size;
+      el.benchPairsBadge.textContent = `${done} / ${total} Pares`;
+      el.benchTimerBadge.textContent = `${gameState.benchSeconds}s`;
+      el.benchForgeBtn.disabled = !(gameState.benchSelectedLeft && gameState.benchSelectedRight) || gameState.benchFinished;
+
+      el.benchLeftList.innerHTML = "";
+      gameState.benchLeftOrder.forEach((id) => {
+        const item = gameState.benchItems.find((x) => x.id === id);
+        if (!item) return;
+        const isDone = gameState.benchMatchedIds.has(id);
+        const isSel = gameState.benchSelectedLeft === id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isDone || gameState.benchFinished;
+        btn.className = `bench-item ${isSel ? "is-selected" : ""} ${isDone ? "is-done" : ""}`;
+        btn.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#827594] mb-0.5">${item.area} • ${item.topic}</div>
+          <div class="font-semibold leading-snug">${item.situation}</div>
+        `;
+        btn.addEventListener("click", () => {
+          gameState.benchSelectedLeft = id;
+          renderBenchLists();
+          updateBenchPrompt();
+        });
+        el.benchLeftList.appendChild(btn);
+      });
+
+      el.benchRightList.innerHTML = "";
+      gameState.benchRightOrder.forEach((id) => {
+        const item = gameState.benchItems.find((x) => x.id === id);
+        if (!item) return;
+        const isDone = gameState.benchMatchedIds.has(id);
+        const isSel = gameState.benchSelectedRight === id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isDone || gameState.benchFinished;
+        btn.className = `bench-item ${isSel ? "is-selected" : ""} ${isDone ? "is-done" : ""}`;
+        btn.innerHTML = `
+          <div class="text-[10px] font-extrabold uppercase text-[#827594] mb-0.5">Conceito / Regra</div>
+          <div class="font-bold leading-snug">${item.concept}</div>
+        `;
+        btn.addEventListener("click", () => {
+          gameState.benchSelectedRight = id;
+          renderBenchLists();
+          updateBenchPrompt();
+        });
+        el.benchRightList.appendChild(btn);
+      });
+    }
+
+    function updateBenchPrompt() {
+      const leftObj = gameState.benchItems.find((x) => x.id === gameState.benchSelectedLeft);
+      const rightObj = gameState.benchItems.find((x) => x.id === gameState.benchSelectedRight);
+      if (leftObj && rightObj) {
+        el.benchHintText.innerHTML = `Pronto para forjar: <strong>${leftObj.topic}</strong> ↔ <strong>${rightObj.concept}</strong>`;
+      } else if (leftObj) {
+        el.benchHintText.textContent = "Agora escolha o Conceito / Regra correspondente na coluna da direita.";
+      } else if (rightObj) {
+        el.benchHintText.textContent = "Agora escolha a Situação / Pista correspondente na coluna da esquerda.";
+      } else {
+        el.benchHintText.textContent = "Selecione um item em cada coluna para forjar a conexão.";
+      }
+    }
+
+    function handleForgeBench() {
+      if (!gameState.benchSelectedLeft || !gameState.benchSelectedRight || gameState.benchFinished) return;
+      const leftId = gameState.benchSelectedLeft;
+      const rightId = gameState.benchSelectedRight;
+      const item = gameState.benchItems.find((x) => x.id === leftId);
+
+      gameState.benchSelectedLeft = null;
+      gameState.benchSelectedRight = null;
+      renderBenchLists();
+      updateBenchPrompt();
+
+      if (leftId === rightId && item) {
+        gameState.benchMatchedIds.add(leftId);
+        awardCorrectAnswer(item.area, 30);
+        renderBenchLists();
+
+        const completed = gameState.benchMatchedIds.size === gameState.benchItems.length;
+        showAnswerFeedback({
+          ok: true,
+          title: "Par forjado com sucesso!",
+          xpText: `+30 XP • ${item.area}`,
+          explanation: item.explanation,
+          nextLabel: completed ? "Concluir Bancada" : "Continuar Forjando",
+          onNext: () => {
+            if (completed) {
+              gameState.benchFinished = true;
+              clearAllTimers();
+              showRoundComplete(
+                "Bancada Completa!",
+                `Você forjou todos os ${gameState.benchItems.length} pares conceituais e somou ${gameState.sessionXp} XP.`
+              );
+            }
+          }
+        });
+      } else {
+        gameState.hearts = Math.max(0, gameState.hearts - 1);
+        renderProfileAndHud();
+        showAnswerFeedback({
+          ok: false,
+          title: "A mistura não combinou! (-1 vida)",
+          xpText: `Vidas: ${gameState.hearts}`,
+          explanation: item ? item.explanation : "Relacione a situação apresentada ao conceito ou regra exata daquele tema.",
+          nextLabel: gameState.hearts <= 0 ? "Ver Resumo" : "Tentar Novamente",
+          onNext: () => {
+            if (gameState.hearts <= 0) {
+              gameState.benchFinished = true;
+              clearAllTimers();
+              showRoundComplete("Vidas esgotadas", "Você perdeu todas as vidas na bancada. Tente novamente!");
+            }
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       MODO 4: ROTA DE ESTAÇÕES (FLORESTA, GELO, RUÍNAS E CIDADE)
+       ======================================================================== */
+    function startRouteMode() {
+      gameState.routeList = pickQuestionSet(gameState.routeBiomes.length);
+      gameState.routeIdx = 0;
+      renderRouteStop();
+    }
+
+    function renderBiomeMap() {
+      el.biomeMapNodes.innerHTML = "";
+      gameState.routeBiomes.forEach((biome, idx) => {
+        const isPassed = idx < gameState.routeIdx;
+        const isCurrent = idx === gameState.routeIdx;
+        const avatarEmoji = (AVATAR_META[playerProfile.avatar] || AVATAR_META.fox).emoji;
+
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-3 border text-center transition ${
+          isCurrent
+            ? "bg-[#f2eeff] border-2 border-[#7c69ef] shadow-sm"
+            : isPassed
+              ? "bg-[#e6f7f0] border-[#2ea87e]"
+              : "bg-white/75 border-[#e6d6c3] opacity-75"
+        }`;
+        card.innerHTML = `
+          <div class="text-xl mb-1">${isCurrent ? avatarEmoji : biome.icon}</div>
+          <div class="text-xs font-extrabold text-[#2b2238]">${biome.name}</div>
+          <div class="text-[10px] font-bold mt-0.5 ${
+            isPassed ? "text-[#1f7d5c]" : isCurrent ? "text-[#5c48d4]" : "text-[#827594]"
+          }">${isPassed ? "✓ Liberado" : isCurrent ? "Você está aqui" : "Bloqueado"}</div>
+        `;
+        el.biomeMapNodes.appendChild(card);
+      });
+    }
+
+    function renderRouteStop() {
+      hideFeedbackCard();
+      el.roundCompleteCard.classList.add("hidden");
+      el.modeRoutePanel.classList.remove("hidden");
+      gameState.routeLocked = false;
+
+      renderBiomeMap();
+
+      const biome = gameState.routeBiomes[gameState.routeIdx];
+      const q = gameState.routeList[gameState.routeIdx];
+
+      el.routeBiomeBadge.textContent = `${biome.icon} ${biome.name}`;
+      el.routeAreaBadge.textContent = q.area;
+      el.routeTopicText.textContent = q.topic;
+      el.routeSituationText.textContent = q.situation;
+      el.routeQuestionText.textContent = q.question;
+
+      const choices = shuffleArray(
+        q.options.map((text, idx) => ({ text, isRight: idx === q.correctIndex }))
+      );
+
+      el.routeChoicesBox.innerHTML = "";
+      choices.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-card";
+        btn.innerHTML = `
+          <span>${opt.text}</span>
+          <span class="text-xs font-extrabold text-[#1f7d5c] shrink-0">Avançar →</span>
+        `;
+        btn.addEventListener("click", () => handleRouteChoice(opt.isRight, btn, choices, biome.name));
+        el.routeChoicesBox.appendChild(btn);
+      });
+    }
+
+    function handleRouteChoice(isRight, clickedBtn, choices, biomeName) {
+      if (gameState.routeLocked) return;
+      gameState.routeLocked = true;
+
+      const q = gameState.routeList[gameState.routeIdx];
+      const buttons = Array.from(el.routeChoicesBox.querySelectorAll(".choice-card"));
+      buttons.forEach((b) => { b.disabled = true; });
+
+      const hasNext = gameState.routeIdx + 1 < gameState.routeBiomes.length;
+
+      if (isRight) {
+        clickedBtn.classList.add("is-right");
+        awardCorrectAnswer(q.area, 25);
+        const nextBiomeName = hasNext ? gameState.routeBiomes[gameState.routeIdx + 1].name : "";
+
+        showAnswerFeedback({
+          ok: true,
+          title: `Trecho de ${biomeName} superado!`,
+          xpText: `+25 XP • Próximo: ${nextBiomeName || "Destino"}`,
+          explanation: q.explanation,
+          nextLabel: hasNext ? `Viajar para ${nextBiomeName} →` : "Concluir Expedição",
+          onNext: () => {
+            if (hasNext) {
+              gameState.routeIdx += 1;
+              renderRouteStop();
+            } else {
+              showRoundComplete(
+                "Expedição por Biomas Concluída!",
+                `Você atravessou Floresta, Gelo, Ruínas e Cidade e acumulou ${gameState.sessionXp} XP.`
+              );
+            }
+          }
+        });
+      } else {
+        clickedBtn.classList.add("is-wrong");
+        choices.forEach((opt, i) => {
+          if (opt.isRight && buttons[i]) buttons[i].classList.add("is-right");
+        });
+
+        gameState.hearts = Math.max(0, gameState.hearts - 1);
+        renderProfileAndHud();
+
+        showAnswerFeedback({
+          ok: false,
+          title: `Caminho bloqueado em ${biomeName}! (-1 vida)`,
+          xpText: `Vidas: ${gameState.hearts}`,
+          explanation: q.explanation,
+          nextLabel: gameState.hearts <= 0 ? "Ver Resumo" : hasNext ? "Seguir adiante →" : "Ver Resumo",
+          onNext: () => {
+            if (gameState.hearts <= 0) {
+              showRoundComplete("Vidas esgotadas", "A trilha ficou difícil desta vez. Revise as explicações e parta novamente!");
+            } else if (hasNext) {
+              gameState.routeIdx += 1;
+              renderRouteStop();
+            } else {
+              showRoundComplete("Expedição Encerrada", `Você percorreu os biomas e somou ${gameState.sessionXp} XP.`);
+            }
+          }
+        });
+      }
+    }
+
+    /* ========================================================================
+       INICIALIZAÇÃO DO MODO SELECIONADO
+       ======================================================================== */
+    function launchSelectedMode() {
+      clearAllTimers();
+      hideFeedbackCard();
+      gameState.hearts = MAX_HEARTS;
+      gameState.sessionXp = 0;
+      renderProfileAndHud();
+
+      el.homeHubView.classList.add("hidden");
+      el.playArenaView.classList.remove("hidden");
+      el.roundCompleteCard.classList.add("hidden");
+
+      el.modeTowerPanel.classList.add("hidden");
+      el.modeTrapsPanel.classList.add("hidden");
+      el.modeBenchPanel.classList.add("hidden");
+      el.modeRoutePanel.classList.add("hidden");
+
+      const titles = {
+        tower: "🏰 Torre dos Degraus",
+        traps: "⚡ Caça às Pegadinhas",
+        bench: "🧪 Bancada de Conceitos",
+        route: "🗺️ Rota de Estações"
+      };
+      el.activeModeTitle.textContent = titles[gameState.selectedMode] || "Modo de Revisão";
+
+      if (gameState.selectedMode === "tower") startTowerMode();
+      else if (gameState.selectedMode === "traps") startTrapsMode();
+      else if (gameState.selectedMode === "bench") startBenchMode();
+      else if (gameState.selectedMode === "route") startRouteMode();
+    }
+
+    /* ========================================================================
+       MODAIS: PERFIL, REGRAS E GERENCIADOR DE QUESTÕES
+       ======================================================================== */
+    function openProfileModal() {
+      el.profileNameInput.value = playerProfile.name;
+      el.profileAvatarSelect.value = playerProfile.avatar;
+      el.modalMasteryBreakdown.innerHTML = "";
+      ["Humanas", "Natureza", "Matemática", "Linguagens"].forEach((area) => {
+        const count = playerProfile.mastery[area] || 0;
+        const card = document.createElement("div");
+        card.className = "journal-card p-3 flex items-center justify-between";
+        card.innerHTML = `
+          <span class="text-xs font-extrabold text-[#2b2238]">${area}</span>
+          <span class="text-xs font-extrabold text-[#5c48d4] tabular">${count} acertos</span>
+        `;
+        el.modalMasteryBreakdown.appendChild(card);
+      });
+      el.profileModal.classList.add("is-open");
+    }
+
+    function renderQuestionsManager() {
+      el.editorQuestionsCount.textContent = String(questionsBank.length);
+      el.editorQuestionsList.innerHTML = "";
+
+      questionsBank.forEach((q, idx) => {
+        const row = document.createElement("div");
+        row.className = "bg-white border border-[#e6d6c3] rounded-2xl p-3 flex items-center justify-between gap-3";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "min-w-0";
+        textWrap.innerHTML = `
+          <div class="text-xs font-extrabold text-[#2b2238] truncate">${idx + 1}. [${q.area}] ${q.topic}</div>
+          <div class="text-xs text-[#5c506e] truncate">${q.question}</div>
+        `;
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "tactile-btn btn-soft text-xs py-1 px-3 shrink-0";
+        delBtn.textContent = "Excluir";
+        delBtn.disabled = questionsBank.length <= 2;
+        delBtn.addEventListener("click", () => {
+          if (questionsBank.length <= 2) return;
+          questionsBank = questionsBank.filter((item) => item.id !== q.id);
+          saveQuestions();
+          renderQuestionsManager();
+          updateHubLabels();
+        });
+
+        row.appendChild(textWrap);
+        row.appendChild(delBtn);
+        el.editorQuestionsList.appendChild(row);
+      });
+    }
+
+    /* ========================================================================
+       EVENTOS GERAIS
+       ======================================================================== */
+    function bindAllEvents() {
+      // Filtro de área
+      el.areaFilterButtons.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-area]");
+        if (!btn) return;
+        gameState.selectedArea = btn.dataset.area;
+        el.areaFilterButtons.querySelectorAll("button[data-area]").forEach((b) => {
+          const active = b === btn;
+          b.className = `tactile-btn ${active ? "btn-lavender" : "btn-soft"} text-xs py-1.5 px-3.5`;
+        });
+        updateHubLabels();
+      });
+
+      // Escolha de modo
+      el.modesGrid.addEventListener("click", (e) => {
+        const card = e.target.closest(".mode-option-card[data-mode]");
+        if (!card) return;
+        gameState.selectedMode = card.dataset.mode;
+        el.modesGrid.querySelectorAll(".mode-option-card").forEach((c) => {
+          const active = c === card;
+          c.classList.toggle("border-[#7c69ef]", active);
+          c.classList.toggle("bg-[#fdfaff]", active);
+          c.classList.toggle("border-transparent", !active);
+        });
+        updateHubLabels();
+      });
+
+      el.startPlayBtn.addEventListener("click", launchSelectedMode);
+      el.backToHubBtn.addEventListener("click", goBackToHub);
+      el.restartCurrentModeBtn.addEventListener("click", launchSelectedMode);
+      el.completeReplayBtn.addEventListener("click", launchSelectedMode);
+      el.completeHubBtn.addEventListener("click", goBackToHub);
+
+      el.trapValidBtn.addEventListener("click", () => handleTrapDecision(false, false));
+      el.trapFakeBtn.addEventListener("click", () => handleTrapDecision(true, false));
+      el.benchForgeBtn.addEventListener("click", handleForgeBench);
+
+      // Modal Perfil
+      el.openProfileModalBtn.addEventListener("click", openProfileModal);
+      el.quickCustomizeProfileBtn.addEventListener("click", openProfileModal);
+      el.closeProfileModalBtn.addEventListener("click", () => el.profileModal.classList.remove("is-open"));
+      el.profileModal.addEventListener("click", (e) => {
+        if (e.target === el.profileModal) el.profileModal.classList.remove("is-open");
+      });
+
+      el.profileForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const typedName = el.profileNameInput.value.trim();
+        if (typedName) playerProfile.name = typedName;
+        playerProfile.avatar = el.profileAvatarSelect.value;
+        saveProfile();
+        renderProfileAndHud();
+        el.profileModal.classList.remove("is-open");
+      });
+
+      el.resetProfileBtn.addEventListener("click", () => {
+        playerProfile = {
+          ...DEFAULT_PROFILE,
+          mastery: { ...DEFAULT_PROFILE.mastery },
+          badges: []
+        };
+        saveProfile();
+        renderProfileAndHud();
+        openProfileModal();
+      });
+
+      // Modal Regras
+      el.openRulesModalBtn.addEventListener("click", () => el.rulesModal.classList.add("is-open"));
+      el.closeRulesModalBtn.addEventListener("click", () => el.rulesModal.classList.remove("is-open"));
+      el.rulesModal.addEventListener("click", (e) => {
+        if (e.target === el.rulesModal) el.rulesModal.classList.remove("is-open");
+      });
+
+      // Modal Questões
+      el.openEditorModalBtn.addEventListener("click", () => {
+        renderQuestionsManager();
+        el.editorModal.classList.add("is-open");
+      });
+      el.closeEditorModalBtn.addEventListener("click", () => el.editorModal.classList.remove("is-open"));
+      el.editorModal.addEventListener("click", (e) => {
+        if (e.target === el.editorModal) el.editorModal.classList.remove("is-open");
+      });
+
+      el.restoreQuestionsBtn.addEventListener("click", () => {
+        questionsBank = DEFAULT_QUESTIONS.map((q) => ({ ...q, options: q.options.slice() }));
+        saveQuestions();
+        renderQuestionsManager();
+        updateHubLabels();
+      });
+
+      el.addQuestionForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const item = {
+          id: `custom-${Date.now()}`,
+          area: el.newQArea.value,
+          topic: el.newQTopic.value.trim(),
+          situation: el.newQSituation.value.trim(),
+          question: el.newQQuestion.value.trim(),
+          options: [
+            el.newQRight.value.trim(),
+            el.newQWrong1.value.trim(),
+            el.newQWrong2.value.trim()
+          ],
+          correctIndex: 0,
+          concept: el.newQConcept.value.trim(),
+          trapStatement: el.newQTrapStatement.value.trim(),
+          isTrap: el.newQIsTrap.value === "true",
+          explanation: el.newQExplanation.value.trim()
+        };
+        if (!item.topic || !item.situation || !item.question || !item.options[0] || !item.concept || !item.trapStatement || !item.explanation) {
+          return;
+        }
+        questionsBank.unshift(item);
+        saveQuestions();
+        el.addQuestionForm.reset();
+        renderQuestionsManager();
+        updateHubLabels();
+      });
+    }
+
+    evaluateBadges();
+    saveProfile();
+    bindAllEvents();
+    updateHubLabels();
+  </script>
+<script>(() => {
+  const heroes={
+    fox:{name:'Raposa',fur:'#e78339',shade:'#a94d29',light:'#ffe3a0',ear:'point'},
+    owl:{name:'Coruja',fur:'#9a77d6',shade:'#594790',light:'#f7dca0',ear:'tuft'},
+    cat:{name:'Gato',fur:'#55b6cb',shade:'#34778e',light:'#d6f1dd',ear:'point'},
+    wolf:{name:'Lobo',fur:'#849cbd',shade:'#526485',light:'#e0e6eb',ear:'point'},
+    frog:{name:'Sapo',fur:'#72ba64',shade:'#397f53',light:'#d4e897',ear:'round'},
+    explorer:{name:'Explorador',fur:'#d7a86d',shade:'#805e47',light:'#f6dca4',ear:'helmet'}
+  };
+  const gear=[['none','Sem acessório'],['cap','Boné'],['scarf','Cachecol'],['crown','Coroa'],['goggles','Óculos'],['pack','Mochila'],['horns','Chifres']];
+  Object.assign(AVATAR_META,{wolf:{emoji:'🐺',label:'Lobo'},explorer:{emoji:'🧭',label:'Explorador'}});
+  const select=document.getElementById('profileAvatarSelect');
+  for(const id of ['wolf','explorer']) if(!Array.from(select.options).some(o=>o.value===id)) select.add(new Option(heroes[id].name,id));
+  const hero=()=>heroes[playerProfile.avatar]?playerProfile.avatar:'fox';
+  const accessory=()=>gear.some(g=>g[0]===playerProfile.accessory)?playerProfile.accessory:'none';
+  const P=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
+  const E=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
+  const R=(x,y,w,h,fill,rx=0,extra='')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" '+extra+'/>';
+  const G=(content,transform='',extra='')=>'<g '+(transform?'transform="'+transform+'" ':'')+extra+'>'+content+'</g>';
+  const rand=n=>{const x=Math.sin(n*91.37+17.23)*43758.52;return x-Math.floor(x)};
+  const outline='stroke="#302945" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"';
+  const hasAcc=(a,id)=>Array.isArray(a)?a.includes(id):a===id;
+  function character(id,acc,prefix){
+    const h=heroes[id]||heroes.fox, grad='url(#'+prefix+'fur)', coat='url(#'+prefix+'coat)';
+    const suits={fox:['#e6a351','#a65b42'],owl:['#ab8bce','#66508f'],cat:['#65c9cd','#397c9b'],wolf:['#8ea9cc','#526287'],frog:['#95ca75','#478964'],explorer:['#78a8bd','#49648a']};
+    const suit=suits[id]||suits.fox;
+    let s='<defs><linearGradient id="'+prefix+'fur" x2=".8" y2="1"><stop stop-color="'+h.fur+'"/><stop offset="1" stop-color="'+h.shade+'"/></linearGradient><linearGradient id="'+prefix+'coat" x2=".8" y2="1"><stop stop-color="'+suit[0]+'"/><stop offset="1" stop-color="'+suit[1]+'"/></linearGradient></defs>';
+    let body='';
+    if(['fox','cat','wolf'].includes(id)){
+      body+=P('M-24 -31 Q-57 -29 -56 -61 Q-49 -51 -39 -55 Q-29 -49 -17 -36Z',grad,outline);
+      body+=P('M-55 -60 Q-55 -44 -45 -40 L-39 -53 Q-48 -50 -55 -60Z',h.light);
+    }
+    if(hasAcc(acc,'pack')) body+=R(-33,-53,22,32,'#b97a48',8,outline)+R(-32,-40,15,13,'#e5ad65',4,outline);
+    body+=G(P('M-19 -24 L-23 -4 Q-16 2 -6 -3 L-3 -23Z','#49466d',outline),'','class="j-leg-left"');
+    body+=G(P('M5 -24 L7 -4 Q17 2 25 -4 L19 -25Z','#49466d',outline),'','class="j-leg-right"');
+    body+=P('M-23 -10 Q-15 -5 -6 -10 L-5 -2 Q-16 5 -26 -1Z','#75506a',outline);
+    body+=P('M7 -10 Q16 -5 23 -10 L28 -2 Q20 4 7 0Z','#75506a',outline);
+    body+=P('M-23 -54 Q0 -65 22 -53 L29 -23 Q2 -10 -29 -24Z',coat,outline);
+    body+=P('M-19 -51 L0 -39 L20 -51 L12 -29 L-11 -29Z','#f3d38a',outline);
+    if(id==='owl') body+=P('M-23 -52 Q-39 -41 -34 -20 L-23 -27 L-16 -45Z M23 -52 Q39 -41 34 -20 L23 -27 L16 -45Z',coat,outline)+P('M-12 -42 L-7 -36 L0 -42 L7 -36 L13 -42','none','stroke="#aa6d76" stroke-width="2"');
+    if(id==='fox') body+=P('M-21 -50 L-9 -44 L-13 -29 L-25 -31Z M21 -50 L9 -44 L13 -29 L25 -31Z','#794b43',outline);
+    if(id==='cat') body+=P('M-18 -52 L-4 -46 L-8 -36 L-20 -44Z M18 -52 L4 -46 L8 -36 L20 -44Z','#367c91',outline);
+    if(id==='wolf') body+=P('M-25 -56 L-12 -48 L0 -51 L12 -48 L25 -56 L19 -43 L7 -39 L0 -42 L-8 -39 L-21 -44Z','#d4dfdf',outline);
+    if(id==='frog') body+=P('M-22 -52 Q0 -43 22 -52 L27 -41 Q0 -32 -27 -41Z','#e3bc60',outline);
+    if(id==='explorer') body+=R(-22,-47,12,13,'#9f775b',3,outline)+R(10,-47,12,13,'#9f775b',3,outline);
+    body+=P('M-27 -30 Q0 -23 27 -31 L26 -23 Q0 -15 -27 -23Z','#795260',outline);
+    body+=R(-5,-28,11,8,'#e6ac54',2,outline);
+    body+=G(P('M-23 -51 Q-35 -49 -38 -29 Q-37 -21 -28 -22 L-18 -40Z',coat,outline)+E(-34,-23,7,8,h.fur,outline),'','class="j-arm-left"');
+    body+=G(P('M22 -50 Q35 -49 37 -31 Q37 -24 29 -22 L17 -41Z',coat,outline)+E(33,-23,7,8,h.fur,outline),'','class="j-arm-right"');
+    let head='';
+    if(h.ear==='point'){
+      head+=P('M-37 -83 Q-43 -109 -36 -124 L-12 -104 L14 -104 L37 -124 Q45 -109 36 -83Z',grad,outline);
+      head+=P('M-34 -115 L-31 -94 L-17 -102Z M34 -115 L31 -94 L17 -102Z','#e6a2a1');
+    } else if(h.ear==='tuft'){
+      head+=P('M-38 -89 L-42 -113 L-21 -101 Q0 -112 22 -101 L42 -113 L37 -86Z',grad,outline);
+    } else if(h.ear==='round'){
+      head+=E(-24,-99,16,17,grad,outline)+E(24,-99,16,17,grad,outline);
+    }
+    head+=P('M-40 -82 Q-39 -105 0 -107 Q39 -105 41 -80 Q46 -53 22 -44 Q0 -35 -23 -45 Q-44 -57 -40 -82Z',grad,outline);
+    if(id==='owl'){
+      head+=E(-17,-77,18,22,h.light,outline)+E(17,-77,18,22,h.light,outline);
+    } else {
+      head+=P('M-39 -73 Q-27 -65 -16 -70 Q-6 -68 0 -62 Q8 -69 17 -70 Q30 -65 40 -74 Q36 -48 16 -44 Q0 -37 -17 -44 Q-37 -49 -39 -73Z',h.light);
+    }
+    if(id==='explorer'){
+      head+=P('M-40 -81 Q-39 -113 0 -115 Q39 -111 41 -81 L31 -88 Q0 -98 -31 -86Z','#617b91',outline);
+      head+=P('M-7 -114 L7 -114 L12 -94 L-10 -94Z','#d7ad64',outline);
+    } else {
+      head+=P('M-36 -89 Q-29 -109 -4 -108 Q19 -110 34 -95 Q16 -101 5 -91 Q-12 -97 -25 -86Z',h.fur);
+    }
+    head+=E(-16,-79,8,12,'#302640')+E(16,-79,8,12,'#302640');
+    head+=E(-18,-84,3.2,4,'#fff7dd')+E(14,-84,3.2,4,'#fff7dd');
+    head+=E(-27,-65,7,3.5,'#df7978','opacity=".65"')+E(27,-65,7,3.5,'#df7978','opacity=".65"');
+    if(id==='owl')head+=P('M-5 -70 L5 -70 L0 -59Z','#e5a241',outline);
+    else head+=P('M-6 -66 Q0 -70 6 -66 L0 -61Z','#42334b')+P('M-8 -57 Q0 -51 8 -57','none','stroke="#50364b" stroke-width="2.3" stroke-linecap="round"');
+    if(hasAcc(acc,'cap'))head+=P('M-34 -102 Q-25 -126 4 -124 Q28 -124 33 -104 L-34 -102Z','#4c91b6',outline)+P('M-30 -105 Q0 -112 36 -101 L49 -96 Q26 -92 12 -100Z','#6fc9d4',outline);
+    if(hasAcc(acc,'crown'))head+=P('M-24 -105 L-28 -123 L-12 -113 L0 -128 L13 -112 L27 -123 L24 -104Z','#f2bc47',outline)+E(0,-113,4,4,'#e86855');
+    if(hasAcc(acc,'horns'))head+=P('M-31 -102 Q-45 -117 -38 -131 Q-33 -119 -19 -108Z M19 -108 Q33 -119 38 -131 Q45 -117 31 -102Z','#e9c3a0',outline);
+    if(hasAcc(acc,'goggles'))head+=R(-31,-91,27,23,'#34435e',8,outline)+R(4,-91,27,23,'#34435e',8,outline)+R(-27,-88,19,15,'#7bc7d1',5)+R(8,-88,19,15,'#7bc7d1',5)+P('M-4 -82 Q0 -86 4 -82','none',outline);
+    if(hasAcc(acc,'scarf'))body+=P('M-26 -54 Q0 -44 24 -55 L25 -46 Q0 -34 -25 -45Z','#e36d57',outline)+P('M-23 -48 Q-38 -44 -48 -51 L-48 -40 Q-31 -34 -17 -43Z','#e36d57',outline);
+    if(hasAcc(acc,'cape'))body=P('M-23 -54 Q0 -64 23 -53 L40 -15 Q12 -4 -38 -15Z','#7553ad',outline)+body;
+    return s+E(0,1,31,6,'#25334c','opacity=".28"')+body+G(head,'','class="j-head"');
+  }
+  const defs='<defs><linearGradient id="jSky" x2="0" y2="1"><stop stop-color="#568bc2"/><stop offset="1" stop-color="#c7ebcb"/></linearGradient><linearGradient id="jIce" x2="0" y2="1"><stop stop-color="#4667a2"/><stop offset="1" stop-color="#bce9f1"/></linearGradient><linearGradient id="jRuins" x2="0" y2="1"><stop stop-color="#c58378"/><stop offset="1" stop-color="#ffe1a3"/></linearGradient><linearGradient id="jCity" x2="0" y2="1"><stop stop-color="#312d69"/><stop offset="1" stop-color="#df87a2"/></linearGradient><linearGradient id="jLeaf" x2=".7" y2="1"><stop stop-color="#a6db62"/><stop offset=".5" stop-color="#49a16b"/><stop offset="1" stop-color="#246d62"/></linearGradient><linearGradient id="jGround" x2="0" y2="1"><stop stop-color="#77b95d"/><stop offset=".18" stop-color="#45966a"/><stop offset=".21" stop-color="#79564f"/><stop offset="1" stop-color="#44364d"/></linearGradient><linearGradient id="jStone" x2=".8" y2="1"><stop stop-color="#b7a8a6"/><stop offset="1" stop-color="#655d7c"/></linearGradient></defs>';
+  function tree(x,y,k,ice=false){
+    if(ice) return G(P('M0 -100 L-31 -48 L-17 -51 L-39 -17 L-15 -20 L-40 0 L39 0 L16 -22 L34 -20 L15 -50 L29 -47Z','#508d9e','stroke="#47758c" stroke-width="2"')+P('M0 -100 L-31 -48 L-8 -55 L-22 -30 L1 -35 L-17 -12 L18 -19 L29 -20 L15 -50 L29 -47Z','#b9e9e7'), 'translate('+x+' '+y+') scale('+k+')');
+    return G(R(-5,-63,10,64,'#745447',3)+P('M-4 -34 L-20 -51 M3 -44 L18 -61','none','stroke="#745447" stroke-width="5"')+
+      P('M-35 -45 Q-53 -49 -44 -68 Q-55 -88 -33 -96 Q-26 -119 -3 -111 Q15 -123 30 -102 Q49 -97 44 -79 Q59 -61 40 -49 Q22 -36 3 -45 Q-15 -33 -35 -45Z','url(#jLeaf)','stroke="#36765c" stroke-width="2.2"')+
+      P('M-35 -84 Q-23 -106 -4 -104 M-21 -63 Q-5 -76 9 -70 M14 -98 Q30 -99 36 -85','none','stroke="#b6e27e" stroke-width="4" stroke-linecap="round" opacity=".75"'),
+      'translate('+x+' '+y+') scale('+k+')');
+  }
+  function mountain(x,y,w,h,col,cap){
+    return P('M'+(x-w)+' '+y+' L'+(x-w*.17)+' '+(y-h*.83)+' L'+x+' '+(y-h)+' L'+(x+w)+' '+y+'Z',col)+
+      P('M'+x+' '+(y-h)+' L'+(x+w)+' '+y+' L'+(x+w*.15)+' '+y+' L'+(x-w*.08)+' '+(y-h*.54)+'Z','#526b89','opacity=".33"')+
+      P('M'+x+' '+(y-h)+' L'+(x-w*.36)+' '+(y-h*.64)+' L'+(x-w*.12)+' '+(y-h*.72)+' L'+(x+w*.05)+' '+(y-h*.57)+' L'+(x+w*.26)+' '+(y-h*.69)+'Z',cap);
+  }
+  function pillar(x,y,h){
+    return G(R(-15,-h,30,h,'url(#jStone)',3,'stroke="#655675" stroke-width="2"')+
+      R(-10,-h+8,4,h-16,'#c8b9b3',2)+R(5,-h+8,3,h-16,'#74677e',2)+
+      R(-21,-h-8,42,11,'#b4a1a0',3)+R(-21,-7,42,10,'#887b89',3),
+      'translate('+x+' '+y+')');
+  }
+  function building(x,y,w,h,col){
+    let s=R(x,y-h,w,h,col,2,'stroke="#454364" stroke-width="2"')+R(x-3,y-h-5,w+6,7,'#75719a',2);
+    for(let yy=y-h+10;yy<y-5;yy+=13)for(let xx=x+6;xx<x+w-4;xx+=12)
+      s+=R(xx,yy,6,7,rand(xx+yy)>.35?'#f8cd78':'#606089',1);
+    return s;
+  }
+  function landscape(biome){
+    const bg=biome==='Gelo'?'jIce':biome==='Ruínas'?'jRuins':biome==='Cidade'?'jCity':'jSky';
+    let s=defs+R(0,0,800,320,'url(#'+bg+')')+E(660,51,34,34,biome==='Cidade'?'#f9c88d':'#fff0af','opacity=".9"');
+    for(let i=0;i<7;i++){
+      let x=i*138-20,y=27+rand(i+8)*36;
+      s+=G(E(0,0,26,8,'#fff4d7')+E(19,-4,19,10,'#fff4d7')+E(39,1,17,6,'#fff4d7'),
+        'translate('+x+' '+y+')','opacity=".36"');
+    }
+    for(let i=0;i<7;i++)s+=mountain(i*145-15,215,110,50+rand(i+4)*80,
+      biome==='Gelo'?'#789abb':biome==='Cidade'?'#716aa0':biome==='Ruínas'?'#bd876b':'#6d9d91',
+      biome==='Gelo'?'#d5f2f3':'#a1c2ad');
+    if(biome==='Gelo'){
+      for(let i=0;i<15;i++)s+=tree(i*62-15,220,.48+rand(i+3)*.38,true);
+      for(let i=0;i<9;i++){
+        const x=i*102+12,y=237;
+        s+=G(P('M-18 0 L-12 -34 L0 -48 L12 -32 L20 0Z','#6bb9db','stroke="#5682a7" stroke-width="2"')+
+          P('M0 -48 L0 0 L-12 -34Z','#d1f6ee')+P('M0 -48 L12 -32 L20 0 L0 0Z','#83d9e6'),'translate('+x+' '+y+')');
+      }
+    }else if(biome==='Ruínas'){
+      for(let i=0;i<5;i++)s+=pillar(i*182+30,228,50+rand(i)*44);
+      s+=P('M318 228 V152 Q318 95 375 95 Q432 95 432 152 V228 H413 V154 Q413 115 375 115 Q337 115 337 154 V228Z','url(#jStone)','stroke="#766575" stroke-width="3"');
+    }else if(biome==='Cidade'){
+      for(let i=0;i<14;i++)s+=building(i*64-12,230,49,46+rand(i+7)*105,['#555780','#666692','#4a557d'][i%3]);
+    }else{
+      for(let i=0;i<22;i++)s+=tree(i*39-12,222,.38+rand(i+33)*.42);
+      for(let i=0;i<9;i++){
+        const x=i*101-28,k=.83+rand(i+12)*.48;
+        s+=G(P('M-15 0 Q-3 -46 -13 -103 L-29 -131 L-18 -139 L1 -110 Q18 -120 27 -140 L35 -132 Q23 -109 12 -95 Q7 -46 22 0Z','#416b56','stroke="#356252" stroke-width="2"')+
+          P('M-4 -9 Q5 -61 -2 -105 M8 -43 Q10 -62 7 -80','none','stroke="#719168" stroke-width="4" stroke-linecap="round"')+
+          P('M-58 -105 Q-77 -118 -63 -134 Q-64 -153 -42 -156 Q-30 -177 -6 -165 Q15 -179 34 -161 Q58 -160 60 -141 Q79 -125 60 -108 Q43 -96 19 -108 Q-1 -93 -24 -107 Q-45 -94 -58 -105Z','url(#jLeaf)','stroke="#397956" stroke-width="2"')+
+          P('M-54 -134 Q-37 -157 -18 -151 M-7 -160 Q10 -168 24 -155 M22 -122 Q44 -134 57 -125 M-32 -116 Q-17 -128 -3 -124','none','stroke="#a5d36b" stroke-width="4" stroke-linecap="round" opacity=".8"')+
+          P('M-42 -107 Q-49 -80 -39 -66 M29 -110 Q39 -91 28 -75','none','stroke="#518a5d" stroke-width="3"'),
+          'translate('+x+' 231) scale('+k+')');
+      }
+      s+=P('M0 0 Q82 10 128 0 Q154 22 197 13 Q166 34 120 24 Q79 43 36 29 L0 79Z M800 0 H691 Q718 25 758 23 Q774 51 800 70Z','#326c56');
+      s+=P('M0 0 Q25 28 15 83 Q24 105 0 161Z M800 0 Q774 32 788 99 L800 155Z','#284c49');
+      for(let i=0;i<12;i++){
+        const x=rand(i+55)*800,y=24+rand(i+89)*36;
+        s+=P('M'+x+' 0 Q'+(x-14)+' '+y+' '+(x+7)+' '+(y+12),'none','stroke="#497d5b" stroke-width="2" opacity=".8"');
+      }
+    }
+    const ground=biome==='Gelo'?'#d1eff2':biome==='Ruínas'?'#cba16b':biome==='Cidade'?'#797b99':'url(#jGround)';
+    s+=P('M0 229 Q95 219 188 228 T399 226 T610 228 T800 224 L800 320 H0Z',ground);
+    s+=P('M0 235 Q100 224 190 235 T398 233 T610 234 T800 231','none','stroke="'+(biome==='Gelo'?'#a2d5e8':'#a1c977')+'" stroke-width="5"');
+    for(let i=0;i<65;i++){
+      let x=rand(i+45)*800,y=242+rand(i+92)*70;
+      s+=P('M'+x+' '+y+' l'+(4+rand(i)*11)+' -2 l5 3Z',
+        biome==='Gelo'?'#a5d3df':biome==='Cidade'?'#a2a0b1':biome==='Ruínas'?'#b08962':'#54745b','opacity=".58"');
+    }
+    if(biome==='Floresta') for(let i=0;i<28;i++){
+      let x=rand(i+10)*800,y=231+rand(i+20)*9;
+      s+=P('M'+x+' '+y+' q-4 -9 -7 -10 q5 0 8 5 q2 -8 6 -11 q-2 8 -5 16Z','#6eae57');
+      if(i%3===0)s+=E(x,y-10,3,3,'#f6ce68');
+    }
+    if(biome==='Floresta'){
+      for(let i=0;i<17;i++){
+        const x=i*53-10,y=252+rand(i+4)*54;
+        s+=P('M'+x+' '+y+' q13 -8 24 0 l-9 6 -17 -2Z','#4e5550','opacity=".5"');
+      }
+      for(let i=0;i<14;i++){
+        const x=rand(i+300)*800,y=212+rand(i+302)*15;
+        s+=E(x,y,2,2,'#f7df86','opacity=".8"');
+      }
+      s+=P('M0 320 Q35 288 81 308 Q100 291 119 320Z M800 320 Q760 292 718 307 Q683 286 661 320Z','#315b4d');
+    }
+    if(biome==='Gelo'){
+      s+=P('M0 226 Q95 205 192 221 L239 228 Q159 220 91 233 L0 238Z','#eaf9f1');
+      for(let i=0;i<11;i++){
+        const x=18+i*73;
+        s+=G(P('M-14 0 L-10 -19 L0 -37 L7 -21 L16 0Z','#72bdd4','stroke="#5a94b6" stroke-width="1.5"')+
+          P('M0 -37 L-3 -4 L-10 -19Z','#c5f0ec')+P('M0 -37 L7 -21 L16 0 L3 -5Z','#86a9d8'),
+          'translate('+x+' '+(249+rand(i)*32)+') scale('+(.35+rand(i+5)*.4)+')');
+      }
+    }
+    if(biome==='Ruínas'){
+      for(let i=0;i<7;i++){
+        const x=30+i*125,y=256+rand(i)*34;
+        s+=G(P('M-22 0 L-16 -11 L5 -15 L22 -5 L17 5 L-11 7Z','#9c795f','stroke="#8b6b60" stroke-width="2"')+
+          P('M-16 -11 L5 -15 L22 -5 L-4 -4Z','#d5ad7d'),
+          'translate('+x+' '+y+') scale('+(.6+rand(i+1)*.5)+')');
+      }
+    }
+    if(biome==='Cidade'){
+      s+=P('M0 229 L800 229','none','stroke="#b3a6bd" stroke-width="6"');
+      for(let i=0;i<10;i++){
+        const x=i*88+22;
+        s+=G(P('M0 0 V-39 Q0 -45 9 -45 H15','none','stroke="#444966" stroke-width="3"')+
+          E(15,-43,8,4,'#f9d78d')+E(15,-41,13,8,'#f9d78d','opacity=".15"'),
+          'translate('+x+' 231)');
+      }
+      for(let i=0;i<12;i++)s+=R(i*73+5,273,26,3,'#d3b784',1,'opacity=".6"');
+    }
+    return s;
+  }
+  function isoBox(x,y,w,d,h,top,left,right){
+    return P('M'+x+' '+y+' l'+w+' '+(w*.48)+' l'+(-d)+' '+(d*.48)+' l'+(-w)+' '+(-w*.48)+'Z',top)+
+      P('M'+(x-d)+' '+(y+d*.48)+' l'+w+' '+(w*.48)+' v'+h+' l'+(-w)+' '+(-w*.48)+'Z',left)+
+      P('M'+(x+w-d)+' '+(y+(w+d)*.48)+' l'+d+' '+(-d*.48)+' v'+h+' l'+(-d)+' '+(d*.48)+'Z',right);
+  }
+  function workshop(){
+    let s=defs+R(0,0,800,320,'#344365');
+    for(let i=0;i<12;i++)s+=P('M'+(i*95-250)+' 0 l300 320','none','stroke="#4e5b7e" stroke-width="1"');
+    for(let i=0;i<10;i++)s+=P('M0 '+(i*36)+' L800 '+(i*36-80),'none','stroke="#4e5b7e" stroke-width="1"');
+    s+=E(400,255,235,43,'#242c48','opacity=".65"');
+    s+=isoBox(410,58,230,230,24,'#8eacb1','#5f718b','#465577');
+    s+=isoBox(423,109,103,100,22,'#d5a569','#936d60','#6b5363');
+    for(let i=0;i<3;i++){
+      let x=375+i*31,y=107+i*14;
+      s+=G(P('M-8 -26 H8 V-17 Q20 -8 13 5 Q0 13 -13 5 Q-19 -8 -8 -17Z',['#65c9c8','#e69569','#ac87dc'][i],'stroke="#393954" stroke-width="2"')+R(-10,-30,20,6,'#e8c18b',2)+E(-5,-9,3,6,'#e1f6da','opacity=".7"'),'translate('+x+' '+y+')');
+    }
+    s+=isoBox(580,135,53,52,13,'#c3a4d3','#896e9f','#604e7d');
+    s+=isoBox(242,155,44,44,13,'#79c7c1','#468d99','#376d83');
+    return s;
+  }
+  let camera=.45;
+  function project(x,z,h=0){
+    const u=x*Math.cos(camera)-z*Math.sin(camera),v=x*Math.sin(camera)+z*Math.cos(camera);
+    return [400+(u-v)*.85,173+(u+v)*.34-h*.85,u+v];
+  }
+  function workshop3D(){
+    let s=defs+R(0,0,800,320,'#38466b');
+    const faces=[];
+    function face(points,color){
+      const a=points.map(p=>project(...p));
+      faces.push({d:a.reduce((v,p)=>v+p[2],0)/a.length,
+        art:P(a.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')+'Z',color,'stroke="#34435e" stroke-width="1.2" stroke-linejoin="round"')});
+    }
+    function box(x,z,h,w,d,height,top,front,side){
+      const X=x+w,Z=z+d,H=h+height;
+      face([[x,z,H],[X,z,H],[X,Z,H],[x,Z,H]],top);
+      const vx=Math.cos(camera)+Math.sin(camera),vz=Math.cos(camera)-Math.sin(camera);
+      const xx=vx>0?X:x,zz=vz>0?Z:z;
+      face([[xx,z,h],[xx,Z,h],[xx,Z,H],[xx,z,H]],side);
+      face([[x,zz,h],[X,zz,h],[X,zz,H],[x,zz,H]],front);
+    }
+    for(let x=-140;x<140;x+=35)for(let z=-140;z<140;z+=35)
+      box(x,z,-13,35,35,12,((x+z+280)/35)%2?'#779ca9':'#82aab0','#4f6980','#405d76');
+    for(const x of [-64,48])for(const z of [-43,35])
+      box(x,z,0,12,12,38,'#b48c65','#8b6357','#634c55');
+    box(-75,-52,37,140,106,12,'#e0b579','#a87a5d','#795669');
+    for(let i=0;i<3;i++){
+      const x=-51+i*38,z=-31,col=['#6fcec4','#df936f','#ac91db'][i];
+      box(x,z,49,19,19,22,col,'#618da5','#4d6f92');
+      box(x+5,z+5,71,9,9,10,'#f2cf85','#d7a66c','#9c785d');
+    }
+    box(-44,12,49,30,22,5,'#a1dfca','#5f9f9e','#477a8c');
+    box(15,8,49,28,27,7,'#d9c0e6','#9c85bb','#735e95');
+    return s+faces.sort((a,b)=>a.d-b.d).map(f=>f.art).join('');
+  }
+  function tower(){
+    let s=defs+R(0,0,800,320,'url(#jIce)');
+    for(let i=0;i<6;i++)s+=mountain(i*170,265,135,70+rand(i)*85,'#7796ad','#c5e5df');
+    s+=R(0,0,800,320,'#555579',0,'opacity=".18"');
+    for(let i=0;i<7;i++){
+      const x=i*121-15,y=238-i*11;
+      s+=R(x,y,120,82,'url(#jStone)',3,'stroke="#5c5675" stroke-width="2"')+R(x-4,y-7,127,13,'#c5b9b3',3);
+      for(let j=0;j<3;j++)s+=P('M'+(x+4)+' '+(y+18+j*20)+' h110','none','stroke="#796e85" stroke-width="2"');
+    }
+    return s;
+  }
+  function trapScene(){
+    let s=defs+R(0,0,800,320,'#3a4b67');
+    for(let y=0;y<320;y+=32)for(let x=0;x<800;x+=40)s+=R(x+1,y+1,38,30,(x+y)%3?'#465a75':'#4c607c',3);
+    s+=R(28,51,744,220,'#263a50',18)+R(36,59,728,204,'#5d8390',14)+R(48,70,704,182,'#436575',10);
+    for(let i=0;i<5;i++){
+      let x=170+i*128;
+      s+=R(x,76,3,171,'#71929a',1)+E(x,161,9,9,'#e3ad62');
+    }
+    return s;
+  }
+  const arena=document.createElement('section');
+  arena.className='j-arena';
+  arena.innerHTML='<div class="j-arena-head"><div><small id="jModeLabel">ARENA</small><h2 id="jSceneName"></h2></div><span id="jStageCount"></span></div><div id="jViewport"></div><div class="j-controls"><button type="button" id="jLeft" aria-label="Mover à esquerda">◀</button><button type="button" id="jJump">↑ Pular</button><button type="button" id="jRight" aria-label="Mover à direita">▶</button><button type="button" id="jUp" hidden>↑ Faixa</button><button type="button" id="jDown" hidden>↓ Faixa</button><button type="button" id="jRotate" hidden>↻ Girar câmera 3D</button><span id="jCoins"></span><span id="jHint"></span></div>';
+  document.getElementById('modeTowerPanel').before(arena);
+  const viewport=arena.querySelector('#jViewport');
+  const chooser=document.createElement('section');
+  chooser.className='j-chooser';
+  chooser.innerHTML='<small>SELEÇÃO DE JOGADOR</small><h2>Escolha seu personagem</h2><div id="jHeroes"></div><h3>Acessórios</h3><div id="jGear"></div><p>O personagem equipado entra em todas as arenas.</p>';
+  document.getElementById('homeHubView').prepend(chooser);
+  function portrait(id,acc,prefix){
+    return '<svg viewBox="-64 -140 128 153" aria-hidden="true">'+G(character(id,acc,prefix))+'</svg>';
+  }
+  function choose(){
+    const list=chooser.querySelector('#jHeroes'), items=chooser.querySelector('#jGear');
+    list.replaceChildren();items.replaceChildren();
+    for(const [id,h] of Object.entries(heroes)){
+      let b=document.createElement('button');b.type='button';b.className='j-hero';b.setAttribute('aria-pressed',String(hero()===id));
+      b.innerHTML=portrait(id,'none','p'+id)+ '<strong>'+h.name+'</strong>';
+      b.onclick=()=>{playerProfile.avatar=id;saveProfile();renderProfileAndHud();choose();};list.append(b);
+    }
+    for(const [id,name] of gear){
+      let b=document.createElement('button');b.type='button';b.className='j-gear';b.setAttribute('aria-pressed',String(accessory()===id));
+      b.innerHTML=portrait(hero(),id,'g'+id)+'<span>'+name+'</span>';
+      b.onclick=()=>{playerProfile.accessory=id;saveProfile();choose();};items.append(b);
+    }
+  }
+  const state={x:75,target:75,jump:0,face:1,key:'',last:0,action:'idle',until:0,lane:1,coins:new Set(),cooldown:0};
+  const gems=[175,365,550],blocks=[260,455,650];
+  const laneY=[105,165,225];
+  const blockLane=[1,0,2],gemLane=[0,2,1];
+  function trailArt(mode){
+    if(mode==='bench')return '';
+    let s='';
+    gems.forEach((x,i)=>{
+      if(state.coins.has(i))return;
+      const y=mode==='traps'?laneY[gemLane[i]]:mode==='tower'?242-x*.085-22:211;
+      s+=G(P('M0 -13 L10 -3 L0 12 L-10 -3Z','#4ad5da','stroke="#365477" stroke-width="2"')+
+        P('M0 -13 L0 8 L-8 -3Z','#b6f6df')+P('M0 -13 L9 -3 L0 -1Z','#7cbaf4'),
+        'translate('+x+' '+y+')','class="j-gem"');
+    });
+    blocks.forEach((x,i)=>{
+      const y=mode==='traps'?laneY[blockLane[i]]+9:mode==='tower'?242-x*.085:233;
+      s+=G(E(0,0,20,5,'#23394e','opacity=".36"')+
+        P('M-17 -2 L-14 -18 L-3 -27 L12 -22 L18 -5 L9 1Z','#776d83','stroke="#494761" stroke-width="2"')+
+        P('M-14 -18 L-3 -27 L12 -22 L1 -16Z','#b0a1a9')+
+        P('M1 -16 L12 -22 L18 -5 L9 1Z','#5d5874'),
+        'translate('+x+' '+y+')');
+    });
+    return s;
+  }
+  function redrawTrail(){
+    const el=document.getElementById('jTrail');if(el)el.innerHTML=trailArt(gameState.selectedMode);
+    const label=document.getElementById('jCoins');if(label)label.textContent='Cristais: '+state.coins.size+' / 3';
+  }
+  function modeName(){return gameState.selectedMode==='route'?(gameState.routeBiomes[gameState.routeIdx]?.name||'Floresta'):({tower:'Torre dos Degraus',traps:'Caça às Pegadinhas',bench:'Oficina de Conceitos'})[gameState.selectedMode];}
+  function renderArena(){
+    const mode=gameState.selectedMode, name=modeName(), key=mode+':'+(mode==='route'?gameState.routeIdx:mode==='tower'?gameState.towerIdx:mode==='traps'?gameState.trapsIdx:0);
+    if(state.key!==key){state.key=key;state.x=75;state.target=75;state.jump=0;state.face=1;state.lane=1;state.coins.clear();state.cooldown=0;}
+    document.getElementById('jSceneName').textContent=name;
+    document.getElementById('jModeLabel').textContent=mode==='bench'?'OFICINA · ISOMÉTRICA 3D':mode==='traps'?'ARENA · VISTA SUPERIOR':'AVENTURA · 2.5D';
+    document.getElementById('jStageCount').textContent=mode==='route'?'Bioma '+(gameState.routeIdx+1)+' / 4':mode==='tower'?'Andar '+(gameState.towerIdx+1):'Sessão ativa';
+    document.getElementById('jHint').textContent=mode==='bench'?'Combine os pares e gire a câmera.':mode==='traps'?'Troque de faixa para evitar blocos.':'Pegue cristais e pule os obstáculos com espaço.';
+    const art=mode==='route'?landscape(name):mode==='tower'?tower():mode==='bench'?workshop3D():trapScene();
+    viewport.innerHTML='<svg viewBox="0 0 800 320" role="img" aria-label="Arena ilustrada: '+name+'"><g id="jWorld">'+art+'</g>'+
+      '<g id="jTrail"></g><g id="jActor">'+character(hero(),Object.values(playerProfile.loadout||{}),'actor')+'</g><g id="jSpark"></g></svg>';
+    redrawTrail();
+    arena.querySelector('#jCoins').hidden=mode==='bench';
+    arena.querySelector('#jJump').hidden=mode==='traps'||mode==='bench';
+    arena.querySelector('#jUp').hidden=mode!=='traps';
+    arena.querySelector('#jDown').hidden=mode!=='traps';
+    arena.querySelector('#jRotate').hidden=mode!=='bench';
+  }
+  function move(d){state.face=d;state.target=Math.max(45,Math.min(755,state.target+d*85));}
+  function jump(){state.jump=performance.now();state.action='jump';state.until=state.jump+700;}
+  arena.querySelector('#jLeft').onclick=()=>move(-1);
+  arena.querySelector('#jRight').onclick=()=>move(1);
+  arena.querySelector('#jJump').onclick=jump;
+  const lane=d=>{state.lane=Math.max(0,Math.min(2,state.lane+d));};
+  arena.querySelector('#jUp').onclick=()=>lane(-1);
+  arena.querySelector('#jDown').onclick=()=>lane(1);
+  arena.querySelector('#jRotate').onclick=()=>{
+    camera+=Math.PI/4;
+    const world=document.getElementById('jWorld');if(world)world.innerHTML=workshop3D();
+  };
+  document.addEventListener('keydown',e=>{
+    if(document.getElementById('playArenaView').classList.contains('hidden')||document.querySelector('.modal-backdrop.is-open')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    const k=e.key.toLowerCase();
+    if(gameState.selectedMode==='traps'&&['arrowup','arrowdown','w','s'].includes(k)){e.preventDefault();lane(k==='arrowup'||k==='w'?-1:1);return;}
+    if(k===' '&&e.target.tagName==='BUTTON')return;
+    if(['a','d','arrowleft','arrowright',' '].includes(k)){e.preventDefault();if(k===' ')jump();else move(k==='a'||k==='arrowleft'?-1:1);}
+  });
+  const oldFeedback=showAnswerFeedback;
+  showAnswerFeedback=function(opts){
+    if(opts.ok){move(1);state.action=gameState.selectedMode==='bench'?'craft':'jump';state.jump=performance.now();state.until=state.jump+700;}
+    else{state.action='hurt';state.until=performance.now()+600;}
+    return oldFeedback.apply(this,arguments);
+  };
+  const oldLaunch=launchSelectedMode;
+  launchSelectedMode=function(){state.key='';const v=oldLaunch.apply(this,arguments);renderArena();requestAnimationFrame(()=>window.scrollTo(0,0));return v;};
+  const oldBench=startBenchMode;
+  startBenchMode=function(){const v=oldBench.apply(this,arguments);renderArena();return v;};
+  for(const id of ['startPlayBtn','restartCurrentModeBtn','completePlayAgainBtn']){
+    const button=document.getElementById(id);
+    if(button)button.addEventListener('click',()=>requestAnimationFrame(()=>{renderArena();window.scrollTo(0,0);}));
+  }
+  for(const name of ['renderTowerFloor','renderTrapItem','renderRouteStop']){
+    const old=window[name];window[name]=function(){const v=old.apply(this,arguments);renderArena();return v;};
+  }
+  select.addEventListener('change',()=>setTimeout(choose,0));
+  document.getElementById('profileForm').addEventListener('submit',()=>setTimeout(choose,0));
+  document.getElementById('resetProfileBtn').addEventListener('click',()=>setTimeout(choose,0));
+  function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
+    if(document.getElementById('playArenaView').classList.contains('hidden'))return;
+    const actor=document.getElementById('jActor');if(!actor)return;
+    const diff=state.target-state.x;state.x+=Math.sign(diff)*Math.min(Math.abs(diff),dt*220);
+    const elapsed=now-state.jump, j=state.jump&&elapsed<700?Math.sin(Math.max(0,elapsed/700)*Math.PI)*42:0;
+    const mode=gameState.selectedMode;
+    let x=state.x,y=mode==='tower'?242-state.x*.085:mode==='traps'?laneY[state.lane]+13:233;
+    if(mode==='bench'){
+      const p=project((state.x-400)*.36,107,0);x=p[0];y=p[1];
+    }
+    if(mode!=='bench'){
+      let changed=false;
+      gems.forEach((gx,i)=>{
+        if(Math.abs(state.x-gx)<20&&!state.coins.has(i)&&(mode!=='traps'||state.lane===gemLane[i])){
+          state.coins.add(i);changed=true;
+        }
+      });
+      if(now>state.cooldown)blocks.forEach((bx,i)=>{
+        if(Math.abs(state.x-bx)<15&&(mode==='traps'?state.lane===blockLane[i]:j<18)){
+          state.cooldown=now+850;state.target=Math.max(45,state.x-45);state.face=-1;
+        }
+      });
+      if(changed)redrawTrail();
+    }
+    const walking=Math.abs(diff)>1,scale=mode==='traps'?0.55:1;
+    actor.setAttribute('transform','translate('+x+' '+(y-j+(walking?Math.sin(now/75)*2:Math.sin(now/400)*1.2))+') scale('+((state.face===-1?-1:1)*scale)+' '+scale+')');
+    if(viewport.scrollWidth>viewport.clientWidth&&walking){
+      const sx=x/800*viewport.scrollWidth,margin=55;
+      if(sx<viewport.scrollLeft+margin)viewport.scrollLeft=Math.max(0,sx-margin);
+      else if(sx>viewport.scrollLeft+viewport.clientWidth-margin)viewport.scrollLeft=sx-viewport.clientWidth+margin;
+    }
+    actor.classList.toggle('j-walking',walking);
+    actor.classList.toggle('j-jumping',j>2);
+    const spark=document.getElementById('jSpark');
+    if(spark){
+      let a='';
+      if(now<state.until&&state.action!=='hurt')for(let i=0;i<6;i++){
+        const sx=x+30+i*5,y2=y-35-((now/10+i*9)%29);
+        a+=P('M'+sx+' '+(y2-4)+' l2 4 l-2 4 l-2 -4Z','#ffe49a');
+      }
+      spark.innerHTML=a;
+    }
+  }
+  window.ssCharacter=(id,acc,prefix)=>portrait(id,acc,prefix);
+  choose();requestAnimationFrame(frame);
+})();
+
+</script><script>
+(() => {
+  const goal=3;
+  const colors={Humanas:['#e9a65c','#ae6849'],Natureza:['#73c981','#428c70'],Matemática:['#6eb7de','#4b79ad'],Linguagens:['#ba98e6','#805da8']};
+  let selected='', practice=null;
+  window.ssSelectTopic=k=>{practice=k;};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const key=q=>q.area+'|'+q.topic;
+  const topics=()=>Array.from(new Map(questionsBank.map(q=>[key(q),{key:key(q),area:q.area,topic:q.topic}])).values());
+  const target=k=>Math.min(goal,questionsBank.filter(q=>key(q)===k).length)||1;
+  const count=k=>Math.min(target(k),Array.isArray(playerProfile.topicSolved?.[k])?playerProfile.topicSolved[k].length:0);
+  const dialog=document.createElement('dialog');
+  dialog.className='j-map-dialog';
+  dialog.innerHTML='<div class="j-map-header"><div><small>MAPA DE EVOLUÇÃO</small><h2>Trilha de domínio</h2><p>Cada ilha representa um assunto. Acerte até 3 questões diferentes para superar o obstáculo.</p></div><button type="button" id="jMapClose" aria-label="Fechar mapa">✕</button></div><div class="j-map-legend"><span>◆ A explorar</span><span>◈ Em progresso</span><span>✓ Superado</span></div><div class="j-map-scroll" id="jMapScroll"></div><div class="j-map-detail" id="jMapDetail"></div>';
+  document.body.append(dialog);
+  const open=document.createElement('button');open.type='button';open.className='j-map-open';
+  open.innerHTML='<span class="j-map-icon">⌖</span><span><strong>Mapa de evolução</strong><small>Veja seus assuntos e escolha o próximo desafio</small></span><span>→</span>';
+  document.querySelector('.j-chooser').after(open);
+  const path=(d,f,extra='')=>'<path d="'+d+'" fill="'+f+'" '+extra+'/>';
+  const ellipse=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>';
+  function position(i){
+    const row=Math.floor(i/4),col=row%2?3-i%4:i%4;
+    return [108+col*208,99+row*180];
+  }
+  function island(x,y,area,n,active,g,variant){
+    const [top,side]=colors[area]||colors.Humanas;
+    let s=ellipse(0,49,83,19,'#173c6d66')+
+      path('M-74 0 L0 -36 L74 0 L74 22 L0 58 L-74 22Z','#574c78')+
+      path('M-74 0 L0 36 L0 58 L-74 22Z','#665a84')+
+      path('M0 36 L74 0 L74 22 L0 58Z','#473e69')+
+      path('M-74 0 L0 -36 L74 0 L0 36Z',top)+
+      path('M-74 0 L0 36 L74 0 L74 6 L0 42 L-74 6Z',side)+
+      path('M-58 12 L-41 20 L-39 30 L-54 22Z M15 34 L33 25 L28 37 L13 45Z','#74668e');
+    if(variant%3===0){
+      s+=path('M-53 -3 L-53 -20 L-49 -20 L-49 -3Z','#754d53')+
+        path('M-51 -45 Q-75 -35 -64 -22 Q-56 -13 -42 -20 Q-31 -29 -51 -45Z','#3a9578')+
+        path('M-49 -42 Q-65 -35 -63 -27 Q-50 -30 -42 -28Z','#70bf83');
+    }else if(variant%3===1){
+      s+=path('M-59 -1 L-57 -25 L-49 -37 L-42 -20 L-43 0Z','#8ddadd')+
+        path('M-49 -37 L-49 -3 L-43 0 L-42 -20Z','#53a4c5');
+    }else{
+      s+=path('M-63 -7 L-63 -27 L-49 -34 L-35 -27 L-35 -7 L-49 0Z','#b98773')+
+        path('M-63 -27 L-49 -20 L-35 -27 L-49 -34Z','#e1b585');
+    }
+    s+=ellipse(0,-5,31,9,'#343e6555');
+    if(n>=g){
+      s+=path('M-25 -9 L-25 -38 L-17 -45 L-9 -38 L-9 -9Z','#e9c78a')+
+        path('M9 -9 L9 -38 L17 -45 L25 -38 L25 -9Z','#e9c78a')+
+        path('M-17 -38 Q0 -60 17 -38 L17 -29 Q0 -46 -17 -29Z','#f0d09a')+
+        path('M-9 -11 V-29 Q0 -43 9 -29 V-11Z','#77e1c3')+
+        path('M-6 -20 L-1 -15 L8 -27','none','stroke="#fff3bb" stroke-width="3" stroke-linecap="round"');
+    }else{
+      s+=path('M-24 -10 L-24 -31 L-16 -36 L-8 -31 L-8 -10Z M8 -10 L8 -31 L16 -36 L24 -31 L24 -10Z',active?'#e0b786':'#a6a2ba')+
+        path('M-24 -29 L24 -29 L24 -21 L-24 -21Z',active?'#bd805d':'#77788f')+
+        path('M-20 -17 L20 -17 L20 -12 L-20 -12Z',active?'#bd805d':'#77788f');
+    }
+    return G(s,'translate('+x+' '+y+')');
+  }
+  function G(s,t){return '<g transform="'+t+'">'+s+'</g>';}
+  function render(){
+    const list=topics(),rows=Math.max(1,Math.ceil(list.length/4)),height=rows*180+38;
+    let s='<defs><linearGradient id="mapSea" x2=".7" y2="1"><stop stop-color="#316ba2"/><stop offset=".5" stop-color="#3b8daf"/><stop offset="1" stop-color="#484f8e"/></linearGradient></defs>'+
+      '<rect width="840" height="'+height+'" fill="url(#mapSea)"/>';
+    for(let i=0;i<rows*24;i++){
+      const x=(i*137+31)%840,y=(i*73+17)%height;
+      s+=path('M'+x+' '+y+' q9 -4 18 0','none','stroke="#a9e5dc" opacity=".25" stroke-width="2"');
+    }
+    for(let i=1;i<list.length;i++){
+      const [x1,y1]=position(i-1),[x2,y2]=position(i);
+      s+=path('M'+x1+' '+(y1+13)+' Q'+((x1+x2)/2+24)+' '+((y1+y2)/2+22)+' '+x2+' '+(y2+13),'none','stroke="#d8d2a2" stroke-width="5" stroke-dasharray="5 10" stroke-linecap="round" opacity=".8"');
+    }
+    list.forEach((q,i)=>{
+      const [x,y]=position(i),n=count(q.key),g=target(q.key),active=selected===q.key;
+      if(active)s+=ellipse(x,y+11,83,42,'#f5d58455');
+      const short=q.topic.split(' • ').pop();
+      const label=short.length>22?short.slice(0,20)+'…':short;
+      s+='<g class="j-map-node" role="button" tabindex="0" data-index="'+i+'" aria-label="'+esc(q.topic)+' — '+n+' de '+g+' acertos">'+
+        island(x,y,q.area,n,active,g,i)+
+        '<rect x="'+(x-92)+'" y="'+(y+62)+'" width="184" height="43" rx="8" fill="'+(n===g?'#246955':'#25395f')+'" stroke="'+(active?'#ffdb87':'#7198ba')+'"/>'+
+        '<text x="'+x+'" y="'+(y+79)+'" text-anchor="middle" fill="#fff3d4" font-size="12" font-weight="700">'+esc(label)+'</text>'+
+        '<text x="'+x+'" y="'+(y+95)+'" text-anchor="middle" fill="#c6e4e1" font-size="10">'+esc(q.area)+' · '+n+'/'+g+'</text></g>';
+    });
+    document.getElementById('jMapScroll').innerHTML='<svg viewBox="0 0 840 '+height+'" xmlns="http://www.w3.org/2000/svg" aria-label="Ilhas da trilha de domínio">'+s+'</svg>';
+    const detail=document.getElementById('jMapDetail'),q=list.find(t=>t.key===selected);
+    if(!q){detail.textContent='Selecione uma ilha para ver o assunto.';return;}
+    const n=count(q.key);
+    detail.innerHTML='<div><small>'+esc(q.area)+' · '+(n===target(q.key)?'OBSTÁCULO SUPERADO':'EM EXPLORAÇÃO')+'</small><h3>'+esc(q.topic)+'</h3><p>'+n+' de '+target(q.key)+' questões diferentes acertadas</p></div><button type="button" id="jPractice">Praticar assunto →</button>';
+    detail.querySelector('button').onclick=()=>{
+      practice=q.key;gameState.selectedArea=q.area;gameState.selectedMode='tower';
+      dialog.close();launchSelectedMode();
+    };
+    document.querySelectorAll('.j-map-node').forEach(node=>{
+      const activate=()=>{selected=list[+node.dataset.index].key;render();};
+      node.onclick=activate;node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}};
+    });
+  }
+  open.onclick=()=>{selected=topics()[0]?.key||'';render();dialog.showModal();};
+  dialog.querySelector('#jMapClose').onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  const originalPick=pickQuestionSet;
+  pickQuestionSet=function(n){
+    if(!practice)return originalPick(n);
+    const solved=playerProfile.topicSolved?.[practice]||[];
+    const pool=shuffleArray(questionsBank.filter(q=>key(q)===practice)).sort((a,b)=>Number(solved.includes(a.id))-Number(solved.includes(b.id)));
+    if(!pool.length)return originalPick(n);
+    return Array.from({length:n},(_,i)=>pool[i%pool.length]);
+  };
+  const originalAward=awardCorrectAnswer;
+  awardCorrectAnswer=function(area,xp){
+    let q;
+    if(gameState.selectedMode==='tower')q=gameState.towerList[gameState.towerIdx];
+    else if(gameState.selectedMode==='traps')q=gameState.trapsList[gameState.trapsIdx];
+    else if(gameState.selectedMode==='route')q=gameState.routeList[gameState.routeIdx];
+    else if(gameState.selectedMode==='bench'){
+      const ids=Array.from(gameState.benchMatchedIds);q=gameState.benchItems.find(i=>i.id===ids[ids.length-1]);
+    }
+    if(q){
+      if(!playerProfile.topicSolved)playerProfile.topicSolved={};
+      const k=key(q),ids=playerProfile.topicSolved[k]||[];
+      if(!ids.includes(q.id))playerProfile.topicSolved[k]=ids.concat(q.id);
+    }
+    return originalAward.apply(this,arguments);
+  };
+  document.getElementById('startPlayBtn').addEventListener('click',()=>{practice=null;},true);
+  document.getElementById('backToHubBtn').addEventListener('click',()=>{practice=null;});
+})();
+</script>
+<script>(() => {
+  const hub=document.createElement('section');hub.id='ssGameHub';
+  document.getElementById('homeHubView').prepend(hub);
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const heroes=[['fox','Raposa'],['owl','Coruja'],['cat','Gato'],['wolf','Lobo'],['frog','Sapo'],['explorer','Explorador']];
+  const slots={
+    head:[['none','Sem item'],['crown','Coroa'],['cap','Boné'],['goggles','Óculos'],['horns','Chifres']],
+    body:[['none','Sem item'],['scarf','Cachecol'],['cape','Capa']],
+    back:[['none','Sem item'],['pack','Mochila']]
+  };
+  const names={head:'Cabeça',body:'Tronco',back:'Costas'};
+  let tab='map',slot='head',selected='',mode='tower';
+  const key=q=>q.area+'|'+q.topic;
+  const topics=()=>Array.from(new Map(questionsBank.map(q=>[key(q),{key:key(q),area:q.area,topic:q.topic}])).values());
+  const goal=k=>Math.min(3,questionsBank.filter(q=>key(q)===k).length)||1;
+  const score=k=>Math.min(goal(k),(playerProfile.topicSolved?.[k]||[]).length);
+  function loadout(){
+    if(!playerProfile.loadout)playerProfile.loadout={head:'none',body:'none',back:'none'};
+    return playerProfile.loadout;
+  }
+  const oldSave=saveProfile;
+  saveProfile=function(){
+    const v=oldSave.apply(this,arguments);
+    if(parent!==window)parent.postMessage({type:'ss-game-save',profile:playerProfile},'*');
+    return v;
+  };
+  function icon(id){
+    const paths={
+      none:'<circle cx="22" cy="18" r="12" fill="none" stroke="#a7a3bb" stroke-width="3"/><path d="M13 27 31 9" stroke="#a7a3bb" stroke-width="3"/>',
+      crown:'<path d="M5 11 14 19 22 5 30 19 39 11 35 29 9 29Z" fill="#e5ae45" stroke="#966027" stroke-width="2"/><path d="m22 12 4 7-4 5-4-5Z" fill="#4dd7d9"/>',
+      cap:'<path d="M5 24 Q5 5 21 5 Q36 6 36 24 L42 28 9 29Z" fill="#598fc7" stroke="#365782" stroke-width="2"/><path d="m8 24 28 0 7 5-34 2Z" fill="#87c8e0"/>',
+      goggles:'<path d="M3 12 18 11 20 24 5 25Z M25 11 40 12 38 25 23 24Z" fill="#6fcbd3" stroke="#4a6287" stroke-width="3"/><path d="M19 16h5" stroke="#4a6287" stroke-width="3"/>',
+      horns:'<path d="M17 29 Q2 20 8 3 Q12 15 21 19 L25 19 Q34 15 36 3 Q43 20 28 29Z" fill="#b49adb" stroke="#70569b" stroke-width="2"/>',
+      scarf:'<path d="M6 10 Q22 16 38 9 L36 20 Q22 27 7 19Z M15 20 7 32 19 35 25 22Z" fill="#db765d" stroke="#9a514e" stroke-width="2"/>',
+      cape:'<path d="M12 5 30 5 39 33 Q22 27 5 33Z" fill="#8863c5" stroke="#583e89" stroke-width="2"/><path d="m12 5 10 9 8-9" fill="#c5a0ef"/>',
+      pack:'<rect x="8" y="9" width="28" height="25" rx="7" fill="#b98154" stroke="#785539" stroke-width="2"/><rect x="12" y="20" width="20" height="11" rx="3" fill="#e0ae70"/><path d="M16 9V5h11v4" fill="none" stroke="#785539" stroke-width="3"/>'
+    };
+    return '<svg viewBox="0 0 44 38" aria-hidden="true">'+(paths[id]||'')+'</svg>';
+  }
+  const pos=[[130,625],[340,560],[565,485],[705,382],[500,335],[270,278],[455,177],[650,104]];
+  const poly=(d,c,extra='')=>'<path d="'+d+'" fill="'+c+'" '+extra+'/>';
+  const hash=n=>{const v=Math.sin(n*78.233+5.1)*43758.5453;return v-Math.floor(v)};
+  function art(list){
+    const coords=list.map((_,i)=>pos[i%8].map((v,j)=>j===1?v+Math.floor(i/8)*700:v));
+    const height=Math.max(730,Math.ceil(list.length/8)*700+30);
+    let s='<defs><linearGradient id="sgSky" x2="1" y2="1"><stop stop-color="#1b102e"/><stop offset=".5" stop-color="#151a3e"/><stop offset="1" stop-color="#081c30"/></linearGradient>'+
+      '<linearGradient id="sgRock" x2=".8" y2="1"><stop stop-color="#8b72c6"/><stop offset=".48" stop-color="#493e83"/><stop offset="1" stop-color="#222044"/></linearGradient>'+
+      '<linearGradient id="sgTower" x2="1" y2="1"><stop stop-color="#a5b6e6"/><stop offset=".45" stop-color="#6877ad"/><stop offset="1" stop-color="#373e70"/></linearGradient>'+
+      '<radialGradient id="sgGlow"><stop stop-color="#58e6e0" stop-opacity=".85"/><stop offset="1" stop-color="#2c92c7" stop-opacity="0"/></radialGradient>'+
+      '<radialGradient id="sgPurple"><stop stop-color="#bd65e7" stop-opacity=".65"/><stop offset="1" stop-color="#7642cb" stop-opacity="0"/></radialGradient>'+
+      '<filter id="sgNoise"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>'+
+      '<filter id="sgBlur"><feGaussianBlur stdDeviation="5"/></filter>'+
+      '<g id="sgIsland">'+
+      poly('M-72 0 -4 -30 73 -2 60 37 33 73 16 50 -9 88 -28 53 -55 57Z','url(#sgRock)')+
+      poly('M-72 0 -35 17 -28 53 -55 57Z M-4 12 16 50 -9 88 -19 44Z M39 14 73 -2 33 73 32 36Z','#574896')+
+      poly('M-72 0 -4 -30 73 -2 7 27Z','#6656ad','stroke="#9682dd" stroke-width="1.3"')+
+      poly('M-72 0 7 27 73 -2 69 8 7 36 -68 10Z','#40387e')+'</g>'+
+      '<g id="sgTowerShape">'+
+      poly('M-26 -6 -22 -53 -31 -62 -31 -79 -20 -84 -12 -77 -5 -87 7 -87 15 -78 26 -84 34 -77 32 -60 23 -52 26 -7 0 4Z','url(#sgTower)','stroke="#25274d" stroke-width="2"')+
+      poly('M-26 -6 0 4 0 -55 -23 -64Z','#7181b6')+
+      poly('M0 4 26 -7 23 -52 0 -55Z','#454f82')+
+      poly('M-31 -79 -20 -84 -12 -77 -5 -87 7 -87 15 -78 26 -84 34 -77 19 -69 0 -64 -19 -70Z','#a1b2dd')+
+      poly('M-14 -3 V-22 Q-7 -35 0 -23 V3Z','#25294d','stroke="#a3abd0" stroke-width="1.5"')+
+      poly('M-14 -48 -9 -45 -9 -37 -14 -40Z M7 -48 13 -50 13 -42 7 -40Z','#9ad7dd','opacity=".85"')+
+      poly('M-29 -70 -17 -65 -17 -59 -29 -64Z M17 -65 31 -71 30 -64 18 -59Z','#8797c3')+
+      poly('M-23 -34 -4 -26 M-21 -22 -12 -18 M3 -34 21 -40 M4 -17 23 -23 M-17 -44 -17 -35 M-7 -33 -7 -26 M15 -38 15 -29','none','stroke="#333c69" stroke-width="1.4" opacity=".8"')+
+      poly('M-22 -45 -3 -37 M-22 -34 -3 -26 M4 -39 22 -44 M4 -26 23 -31','none','stroke="#303958" stroke-width="2" opacity=".7"')+'</g></defs>'+
+      '<rect width="800" height="'+height+'" fill="url(#sgSky)"/>';
+    for(let row=0;row<Math.ceil(list.length/8);row++){
+      const o=row*700;
+      s+='<ellipse cx="640" cy="'+(o+100)+'" rx="250" ry="180" fill="url(#sgGlow)"/><ellipse cx="140" cy="'+(o+410)+'" rx="210" ry="240" fill="url(#sgPurple)"/>';
+      s+='<g transform="translate(0 '+o+')" opacity=".9">'+
+        poly('M0 0 H258 L220 25 194 19 174 55 148 29 121 76 91 45 66 101 30 81 0 145Z','#15142e')+
+        poly('M0 6 48 45 33 91 0 137Z M52 0 98 30 90 46 65 98Z M107 0 151 29 121 74Z M190 0 238 20 214 35 175 55Z','#30244d')+
+        poly('M800 80 768 121 777 157 739 185 762 213 745 254 800 300Z','#191936')+
+        poly('M800 97 773 133 784 163 758 189 781 208 766 251 800 277Z','#352952')+
+        '<ellipse cx="112" cy="360" rx="112" ry="150" fill="url(#sgPurple)"/>'+
+        poly('M13 425 31 367 52 345 53 304 78 274 94 307 113 286 138 314 151 352 179 372 165 415 112 443 53 447Z','#48356c')+
+        poly('M24 420 45 368 64 344 63 310 79 286 93 315 114 297 137 324 145 361 164 382 152 411 101 433Z','#713f91')+
+        poly('M53 398 57 352 69 346 69 324 80 318 94 330 94 356 109 345 126 357 130 402 100 418Z','#a467bc')+
+        poly('M55 350 68 342 94 354 80 364Z M94 357 110 345 128 356 110 368Z','#cb88d3')+
+        poly('M72 375 V356 Q78 346 84 359 V382Z M107 390 V373 Q113 362 119 376 V395Z','#f2badc')+
+        poly('M18 433 50 414 84 423 102 411 139 422 160 410 176 428 126 450 67 459Z','#553771')+
+        '</g>';
+      for(let i=0;i<28;i++){
+        const x=hash(i+row*43+8)*800,y=o+hash(i+16)*680;
+        s+='<circle cx="'+x+'" cy="'+y+'" r="'+(1+hash(i+4)*1.7)+'" fill="'+(i%3?'#af9bef':'#8bf7e7')+'" opacity=".75"/>';
+      }
+      for(const [x,y] of [[70,495],[97,485],[720,240],[746,254],[190,153]]){
+        s+='<g transform="translate('+x+' '+(o+y)+')">'+
+          poly('M0 0 -12 -27 -6 -44 3 -26 7 -5Z','#9577d9')+
+          poly('M-6 -44 -2 -11 -12 -27Z','#d1b3ff')+
+          poly('M5 0 9 -25 18 -34 22 -15 15 1Z','#6f58b8')+
+          poly('M18 -34 13 -9 9 -25Z','#b7a0f4')+'</g>';
+      }
+      for(let i=0;i<19;i++){
+        const x=i*47-20,y=o+hash(i+row*31)*580,w=22+hash(i+3)*45,h=25+hash(i+9)*80;
+        s+=poly('M'+x+' '+y+' l'+(w*.3)+' '+(-h)+' l'+(w*.4)+' '+(h*.35)+' l'+(w*.3)+' '+(-h*.22)+' l'+(-w*.15)+' '+(h*.8)+'Z',i%2?'#292450':'#25264e','opacity=".65"');
+      }
+      s+='<g transform="translate(649 '+(o+50)+')"><circle r="42" fill="#42d6e2" opacity=".7" filter="url(#sgBlur)"/><circle r="34" fill="#28a8c6"/><path d="M-22 3 Q-25 -24 0 -25 Q25 -25 25 0 Q25 21 3 23 Q-15 24 -17 6 Q-18 -9 0 -10 Q13 -10 14 1 Q14 10 5 12" fill="none" stroke="#9bf5e8" stroke-width="4" stroke-linecap="round"/></g>';
+    }
+    if(coords.length>1)s+='<path d="'+coords.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ')+'" fill="none" stroke="#433b83" stroke-width="24" stroke-linejoin="round"/><path d="'+coords.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ')+'" fill="none" stroke="#7d73dc" stroke-width="13" stroke-linejoin="round"/>';
+    list.forEach((q,i)=>{
+      const [x,y]=coords[i],n=score(q.key),done=n===goal(q.key),active=q.key===selected;
+      s+='<g class="sg-node" role="button" tabindex="0" data-node="'+i+'" aria-label="'+esc(q.topic)+'"><g transform="translate('+x+' '+y+')"><use href="#sgIsland"/><use href="#sgTowerShape"/>';
+      if(active||done)s+='<path class="sg-ring" d="M-26 -6 -22 -53 -31 -62 -31 -79 -20 -84 -12 -77 -5 -87 7 -87 15 -78 26 -84 34 -77 32 -60 23 -52 26 -7 0 4Z" fill="none" stroke="'+(done?'#77f5cd':'#6ceaff')+'" stroke-width="2.5"/>';
+      if(done)s+='<path d="m-8 -23 6 6 13 -18" stroke="#a6ffdf" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      s+='<rect x="-55" y="33" width="110" height="24" rx="8" fill="#17243f" stroke="'+(active?'#a6edff':'#6e76aa')+'"/><text x="0" y="49" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#f4f4ff">'+String(i+1).padStart(2,'0')+' · '+n+'/'+goal(q.key)+'</text></g></g>';
+    });
+    s+='<rect width="800" height="'+height+'" filter="url(#sgNoise)" opacity=".045" style="mix-blend-mode:soft-light;pointer-events:none"/>';
+    return '<svg viewBox="0 0 800 '+height+'" xmlns="http://www.w3.org/2000/svg" aria-label="Mapa interativo de torres">'+s+'</svg>';
+  }
+  function mapView(){
+    const list=topics();if(!list.some(q=>q.key===selected))selected=list[0]?.key||'';
+    const q=list.find(t=>t.key===selected),n=q?score(q.key):0,g=q?goal(q.key):1;
+    const mastered=list.filter(t=>score(t.key)===goal(t.key)).length;
+    return '<div class="sg-map-layout"><div class="sg-card"><div class="sg-map-art">'+art(list)+'</div></div><div class="sg-card sg-card-pad">'+
+      '<div class="sg-kicker">Progresso da trilha</div><div class="sg-strong">'+mastered+' / '+list.length+' torres</div>'+
+      '<div class="sg-progress"><i style="width:'+(list.length?mastered/list.length*100:0)+'%"></i></div>'+
+      (q?'<div class="sg-kicker">'+esc(q.area)+'</div><h2>'+esc(q.topic)+'</h2><p class="sg-muted">'+(n===g?'Assunto dominado':n?'Em progresso':'A explorar')+' · '+n+'/'+g+' questões diferentes</p>'+
+      '<button class="sg-primary" data-sg-practice>Praticar assunto →</button>':'<p class="sg-muted">Nenhum assunto disponível.</p>')+
+      '<h3 style="margin-top:18px">Torres</h3><div class="sg-tower-list">'+list.map((t,i)=>'<button class="sg-option" data-sg-node="'+i+'" aria-pressed="'+(t.key===selected)+'"><span>'+String(i+1).padStart(2,'0')+'</span><span>'+esc(t.topic)+'</span></button>').join('')+'</div>'+
+      '<p class="sg-muted">Selecione uma torre no mapa. Ela é superada ao acertar questões diferentes do assunto.</p></div></div>';
+  }
+  function profileView(){
+    const l=loadout(),items=slots[slot];
+    return '<div class="sg-profile-grid"><div class="sg-card sg-card-pad"><div class="sg-portrait">'+window.ssCharacter(playerProfile.avatar||'fox',Object.values(l),'ssPortrait')+'</div>'+
+      '<h2 style="margin-top:12px">Seu personagem</h2><div class="sg-options">'+heroes.map(([id,name])=>'<button class="sg-option" data-sg-hero="'+id+'" aria-pressed="'+(playerProfile.avatar===id)+'">'+esc(name)+'</button>').join('')+'</div></div>'+
+      '<div class="sg-card sg-card-pad"><div class="sg-kicker">Equipamento</div><h2>Vestiário</h2><p class="sg-muted">Escolha um item para cada espaço. O visual acompanha você nas partidas.</p>'+
+      '<div class="sg-tabs">'+Object.entries(names).map(([id,name])=>'<button data-sg-slot="'+id+'" aria-selected="'+(slot===id)+'">'+name+'</button>').join('')+'</div>'+
+      '<div class="sg-options">'+items.map(([id,name])=>'<button class="sg-option" data-sg-item="'+id+'" aria-pressed="'+(l[slot]===id)+'">'+icon(id)+name+'</button>').join('')+'</div>'+
+      '<p class="sg-muted">Equipado: '+Object.entries(l).map(([k,v])=>esc(slots[k].find(a=>a[0]===v)?.[1]||'Sem item')).join(' · ')+'</p></div></div>';
+  }
+  function modesView(){
+    const modes=[['tower','Torre dos Degraus','Plataforma e perguntas'],['traps','Caça às Pegadinhas','Vista superior e decisões'],['bench','Oficina de Conceitos','Combinação de pares em 3D'],['route','Expedição por Biomas','Explore quatro cenários']];
+    return '<div class="sg-card sg-card-pad"><h2>Modos de jogo</h2><p class="sg-muted">Escolha uma modalidade para praticar.</p><div class="sg-mode-grid" style="margin-top:12px">'+modes.map(([id,n,d])=>'<button class="sg-mode" data-sg-mode="'+id+'" aria-pressed="'+(mode===id)+'"><strong>'+n+'</strong><small>'+d+'</small></button>').join('')+'</div><button class="sg-primary" data-sg-start>Iniciar partida →</button></div>';
+  }
+  function render(){
+    hub.innerHTML='<div class="sg-head"><div><div class="sg-kicker">Revisão ativa</div><h1>Jornada ENEM</h1><p class="sg-muted">Explore a trilha, pratique e personalize seu personagem.</p></div></div>'+
+      '<div class="sg-tabs" role="tablist">'+[['map','Mapa de evolução'],['profile','Perfil e acessórios'],['modes','Modos de jogo']].map(([id,n])=>'<button role="tab" data-sg-tab="'+id+'" aria-selected="'+(tab===id)+'">'+n+'</button>').join('')+'</div>'+
+      (tab==='map'?mapView():tab==='profile'?profileView():modesView());
+  }
+  function start(topic){
+    window.ssSelectTopic(topic?.key||null);
+    gameState.selectedArea=topic?.area||'Todas';gameState.selectedMode=topic?'tower':mode;
+    launchSelectedMode();
+  }
+  hub.addEventListener('click',e=>{
+    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start]');
+    if(!el)return;
+    if(el.dataset.sgTab){tab=el.dataset.sgTab;render();return;}
+    if(el.dataset.sgNode!==undefined||el.dataset.node!==undefined){selected=topics()[Number(el.dataset.sgNode??el.dataset.node)]?.key||'';render();return;}
+    if(el.dataset.sgSlot){slot=el.dataset.sgSlot;render();return;}
+    if(el.dataset.sgItem){loadout()[slot]=el.dataset.sgItem;saveProfile();render();return;}
+    if(el.dataset.sgHero){playerProfile.avatar=el.dataset.sgHero;saveProfile();render();return;}
+    if(el.dataset.sgMode){mode=el.dataset.sgMode;render();return;}
+    if(el.hasAttribute('data-sg-practice')){start(topics().find(t=>t.key===selected));return;}
+    if(el.hasAttribute('data-sg-start'))start(null);
+  });
+  hub.addEventListener('keydown',e=>{
+    if(e.target.matches('[data-node]')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+  });
+  window.addEventListener('message',e=>{
+    if(e.source!==parent||!e.data||e.data.type!=='ss-game-init')return;
+    document.body.dataset.ssTheme=e.data.dark?'dark':'light';
+    if(e.data.profile&&typeof e.data.profile==='object'){
+      Object.assign(playerProfile,e.data.profile);oldSave();render();
+    }
+  });
+  document.body.dataset.ssTheme=new URLSearchParams(location.search).get('tema')==='dark'?'dark':'light';
+  render();
+  document.getElementById('backToHubBtn').addEventListener('click',()=>{tab='map';render();});
+  if(parent!==window){
+    const shell=document.querySelector('.shell-wrap');
+    const report=()=>parent.postMessage({type:'ss-game-height',height:Math.ceil(shell.getBoundingClientRect().height+12)},'*');
+    new ResizeObserver(report).observe(shell);window.addEventListener('load',report);report();
+  }
+})();
+</script>
+</body>
+</html>
