@@ -910,7 +910,7 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
       const dates=weekDates(w.num-1);
       return {num:w.num,label:fmt(dates[0])+' a '+fmt(dates[6]),topics:Array.from(groups.values())};
     });
-    return {current:currentWeek(),weeks,done:S.done};
+    return {current:currentWeek(),weeks,done:S.done,cards:DATA.READY_FLASHCARDS};
   }
   window.addEventListener('message',e=>{
     if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||e.data?.type!=='ss-week-complete')return;
