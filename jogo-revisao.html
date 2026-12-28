@@ -642,6 +642,30 @@ button:not(:disabled):active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.ss-touch-wave{display:none!important}#ssGameHub .sg-card{animation:none!important}}
 </style>
 <style>.sg-week-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.sg-week-nav select{max-width:100%;padding:10px;border:1px solid var(--sg-line);border-radius:10px;background:var(--sg-card);color:var(--sg-ink)}.sg-week-related{display:block;width:100%;margin:6px 0;text-align:left}</style>
+<style>/* Superfícies de leitura dos jogos */
+body{--read-bg:#fffdfd;--read-ink:#202036;--read-muted:#49475f;--read-button:#f0ecfa;--read-selected:#ded4ff;--read-border:#a59abf}
+body[data-ss-theme=dark]{--read-bg:#242a3e;--read-ink:#f6f4ff;--read-muted:#d4d4e6;--read-button:#30394f;--read-selected:#493c71;--read-border:#7784a3}
+body :is(#modeTowerPanel,#modeTrapsPanel,#modeBenchPanel,#modeRoutePanel) .journal-card{
+ background:var(--read-bg)!important;color:var(--read-ink)!important;border-color:var(--read-border)!important;opacity:1!important
+}
+body :is(#modeTowerPanel,#modeTrapsPanel,#modeBenchPanel,#modeRoutePanel) :is(p,h2,h3,h4,small,span,.journal-card div){
+ color:var(--read-ink)!important;opacity:1!important;text-shadow:none!important
+}
+body :is(#modeTowerPanel,#modeTrapsPanel,#modeBenchPanel,#modeRoutePanel) :is(.bench-item,.choice-card){
+ background:var(--read-button)!important;color:var(--read-ink)!important;border:2px solid var(--read-border)!important;opacity:1!important
+}
+body #modeBenchPanel .bench-item *{color:var(--read-ink)!important;opacity:1!important}
+body #modeBenchPanel .bench-item.is-selected{background:var(--read-selected)!important;border-color:#9479eb!important}
+body #modeBenchPanel .bench-item.is-done{background:#d5efdf!important;color:#16482e!important;border-color:#4b9368!important}
+body #modeBenchPanel .bench-item.is-done *{color:#16482e!important}
+body #playArenaView :is(.j-arena-head,.j-controls){color:var(--read-ink)!important}
+body #playArenaView :is(.j-arena-head,.j-controls) :is(h2,small,span){color:var(--read-ink)!important;opacity:1!important}
+#ssGameHub .sg-study-card{background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-border);border-radius:16px;padding:16px;margin:12px 0}
+#ssGameHub .sg-study-card p,#ssGameHub .sg-study-card h3{color:var(--read-ink)!important;opacity:1!important}
+#ssGameHub .sg-study-form{display:grid;gap:10px;margin:12px 0}
+#ssGameHub .sg-study-form label{display:grid;gap:5px;color:var(--read-ink)}
+#ssGameHub .sg-study-form textarea{background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-border);border-radius:10px;padding:10px;font:inherit}
+</style>
 </head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
@@ -3324,7 +3348,7 @@ button:not(:disabled):active{transform:scale(.97)}
       art(mapList).replace(/data-node="/g,'data-sg-week-node="')+'</div></div><div class="sg-card sg-card-pad">'+
       '<div class="sg-kicker">'+esc(t.subject)+' · '+esc(t.area)+'</div><h2>'+esc(t.topic)+'</h2>'+
       '<p class="sg-muted">'+(complete(t)?'Estudado no cronograma':'Pendente no cronograma')+'</p>'+
-      '<button class="sg-primary" data-sg-week-done>'+(complete(t)?'Desmarcar estudo':'Marcar como estudado')+'</button>'+
+      '<button class="sg-primary" data-sg-study-open>Estudar assunto →</button>'+
       (related.length?'<h3 style="margin-top:18px">Questões relacionadas</h3>'+related.map((q,i)=>'<button class="sg-week-related" data-sg-related="'+i+'">'+esc(q.topic)+' →</button>').join(''):'<p class="sg-muted" style="margin-top:14px">Ainda não há questões relacionadas identificadas para este assunto no banco.</p>')+
       '<h3 style="margin-top:18px">Assuntos da semana</h3><div class="sg-tower-list">'+list.map((a,i)=>'<button class="sg-option" data-sg-week-node="'+i+'" aria-pressed="'+(a.key===selected)+'"><span>'+String(i+1).padStart(2,'0')+(complete(a)?' ✓':'')+'</span><span>'+esc(a.subject+' · '+a.topic)+'</span></button>').join('')+'</div></div></div>':
       '<div class="sg-card sg-card-pad" style="margin-top:14px"><p>Nenhum assunto nesta semana para o filtro escolhido.</p></div>');
@@ -3343,6 +3367,137 @@ button:not(:disabled):active{transform:scale(.97)}
     return false;
   }
 
+  const lessonCards=[
+    ['Matemática','conjuntos|operacoes|numericos','O que distingue números inteiros e naturais?','Os inteiros incluem negativos, zero e positivos. Os naturais são usados na contagem e incluem o zero na convenção usual.'],
+    ['Matemática','conjuntos|operacoes|numericos','Qual é o resultado de −4 + 7?','3. Partindo de −4, avance sete unidades na reta numérica.'],
+    ['Matemática','potenciacao|radiciacao','Qual é o valor de 2³ + √9?','11. A potência vale 8 e a raiz quadrada de 9 vale 3.'],
+    ['Matemática','multiplos|divisores|mmc|mdc','Qual é o MMC de 6 e 8?','24. É o menor múltiplo positivo comum aos dois números.'],
+    ['Matemática','razao|proporcao|regra de tres','Se 3 cadernos custam R$ 15, quanto custam 5?','R$ 25. O preço unitário é R$ 5.'],
+    ['Matemática','porcentagem|juros','Quanto é 20% de 150?','30. Multiplique 150 por 0,20.'],
+    ['Matemática','juros simples|juros compostos','Qual a diferença entre juros simples e compostos?','Nos simples, a taxa incide sobre o capital inicial. Nos compostos, incide sobre o saldo acumulado.'],
+    ['Português','classes de palavras|substantivo|adjetivo|artigo','Em “a casa bonita”, qual palavra é o adjetivo?','Bonita. Ela atribui uma característica ao substantivo casa.'],
+    ['Português','classes de palavras|substantivo|adjetivo|artigo','Em “a casa bonita”, qual palavra é o artigo?','A. O artigo definido acompanha o substantivo casa.'],
+    ['Português','pronomes','Em “aquele livro”, qual é a função de “aquele”?','É um pronome demonstrativo que situa o livro em relação aos interlocutores.'],
+    ['Português','verbos','Qual é o tempo verbal de “estudávamos”?','Pretérito imperfeito do indicativo. Indica uma ação habitual ou contínua no passado.'],
+    ['Português','adverbios|preposicoes|conjuncoes','Em “estudou muito e descansou”, o que “e” indica?','Adição. A conjunção liga duas ações.'],
+    ['Física','grandezas|notacao cientifica|si','Qual é a unidade de comprimento no SI?','O metro (m). A unidade de tempo é o segundo (s).'],
+    ['Física','notacao cientifica','Como escrever 0,00042 em notação científica?','4,2 × 10⁻⁴. A vírgula se desloca quatro casas para a direita.'],
+    ['Física','velocidade media|mru|cinematica','Como calcular a velocidade média?','Divida a variação de posição pelo intervalo de tempo. Em MRU, a velocidade permanece constante.'],
+    ['Física','mruv|aceleracao','O que caracteriza o movimento uniformemente variado?','A aceleração é constante. A velocidade varia linearmente com o tempo.'],
+    ['Física','queda livre|lancamento vertical','Sem resistência do ar, qual aceleração atua na queda livre?','A aceleração da gravidade, dirigida para baixo, aproximadamente 9,8 m/s² perto da superfície terrestre.'],
+    ['História','grecia|roma|antiguidade','Quem participava da democracia ateniense clássica?','Cidadãos homens livres de Atenas. Mulheres, pessoas escravizadas e estrangeiros eram excluídos da cidadania política.'],
+    ['História','grecia|roma|antiguidade','O que era uma república na Roma antiga?','Um sistema político sem rei, com magistrados e instituições como o Senado.'],
+    ['História','feudalismo|idade media','O que era a servidão em muitos feudos europeus?','Uma relação de dependência em que camponeses deviam trabalho ou tributos aos senhores.'],
+    ['História','expansao maritima|mercantilismo','Como o mercantilismo se relacionou à expansão marítima?','Monarquias europeias buscaram rotas, metais e mercados, fortalecendo o comércio colonial e monopólios.'],
+    ['História','brasil pre-colonial|colonizacao|capitanias','Qual era o objetivo das capitanias hereditárias?','Delegar a donatários a administração e a ocupação de parcelas do território colonial.'],
+    ['Química','materia|substancias|misturas|separacao','Como separar areia de água?','Por filtração. O filtro retém partículas sólidas e permite a passagem da água.'],
+    ['Química','materia|substancias|misturas|separacao','Água com sal dissolvido é uma mistura de quantas fases?','Uma fase, se todo o sal estiver dissolvido. É uma mistura homogênea.'],
+    ['Química','modelos atomicos|estrutura do atomo','Qual é a carga do próton?','Positiva. O nêutron é neutro e o elétron tem carga negativa.'],
+    ['Química','tabela periodica|propriedades periodicas','Como varia o raio atômico ao longo de um período, em geral?','Diminui da esquerda para a direita, devido ao aumento da carga nuclear efetiva.'],
+    ['Química','ligacoes quimicas','O que caracteriza uma ligação iônica?','A atração eletrostática entre íons de cargas opostas.'],
+    ['Geografia','cartografia|escalas|fusos horarios|projecoes','Em uma escala 1:100.000, quanto representa 1 cm no mapa?','1 km no terreno. Cem mil centímetros equivalem a mil metros.'],
+    ['Geografia','cartografia|escalas|fusos horarios|projecoes','Quantos graus de longitude correspondem a uma hora de rotação terrestre?','15° no modelo ideal de fusos. A Terra gira aproximadamente 360° em 24 horas.'],
+    ['Geografia','estrutura geologica|relevo','O que é erosão?','É a remoção e o transporte de materiais da superfície por agentes como água e vento.'],
+    ['Geografia','solos|degradacao','Como a cobertura vegetal ajuda a proteger o solo?','As raízes fixam partículas e a vegetação reduz o impacto direto da chuva.'],
+    ['Biologia','bioquimica|agua|sais|carboidratos|lipidios','Qual é uma função dos carboidratos?','Fornecer energia às células. Alguns carboidratos também exercem função estrutural.'],
+    ['Biologia','bioquimica|agua|sais|carboidratos|lipidios','Por que a água é importante para as células?','Ela atua como solvente e participa de reações e do transporte de substâncias.'],
+    ['Biologia','proteinas|enzimas','O que fazem as enzimas?','Aceleram reações químicas ao reduzir a energia de ativação.'],
+    ['Biologia','acidos nucleicos|dna|rna','Qual é a função geral do DNA?','Armazenar informação genética. Diferentes tipos de RNA participam da expressão dessa informação.'],
+    ['Biologia','citologia|membrana|transportes','O que é difusão simples?','Passagem de partículas a favor do gradiente de concentração, sem gasto direto de ATP.'],
+    ['Filosofia','pre-socraticos|surgimento da filosofia','O que investigavam muitos pré-socráticos?','A origem e os princípios da natureza, buscando explicações racionais para o cosmos.'],
+    ['Filosofia','pre-socraticos|surgimento da filosofia','O que significa investigar a arché?','Buscar o princípio originário ou fundamental de todas as coisas, tema de muitos pré-socráticos.'],
+    ['Filosofia','socrates|platao|aristoteles','Como Sócrates investigava uma definição?','Por meio de perguntas e exame crítico das respostas, método associado à maiêutica.'],
+    ['Sociologia','auguste comte|comte|durkheim|surgimento da sociologia','O que é um fato social para Durkheim?','Uma maneira coletiva de agir, pensar ou sentir, externa ao indivíduo e capaz de exercer coerção.'],
+    ['Sociologia','auguste comte|comte|durkheim|surgimento da sociologia','Qual abordagem é associada a Auguste Comte?','O positivismo, que propõe estudar a sociedade buscando regularidades por métodos científicos.'],
+    ['Sociologia','weber|marx','Qual é uma diferença entre Weber e Marx?','Weber analisa o sentido da ação social. Marx destaca as relações de produção e os conflitos de classe.'],
+    ['Literatura','generos literarios|trovadorismo|humanismo','O que são cantigas de amigo?','Poemas do Trovadorismo com eu lírico feminino, geralmente voltados à saudade do amado.'],
+    ['Literatura','quinhentismo|barroco','Uma característica frequente do Barroco é qual?','O contraste entre ideias, como corpo e espírito, expresso por antíteses.'],
+    ['Inglês','estrategias de leitura|interpretacao|cognatos','O que é skimming?','Leitura rápida para identificar a ideia geral de um texto.'],
+    ['Artes','perspectiva|elementos visuais|arte','Como a perspectiva cria profundidade?','Organiza tamanhos e posições aparentes dos elementos para sugerir distância.'],
+    ['Redação','estrutura|dissertativo|competencia','Quais são as partes usuais da redação dissertativo-argumentativa?','Introdução com tese, desenvolvimento dos argumentos e conclusão com proposta de intervenção no modelo ENEM.']
+  ];
+
+  let study=null;
+  function cleanStudy(s){return normalizeWeek(s).replace(/[^a-z0-9]+/g,' ').trim();}
+  function studyMaterials(t){
+    const text=cleanStudy(t.topic),words=new Set(wordsWeek(t.topic));
+    const curated=lessonCards.filter(c=>c[0]===t.subject&&c[1].split('|').some(k=>(' '+text+' ').includes(' '+cleanStudy(k)+' ')))
+      .map(c=>({q:c[2],a:c[3]}));
+    const ready=(weekly.cards||[]).filter(c=>c.sub===t.subject&&wordsWeek(c.topic+' '+c.subtopic).some(w=>words.has(w)))
+      .map(c=>({q:c.q,a:c.a,exp:c.exp}));
+    const related=questionsBank.filter(q=>discipline(q)===t.subject&&wordsWeek(q.topic).some(w=>words.has(w)));
+    const bank=related.map(q=>({q:q.question,a:q.options[q.correctIndex],exp:q.explanation,original:q}));
+    const own=playerProfile.weekCards?.[t.key]||[];
+    const all=[...curated,...ready,...bank,...own];
+    return Array.from(new Map(all.filter(c=>c.q&&c.a).map(c=>[cleanStudy(c.q),c])).values());
+  }
+  function openStudy(t){
+    study={topic:t,cards:studyMaterials(t),index:0,revealed:false,remembered:new Set(),editing:false};
+    tab='study';render();
+  }
+  function studyView(){
+    if(!study)return weeklyView();
+    const {topic:t,cards,index,revealed,remembered,editing}=study,c=cards[index];
+    return '<div class="sg-card sg-card-pad"><div class="sg-kicker">Estudo guiado · '+esc(t.subject)+'</div><h2>'+esc(t.topic)+'</h2>'+
+      '<p class="sg-muted">Leia a pergunta, tente responder e revele a explicação. Depois pratique nos jogos.</p>'+
+      '<div class="sg-week-nav"><button data-sg-study-back>← Mapa semanal</button><button data-sg-study-add>'+(editing?'Fechar formulário':'Adicionar cartão')+'</button></div>'+
+      (editing?'<form id="sgStudyForm" class="sg-study-form"><label>Pergunta<textarea name="q" required maxlength="500"></textarea></label><label>Resposta ou explicação<textarea name="a" required maxlength="1200"></textarea></label><button type="submit">Salvar cartão</button></form>':'')+
+      (c?'<div class="sg-study-card"><div class="sg-kicker">Cartão '+(index+1)+' de '+cards.length+'</div><h3>'+esc(c.q)+'</h3>'+
+      (revealed?'<p>'+esc(c.a)+'</p>'+(c.exp?'<p>'+esc(c.exp)+'</p>':'')+'<div class="sg-week-nav"><button data-sg-remember="no">Revisar depois</button><button data-sg-remember="yes">Consegui lembrar</button></div>':
+      '<button class="sg-primary" data-sg-reveal>Revelar resposta</button>')+'</div>'+
+      '<div class="sg-week-nav"><button data-sg-card-step="-1" '+(index===0?'disabled':'')+'>← Cartão</button><button data-sg-card-step="1" '+(index===cards.length-1?'disabled':'')+'>Próximo →</button></div>':
+      '<p>Este assunto ainda não tem cartões correspondentes no banco. Adicione uma pergunta e resposta das suas anotações para praticar aqui.</p>')+
+      '<div class="sg-study-card"><h3>Praticar nos jogos</h3><p class="sg-muted">'+remembered.size+' cartão(ões) lembrado(s) nesta sessão.</p>'+
+      '<div class="sg-mode-grid">'+[['tower','Torre dos Degraus'],['traps','Caça às Pegadinhas'],['bench','Bancada de Conceitos'],['route','Expedição por Biomas']].map(([id,n])=>
+      '<button data-sg-study-game="'+id+'" '+(!cards.length||(id==='bench'&&cards.length<2)?'disabled':'')+'>'+n+'</button>').join('')+'</div>'+
+      '<button class="sg-primary" data-sg-study-finish '+(!remembered.size?'disabled':'')+'>Concluir estudo no cronograma</button>'+
+      (completeStudy(t)?'<p class="sg-muted">Estudo já registrado no cronograma.</p>':'')+'</div></div>';
+  }
+  function completeStudy(t){return t.keys.every(k=>!!weekly.done[k]);}
+  function studyPool(){
+    const t=study.topic,cards=study.cards;
+    return cards.map((c,i)=>{
+      if(c.original)return {...c.original,concept:c.a,situation:c.q};
+      const others=cards.filter(x=>x.a!==c.a).map(x=>x.a);
+      const fallback=['Não há informação suficiente para determinar a resposta.','A resposta depende apenas de uma escolha aleatória.'];
+      const options=shuffleArray([c.a,...Array.from(new Set([...others,...fallback])).slice(0,2)]);
+      const wrong=options.find(a=>a!==c.a);
+      return {id:'estudo-'+i+'-'+t.key,area:t.area,topic:t.topic,situation:'Estudo guiado · '+t.subject,
+        question:c.q,options,correctIndex:options.indexOf(c.a),concept:c.a,
+        trapStatement:'Pergunta: '+c.q+' Resposta proposta: '+(i%2?wrong:c.a),isTrap:!!(i%2),
+        explanation:c.exp||c.a};
+    });
+  }
+  function handleStudy(el){
+    if(el.hasAttribute('data-sg-study-open')){const t=weekTopics().find(t=>t.key===selected);if(t)openStudy(t);return true;}
+    if(!study)return false;
+    if(el.hasAttribute('data-sg-study-back')){study=null;window.ssStudyPool=null;tab='week';render();return true;}
+    if(el.hasAttribute('data-sg-study-add')){study.editing=!study.editing;render();return true;}
+    if(el.hasAttribute('data-sg-reveal')){study.revealed=true;render();return true;}
+    if(el.dataset.sgCardStep!==undefined){study.index=Math.max(0,Math.min(study.cards.length-1,study.index+Number(el.dataset.sgCardStep)));study.revealed=false;render();return true;}
+    if(el.dataset.sgRemember){if(el.dataset.sgRemember==='yes')study.remembered.add(study.index);else study.remembered.delete(study.index);
+      study.index=Math.min(study.cards.length-1,study.index+1);study.revealed=false;render();return true;}
+    if(el.dataset.sgStudyGame){window.ssStudyPool=studyPool();if(!window.ssStudyPool.length)return true;
+      window.ssSelectTopic(null);gameState.selectedArea=study.topic.area;gameState.selectedMode=el.dataset.sgStudyGame;
+      launchSelectedMode();return true;}
+    if(el.hasAttribute('data-sg-study-finish')&&study.remembered.size){
+      const t=study.topic;t.keys.forEach(k=>weekly.done[k]=true);
+      if(parent!==window)parent.postMessage({type:'ss-week-complete',keys:t.keys,done:true},'*');
+      study=null;window.ssStudyPool=null;tab='week';render();return true;
+    }
+    return false;
+  }
+  hub.addEventListener('submit',e=>{
+    if(e.target.id!=='sgStudyForm'||!study)return;
+    e.preventDefault();const f=new FormData(e.target),q=String(f.get('q')).trim(),a=String(f.get('a')).trim();
+    if(!q||!a)return;
+    if(!playerProfile.weekCards)playerProfile.weekCards={};
+    const list=playerProfile.weekCards[study.topic.key]||[];
+    playerProfile.weekCards[study.topic.key]=list.concat({q,a});saveProfile();
+    study.cards.push({q,a});study.index=study.cards.length-1;study.editing=false;study.revealed=false;render();
+  });
+
+  const normalStudyPick=pickQuestionSet;pickQuestionSet=function(n){return window.ssStudyPool?.length?shuffleArray(window.ssStudyPool).slice(0,n):normalStudyPick(n);};
   function profileView(){
     const l=loadout(),items=slots[slot];
     return '<div class="sg-profile-grid"><div class="sg-card sg-card-pad"><div class="sg-portrait">'+window.ssCharacter(playerProfile.avatar||'fox',Object.values(l),'ssPortrait')+'</div>'+
@@ -3382,7 +3537,7 @@ button:not(:disabled):active{transform:scale(.97)}
     hub.innerHTML='<div class="sg-head"><div><div class="sg-kicker">Revisão ativa</div><h1>Jornada ENEM</h1><p class="sg-muted">Explore a trilha, pratique e personalize seu personagem.</p></div></div>'+
       '<div class="sg-tabs" role="tablist">'+[['week','Mapa semanal'],['map','Banco geral'],['profile','Perfil e acessórios'],['modes','Modos de jogo']].map(([id,n])=>'<button role="tab" data-sg-tab="'+id+'" aria-selected="'+(tab===id)+'">'+n+'</button>').join('')+'</div>'+
       (tab==='quiz'?quizView():((tab==='week'||tab==='map'||tab==='modes')?'<div class="sg-area"><label for="sgArea">Área de estudo</label><select id="sgArea">'+areas.map(a=>'<option value="'+a+'" '+(area===a?'selected':'')+'>'+esc(a==='Todas'?'Todas as áreas':a==='Natureza'?'Ciências da Natureza':a==='Humanas'?'Ciências Humanas':a)+'</option>').join('')+'</select><label for="sgSubject">Disciplina</label><select id="sgSubject"><option value="">Todas as disciplinas</option>'+subjects().map(s=>'<option value="'+esc(s)+'" '+(subject===s?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></div>':'')+
-      (tab==='week'?weeklyView():tab==='map'?mapView():tab==='profile'?profileView():modesView()));
+      (tab==='study'?studyView():tab==='week'?weeklyView():tab==='map'?mapView():tab==='profile'?profileView():modesView()));
   }
   function start(topic){
     if(!topic&&mode==='sim'){startQuiz();return;}
@@ -3399,9 +3554,9 @@ button:not(:disabled):active{transform:scale(.97)}
     saveProfile();selected='';render();
   });
   hub.addEventListener('click',e=>{
-    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start],[data-sg-answer],[data-sg-quiz-next],[data-sg-quiz-exit],[data-sg-week-step],[data-sg-week-now],[data-sg-week-node],[data-sg-week-done],[data-sg-related]');
+    const el=e.target.closest('[data-sg-tab],[data-sg-node],[data-node],[data-sg-slot],[data-sg-item],[data-sg-hero],[data-sg-mode],[data-sg-practice],[data-sg-start],[data-sg-answer],[data-sg-quiz-next],[data-sg-quiz-exit],[data-sg-week-step],[data-sg-week-now],[data-sg-week-node],[data-sg-week-done],[data-sg-related],[data-sg-study-open],[data-sg-study-back],[data-sg-study-add],[data-sg-reveal],[data-sg-card-step],[data-sg-remember],[data-sg-study-game],[data-sg-study-finish]');
     if(!el)return;
-    if(handleWeekly(el))return;
+    if(handleStudy(el)||handleWeekly(el))return;
     if(el.hasAttribute('data-sg-answer')&&quiz&&quiz.choice===null){
       quiz.choice=Number(el.dataset.sgAnswer);
       const q=quiz.items[quiz.index];
@@ -3416,7 +3571,7 @@ button:not(:disabled):active{transform:scale(.97)}
     }
     if(el.hasAttribute('data-sg-quiz-next')&&quiz){quiz.index++;quiz.choice=null;render();return;}
     if(el.hasAttribute('data-sg-quiz-exit')){quiz=null;tab='modes';render();return;}
-    if(el.dataset.sgTab){tab=el.dataset.sgTab;if(tab!=='week'){if(area==='Redação')area='Todas';if(subject&&!questionsBank.some(q=>discipline(q)===subject&&(area==='Todas'||q.area===area)))subject='';window.ssStudySubject=subject;}render();return;}
+    if(el.dataset.sgTab){study=null;window.ssStudyPool=null;tab=el.dataset.sgTab;if(tab!=='week'){if(area==='Redação')area='Todas';if(subject&&!questionsBank.some(q=>discipline(q)===subject&&(area==='Todas'||q.area===area)))subject='';window.ssStudySubject=subject;}render();return;}
     if(el.dataset.sgNode!==undefined||el.dataset.node!==undefined){selected=topics()[Number(el.dataset.sgNode??el.dataset.node)]?.key||'';render();return;}
     if(el.dataset.sgSlot){slot=el.dataset.sgSlot;render();return;}
     if(el.dataset.sgItem){loadout()[slot]=el.dataset.sgItem;saveProfile();render();return;}
@@ -3441,7 +3596,7 @@ button:not(:disabled):active{transform:scale(.97)}
   });
   document.body.dataset.ssTheme=new URLSearchParams(location.search).get('tema')==='dark'?'dark':'light';
   render();
-  document.getElementById('backToHubBtn').addEventListener('click',()=>{tab='week';render();});
+  document.getElementById('backToHubBtn').addEventListener('click',()=>{window.ssStudyPool=null;tab=study?'study':'week';render();});
   if(parent!==window){
     const shell=document.querySelector('.shell-wrap');
     const report=()=>parent.postMessage({type:'ss-game-height',height:Math.ceil(shell.getBoundingClientRect().height+12)},'*');
