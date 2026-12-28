@@ -950,12 +950,12 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
     session=null;const pool=filtered(),done=bank.filter(q=>stats()[q.id]),right=done.filter(q=>stats()[q.id].last);
     section.innerHTML='<div class="eyebrow">Treino de Matemática</div><h3>Banco de questões</h3>'+
       '<p class="muted">Exercícios originais por assunto, com níveis de treino e resolução comentada.</p>'+
-      '<div class="math-summary"><span><b>'+bank.length+'</b> questões</span><span><b>'+done.length+'</b> respondidas</span><span><b>'+(done.length?Math.round(right.length/done.length*100):0)+'%</b> no último resultado</span></div>'+
+      '<div class="math-summary"><span><b>'+done.length+'</b> respondidas</span><span><b>'+(done.length?Math.round(right.length/done.length*100):0)+'%</b> no último resultado</span></div>'+
       '<div class="math-filters"><label>Assunto<select id="mathTopic"><option value="">Todos os assuntos</option>'+topics.map(t=>'<option '+(topic===t?'selected':'')+'>'+escMath(t)+'</option>').join('')+'</select></label>'+
       '<label>Dificuldade<select id="mathLevel"><option value="">Todos os níveis</option>'+['Fácil','Média','Difícil'].map(l=>'<option '+(level===l?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
       '<label>Quantidade<select id="mathCount"><option value="10">10 questões</option><option value="20">20 questões</option><option value="50">50 questões</option><option value="all">Todas</option></select></label></div>'+
       '<label class="math-check"><input id="mathMissed" type="checkbox" '+(onlyMissed?'checked':'')+'> Revisar apenas questões erradas</label>'+
-      '<div class="row"><span class="pill">'+pool.length+' disponíveis</span><button data-math-start '+(!pool.length?'disabled':'')+'>Iniciar treino →</button></div>'+
+      '<div class="row"><button data-math-start '+(!pool.length?'disabled':'')+'>Iniciar treino →</button></div>'+
       '';
   }
   function question(){
@@ -999,6 +999,55 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
     }
   });
   setup();
+})();
+</script>
+<script>
+(()=>{
+ const links={"2009":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2009/dia2_caderno5_amarelo.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2009/gabarito_dia2.pdf"},"2011":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2011/dia2_caderno5_amarelo.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2011/05_AMARELO_GABARITO.pdf"},"2012":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2012/dia2_caderno5_amarelo.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2012/dia2_amarelo.pdf"},"2013":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2013/dia2_caderno5_amarelo.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2013/dia2_amarelo.pdf"},"2014":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2014/2014_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2014/CADERNO_5_AMARELO_DOMINGO.pdf"},"2015":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2015/2015_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2015/CADERNO_5_AMARELO_DOMINGO.pdf"},"2016":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2016/2016_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2016/GAB_ENEM_2016_DIA_2_05_AMARELO.pdf"},"2017":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2017/2017_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2017/cad_5_gabarito_amarelo_12112017.pdf"},"2018":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2018/2DIA_05_AMARELO_BAIXA.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2018/GAB_ENEM_2018_DIA_2_AMARELO.pdf"},"2019":{"prova":"https://download.inep.gov.br/educacao_basica/enem/provas/2019/2019_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/educacao_basica/enem/gabaritos/2019/gabarito_2_dia_caderno_5_amarelo_aplicacao_regular.pdf"},"2020":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2020_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2020_GB_impresso_D2_CD5.pdf"},"2021":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2021_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2021_GB_impresso_D2_CD5.pdf"},"2022":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2022_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2022_GB_impresso_D2_CD5.pdf"},"2023":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2023_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2023_GB_impresso_D2_CD5.pdf"},"2024":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2024_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2024_GB_impresso_D2_CD5.pdf"},"2025":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2025_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2025_GB_impresso_D2_CD5.pdf"},"2026":{"prova":"https://download.inep.gov.br/enem/provas_e_gabaritos/2026_PV_impresso_D2_CD5.pdf","gabarito":"https://download.inep.gov.br/enem/provas_e_gabaritos/2026_GB_impresso_D2_CD5.pdf"}};
+ const keys={"2009":["D","E","C","A","D","C","E","D","D","C","C","D","A","E","D","A","D","E","D","D","D","B","A","E","D","D","A","B","E","B","A","D","E","D","B","C","C","E","B","B","C","E","C","B","B"],"2011":["B","A","E","E","E","C","C","E","E","E","B","C","B","E","C","E","B","A","D","C","B","D","B","E","A","D","C","D","B","D","C","C","C","B","A","D","C","A","E","C","C","C","C","D","D"],"2012":["A","D","E","D","E","A","B","E","E","E","C","C","C","B","D","E","D","A","C","B","D","C","A","B","A","D","E","B","D","A","E","E","D","B","D","D","E","C","D","B","C","B","E","D","B"],"2013":["E","D","B","C","A","A","E","C","A","A","B","B","B","D","C","E","C","D","D","A","E","B","A","C","E","B","E","C","B","D","A","D","E","D","C","D","C","B","C","B","A","D","C","D","E"],"2014":["D","D","C","D","E","E","C","B","B","E","D","B","B","D","A","B","B","C","C","B","C","C","E","D","E","A","E","C","A","E","A","D","D","C","D","A","A","B","A","B","D","C","E","C","A"],"2015":["D","B","B","B","A","D","C","A","D","A","E","A","E","D","C","A","D","C","B","E","C","A","A","E","D","A","C","C","C","E","B","D","E","C","A","B","D","B","E","E","D","E","B","C","C"],"2016":["C","B","A","A","C","C","E","A","B","D","D","C","D","B","D","D","C","E","A","E","C","A","D","B","E","C","E","B","A","C","B","D","A","B","D","B","E","B","C","D","A","D","C","E","E"],"2017":["C","C","E","C","E","E","C","D","A","D","B","B","D","B","B","D","B","A","E","B","D","D","A","B","E","C","B","D","C","C","D","E","D","B","B","A","C","A","E","A","D","A","E","A","C"],"2018":["A","D","A","E","D","A","B","B","C","A","A","D","B","E","Anulado","E","B","B","D","E","E","A","D","C","C","C","C","D","A","C","E","D","D","A","B","C","B","C","A","A","E","B","B","D","D"],"2019":["B","E","D","E","E","E","A","A","D","B","E","B","A","C","A","B","C","D","B","A","B","E","C","E","C","A","C","A","D","C","B","D","C","C","E","D","C","D","A","B","E","C","D","D","D"],"2020":["A","E","B","C","C","Anulado","C","C","C","A","C","C","D","A","B","C","C","A","B","C","A","B","C","B","A","E","C","E","D","B","B","D","B","E","E","E","D","B","B","A","C","C","D","A","C"],"2021":["D","D","C","A","B","D","C","C","A","E","D","C","E","B","B","D","B","D","A","E","E","B","A","D","C","A","E","C","D","B","C","C","C","C","D","D","C","E","E","B","A","B","Anulado","E","E"],"2022":["D","B","A","A","A","C","E","B","E","D","A","E","C","C","B","E","C","D","E","E","C","B","D","C","A","B","E","C","B","E","A","B","D","D","C","C","D","B","D","Anulado","C","B","A","A","C"],"2023":["D","C","E","C","A","C","C","B","D","E","C","B","E","E","A","B","E","A","B","D","D","A","A","D","D","A","B","B","B","C","C","B","C","C","D","D","A","E","B","D","A","Anulado","E","E","B"],"2024":["C","E","C","E","B","E","D","A","D","C","A","A","D","E","C","D","B","B","C","E","B","D","C","C","C","A","C","A","B","B","A","B","B","A","D","D","D","C","E","A","D","B","B","C","E"],"2025":["C","E","C","C","A","D","D","B","E","B","C","A","C","E","C","B","D","D","D","B","A","D","E","E","A","B","B","E","C","C","D","A","B","E","A","D","D","E","B","E","A","A","Anulado","C","C"],"2026":["B","E","D","A","B","A","A","B","C","D","E","C","A","E","E","C","D","Anulado","C","A","C","C","D","C","D","D","B","D","C","E","D","A","E","E","B","B","B","B","B","E","D","D","A","A","C"]};
+ const archive="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos/";
+ const bank=document.querySelector(".math-bank");if(!bank)return;
+ const box=document.createElement("section");box.className="card";bank.before(box);
+ const years=Array.from({length:29},(_,i)=>2026-i);
+ let year=2026,selected="",checked=null;
+ const results=()=>S.realMathAnswers||(S.realMathAnswers={});
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const answers=()=>Object.values(results());
+ const summary=()=>{let a=answers(),last=a.filter(x=>x.ok!==null);return 'Respondidas: '+a.length+' · Acertos no último resultado: '+(last.length?Math.round(last.filter(x=>x.ok).length/last.length*100)+'%':'—')};
+ function render(){
+ const l=links[year], official=archive+year, has=!!keys[year], old=year<2009;
+ box.innerHTML='<div class="eyebrow">Provas oficiais</div><h3>Matemática · ENEM real</h3><p>Consulte a prova e o gabarito do Inep e registre suas respostas.</p>'+
+ '<p class="pill">'+summary()+'</p><div class="math-filters"><label>Ano<select id="realYear">'+years.map(y=>'<option '+(y===year?'selected':'')+'>'+y+'</option>').join('')+'</select></label></div>'+
+ '<div class="row">'+(l?'<a class="btn" target="_blank" rel="noopener" href="'+l.prova+'">Abrir prova oficial</a> <a class="btn" target="_blank" rel="noopener" href="'+l.gabarito+'">Abrir gabarito</a> ':'')+
+ '<a target="_blank" rel="noopener" href="'+official+'">Página do Inep</a></div>'+
+ '<p class="muted">'+(old?'Edições antigas têm organização diferente. Confira a numeração no caderno oficial.':'Caderno amarelo, segundo dia, aplicação regular. Confira a versão antes de responder.')+'</p>'+
+ '<div class="math-filters"><label>Número da questão<input id="realNumber" type="number" min="'+(old?1:136)+'" max="'+(old?63:180)+'" value="'+(old?1:136)+'"></label>'+
+ '<label>Sua resposta<select id="realAnswer"><option value="">Selecione</option>'+['A','B','C','D','E'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>'+
+ (!has?'<label>Resposta no gabarito oficial<select id="realKey"><option value="">Confira no Inep</option>'+['A','B','C','D','E','Anulado'].map(x=>'<option>'+x+'</option>').join('')+'</select></label>':'')+'</div>'+
+ '<button id="realCheck">Conferir e registrar</button><p id="realFeedback" role="status"></p>'+
+ (!has?'<p class="muted">Correção manual com a letra consultada no gabarito oficial.</p>':'<p class="muted">Questões anuladas não entram na porcentagem de acertos.</p>');
+ }
+ box.addEventListener("change",e=>{if(e.target.id==="realYear"){year=Number(e.target.value);render()}});
+ box.addEventListener("click",e=>{
+ if(e.target.id!=="realCheck")return;
+ const n=Number(box.querySelector("#realNumber").value), a=box.querySelector("#realAnswer").value;
+ const min=year<2009?1:136,max=year<2009?63:180;
+ const msg=box.querySelector("#realFeedback");
+ if(!Number.isInteger(n)||n<min||n>max||!a){msg.textContent="Informe uma questão válida e sua resposta.";return;}
+ const key=keys[year]?keys[year][n-136]:box.querySelector("#realKey").value;
+ if(!key){msg.textContent="Confira o gabarito oficial antes de registrar.";return;}
+ const id=year+"-"+n, ok=key==="Anulado"?null:a===key;
+ results()[id]={answer:a,key,ok,date:new Date().toISOString()};
+ const tag="ENEM real "+id;
+ S.qlog=S.qlog.filter(x=>x.src!==tag);
+ if(ok!==null){
+ S.qlog.unshift({id:Date.now()+Math.random(),mat:"Matemática",topic:"ENEM "+year,src:tag,tot:1,ok:ok?1:0,date:new Date().toLocaleDateString("pt-BR")});
+ }
+ save();renderQuest();
+ box.querySelector(".pill").textContent=summary();
+ msg.textContent=ok===null?"Questão anulada. Registro excluído do cálculo.":(ok?"Correta! ":"Incorreta. ")+"Gabarito: "+key+".";
+ });
+ render();
 })();
 </script>
 </body>
