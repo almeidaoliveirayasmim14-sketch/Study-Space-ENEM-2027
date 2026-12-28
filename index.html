@@ -938,13 +938,13 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
   if(!root||!bank.length)return;
   const section=document.createElement('section');section.className='card math-bank';
   root.querySelector('.head').after(section);
-  const topics=[...new Set(bank.map(q=>q.topic.replace('Matemática • ','')))];
-  let topic='',level='',group='',onlyMissed=false,queue=[],index=0,answer=null,session=null;
-  const baseTopics=['Unidade de medida','Razão e proporção','Escala','Porcentagem','Matemática financeira','MMC e MDC','Leitura de gráficos e tabelas','Lógica e sequências','Conjuntos','Equações e sistemas'];
-  const historyGroups=[['Matemática básica','base',19.2],['Geometria espacial','Geometria espacial',5],['Geometria plana','Geometria plana',4.3],['Estatística','Estatística',3.3],['Probabilidade','Probabilidade',2.5],['Trigonometria','Trigonometria',2.1],['Análise combinatória','Análise combinatória',1.8]];
+  // Médias de questões por prova, 2021–2026. Classificação independente: MAT com JOÃO.
+  const topicPriority={"Razão e proporção":6.17,"Geometria espacial":5.17,"Estatística":5.33,"Geometria plana":3.17,"Porcentagem":3.67,"Probabilidade":2.5,"Equações e sistemas":2.33,"Análise combinatória":1.67,"PA e PG":1.83,"Trigonometria":1.33,"Função afim":1.33};
+  const topics=[...new Set(bank.map(q=>q.topic.replace('Matemática • ','')))].sort((a,b)=>(topicPriority[b]??-1)-(topicPriority[a]??-1));
+  let topic='',level='',onlyMissed=false,queue=[],index=0,answer=null,session=null;
   const escMath=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stats=()=>S.mathBankStats||(S.mathBankStats={});
-  const filtered=()=>bank.filter(q=>(!topic||q.topic==='Matemática • '+topic)&&(!group||group==='base'&&baseTopics.includes(q.topic.replace('Matemática • ',''))||q.topic==='Matemática • '+group)&&(!level||q.level===level)&&(!onlyMissed||(stats()[q.id]?.last===false)));
+  const filtered=()=>bank.filter(q=>(!topic||q.topic==='Matemática • '+topic)&&(!level||q.level===level)&&(!onlyMissed||(stats()[q.id]?.last===false)));
   const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   function setup(){
     session=null;const pool=filtered(),done=bank.filter(q=>stats()[q.id]),right=done.filter(q=>stats()[q.id].last);
@@ -956,10 +956,7 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
       '<label>Quantidade<select id="mathCount"><option value="10">10 questões</option><option value="20">20 questões</option><option value="50">50 questões</option><option value="all">Todas</option></select></label></div>'+
       '<label class="math-check"><input id="mathMissed" type="checkbox" '+(onlyMissed?'checked':'')+'> Revisar apenas questões erradas</label>'+
       '<div class="row"><span class="pill">'+pool.length+' disponíveis</span><button data-math-start '+(!pool.length?'disabled':'')+'>Iniciar treino →</button></div>'+
-      '<details class="math-guide"><summary>Recorrência histórica por conteúdo</summary><p>Médias por ano no recorte 2011–2021 apresentado no segundo material enviado. Use como referência de planejamento. Os níveis deste banco são estimativas de treino.</p>'+
-      historyGroups.map(([label,id,avg])=>'<div class="math-history"><button class="ghost" data-math-group="'+id+'">'+label+' · '+String(avg).replace('.',',')+'</button></div>').join('')+
-      (group?'<button class="ghost" data-math-group="">Limpar grupo selecionado</button>':'')+'</details>'+
-      (group?'<p class="muted">Grupo ativo · '+escMath(historyGroups.find(g=>g[1]===group)?.[0]||group)+'</p>':'');
+      '';
   }
   function question(){
     const q=queue[index];
@@ -976,7 +973,7 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
       '<button class="ghost" data-math-reset>Encerrar treino</button>';
   }
   section.addEventListener('change',e=>{
-    if(e.target.id==='mathTopic'){topic=e.target.value;group='';}
+    if(e.target.id==='mathTopic'){topic=e.target.value;}
     else if(e.target.id==='mathLevel')level=e.target.value;
     else if(e.target.id==='mathMissed')onlyMissed=e.target.checked;
     else return;
@@ -984,7 +981,6 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
   });
   section.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.mathGroup!==undefined){group=b.dataset.mathGroup;topic='';setup();return;}
     if(b.hasAttribute('data-math-start')){
       const count=section.querySelector('#mathCount').value;
       queue=shuffle(filtered()).slice(0,count==='all'?bank.length:Number(count));index=0;answer=null;session={right:0,total:0};question();return;
