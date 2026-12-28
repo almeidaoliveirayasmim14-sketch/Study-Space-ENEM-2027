@@ -436,6 +436,8 @@ if (S.dark) document.body.classList.add("dark");
 bind();
 fcFilter(false); renderRep(); renderCanais(); renderRed(); renderUnis(); clockDraw();
 renderAll(); show("home");
+let lastLocalDay=localDayNumber(new Date());
+setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){lastLocalDay=day;renderHome();renderWeek();} }, 30000);
 </script>
 </body>
 </html>
