@@ -666,6 +666,7 @@ body #playArenaView :is(.j-arena-head,.j-controls) :is(h2,small,span){color:var(
 #ssGameHub .sg-study-form label{display:grid;gap:5px;color:var(--read-ink)}
 #ssGameHub .sg-study-form textarea{background:var(--read-bg);color:var(--read-ink);border:1px solid var(--read-border);border-radius:10px;padding:10px;font:inherit}
 </style>
+<script src="matematica-banco.js"></script>
 </head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
@@ -1498,6 +1499,7 @@ body #playArenaView :is(.j-arena-head,.j-controls) :is(h2,small,span){color:var(
     }));
 
     let questionsBank = loadQuestions();
+    for(const q of (globalThis.SSMathBank||[]))if(!questionsBank.some(x=>x.id===q.id))questionsBank.push({...q,options:q.options.slice()});
     for(const q of DEFAULT_QUESTIONS) if(q.id.startsWith("jornada-extra-") && !questionsBank.some(x=>x.id===q.id)) questionsBank.push({...q,options:q.options.slice()});
     let playerProfile = loadProfile();
 
@@ -3429,7 +3431,7 @@ body #playArenaView :is(.j-arena-head,.j-controls) :is(h2,small,span){color:var(
     const bank=related.map(q=>({q:q.question,a:q.options[q.correctIndex],exp:q.explanation,original:q}));
     const own=playerProfile.weekCards?.[t.key]||[];
     const all=[...curated,...ready,...bank,...own];
-    return Array.from(new Map(all.filter(c=>c.q&&c.a).map(c=>[cleanStudy(c.q),c])).values());
+    return Array.from(new Map(all.filter(c=>c.q&&c.a).map(c=>[cleanStudy(c.q),c])).values()).slice(0,40);
   }
   function openStudy(t){
     study={topic:t,cards:studyMaterials(t),index:0,revealed:false,remembered:new Set(),editing:false};
