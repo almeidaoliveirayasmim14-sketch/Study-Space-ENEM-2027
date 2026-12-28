@@ -411,6 +411,7 @@ button:not(:disabled):active,a.btn:active{transform:scale(.95)}
  button,a.btn,select,.nav button,.tabs button,.card,.day,.fc,.games-feature{transition:none!important}
 }
 </style>
+<link rel="stylesheet" href="matematica-banco.css"><script src="matematica-banco.js"></script>
 </head>
 <body>
 <div class="app">
@@ -932,6 +933,78 @@ setInterval(()=>{ const day=localDayNumber(new Date()); if(day!==lastLocalDay){l
 })();
 </script>
 
+<script>(()=>{
+  const root=document.getElementById('v-quest'),bank=globalThis.SSMathBank||[];
+  if(!root||!bank.length)return;
+  const section=document.createElement('section');section.className='card math-bank';
+  root.querySelector('.head').after(section);
+  const topics=[...new Set(bank.map(q=>q.topic.replace('Matemática • ','')))];
+  let topic='',level='',group='',onlyMissed=false,queue=[],index=0,answer=null,session=null;
+  const baseTopics=['Unidade de medida','Razão e proporção','Escala','Porcentagem','Matemática financeira','MMC e MDC','Leitura de gráficos e tabelas','Lógica e sequências','Conjuntos','Equações e sistemas'];
+  const historyGroups=[['Matemática básica','base',19.2],['Geometria espacial','Geometria espacial',5],['Geometria plana','Geometria plana',4.3],['Estatística','Estatística',3.3],['Probabilidade','Probabilidade',2.5],['Trigonometria','Trigonometria',2.1],['Análise combinatória','Análise combinatória',1.8]];
+  const escMath=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stats=()=>S.mathBankStats||(S.mathBankStats={});
+  const filtered=()=>bank.filter(q=>(!topic||q.topic==='Matemática • '+topic)&&(!group||group==='base'&&baseTopics.includes(q.topic.replace('Matemática • ',''))||q.topic==='Matemática • '+group)&&(!level||q.level===level)&&(!onlyMissed||(stats()[q.id]?.last===false)));
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  function setup(){
+    session=null;const pool=filtered(),done=bank.filter(q=>stats()[q.id]),right=done.filter(q=>stats()[q.id].last);
+    section.innerHTML='<div class="eyebrow">Treino de Matemática</div><h3>Banco de questões</h3>'+
+      '<p class="muted">Exercícios originais por assunto, com níveis de treino e resolução comentada.</p>'+
+      '<div class="math-summary"><span><b>'+bank.length+'</b> questões</span><span><b>'+done.length+'</b> respondidas</span><span><b>'+(done.length?Math.round(right.length/done.length*100):0)+'%</b> no último resultado</span></div>'+
+      '<div class="math-filters"><label>Assunto<select id="mathTopic"><option value="">Todos os assuntos</option>'+topics.map(t=>'<option '+(topic===t?'selected':'')+'>'+escMath(t)+'</option>').join('')+'</select></label>'+
+      '<label>Dificuldade<select id="mathLevel"><option value="">Todos os níveis</option>'+['Fácil','Média','Difícil'].map(l=>'<option '+(level===l?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+      '<label>Quantidade<select id="mathCount"><option value="10">10 questões</option><option value="20">20 questões</option><option value="50">50 questões</option><option value="all">Todas</option></select></label></div>'+
+      '<label class="math-check"><input id="mathMissed" type="checkbox" '+(onlyMissed?'checked':'')+'> Revisar apenas questões erradas</label>'+
+      '<div class="row"><span class="pill">'+pool.length+' disponíveis</span><button data-math-start '+(!pool.length?'disabled':'')+'>Iniciar treino →</button></div>'+
+      '<details class="math-guide"><summary>Recorrência histórica por conteúdo</summary><p>Médias por ano no recorte 2011–2021 apresentado no segundo material enviado. Use como referência de planejamento. Os níveis deste banco são estimativas de treino.</p>'+
+      historyGroups.map(([label,id,avg])=>'<div class="math-history"><button class="ghost" data-math-group="'+id+'">'+label+' · '+String(avg).replace('.',',')+'</button></div>').join('')+
+      (group?'<button class="ghost" data-math-group="">Limpar grupo selecionado</button>':'')+'</details>'+
+      (group?'<p class="muted">Grupo ativo · '+escMath(historyGroups.find(g=>g[1]===group)?.[0]||group)+'</p>':'');
+  }
+  function question(){
+    const q=queue[index];
+    if(!q){
+      section.innerHTML='<div class="eyebrow">Treino concluído</div><h3>'+session.right+' de '+session.total+' acertos</h3><p>Os resultados foram registrados em Questões e no Caderno de erros.</p><button data-math-reset>Novo treino</button>';return;
+    }
+    section.innerHTML='<div class="row"><span class="pill">'+escMath(q.topic.replace('Matemática • ',''))+'</span><span class="pill">'+escMath(q.level)+' · '+(index+1)+'/'+queue.length+'</span></div><p class="muted small">'+escMath(q.source)+'</p>'+
+      '<div class="bar"><i style="width:'+((index+(answer!==null?1:0))/queue.length*100)+'%"></i></div>'+
+      '<h3 class="math-question">'+escMath(q.question)+'</h3><div class="math-options">'+q.options.map((o,i)=>{
+        const cls=answer===null?'':i===q.correctIndex?'right':i===answer?'wrong':'';
+        return '<button class="'+cls+'" data-math-answer="'+i+'" '+(answer!==null?'disabled':'')+'>'+String.fromCharCode(65+i)+'. '+escMath(o)+'</button>';
+      }).join('')+'</div>'+
+      (answer!==null?'<div class="math-explanation"><b>'+(answer===q.correctIndex?'Resposta correta':'Resposta incorreta')+'</b><p>'+escMath(q.explanation)+'</p></div><button data-math-next>Próxima →</button>':'')+
+      '<button class="ghost" data-math-reset>Encerrar treino</button>';
+  }
+  section.addEventListener('change',e=>{
+    if(e.target.id==='mathTopic'){topic=e.target.value;group='';}
+    else if(e.target.id==='mathLevel')level=e.target.value;
+    else if(e.target.id==='mathMissed')onlyMissed=e.target.checked;
+    else return;
+    setup();
+  });
+  section.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mathGroup!==undefined){group=b.dataset.mathGroup;topic='';setup();return;}
+    if(b.hasAttribute('data-math-start')){
+      const count=section.querySelector('#mathCount').value;
+      queue=shuffle(filtered()).slice(0,count==='all'?bank.length:Number(count));index=0;answer=null;session={right:0,total:0};question();return;
+    }
+    if(b.hasAttribute('data-math-reset')){setup();return;}
+    if(b.hasAttribute('data-math-next')){index++;answer=null;question();return;}
+    if(b.dataset.mathAnswer!==undefined&&answer===null){
+      const q=queue[index];if(!q)return;answer=Number(b.dataset.mathAnswer);
+      const ok=answer===q.correctIndex;session.total++;if(ok)session.right++;
+      stats()[q.id]={last:ok,attempts:(stats()[q.id]?.attempts||0)+1,date:new Date().toISOString()};
+      const date=new Date().toLocaleDateString('pt-BR'),name=q.topic.replace('Matemática • ','');
+      S.qlog.unshift({id:Date.now()+Math.random(),mat:'Matemática',topic:name,src:'Banco de treino · '+q.level,tot:1,ok:ok?1:0,date});
+      if(!ok)S.errs.unshift({id:Date.now()+Math.random(),mat:'Matemática',topic:name,why:'Treino de Matemática',
+        note:q.question+' Sua resposta: '+q.options[answer]+'. Gabarito: '+q.options[q.correctIndex]+'. '+q.explanation});
+      save();renderQuest();question();
+    }
+  });
+  setup();
+})();
+</script>
 </body>
 </html>
 
