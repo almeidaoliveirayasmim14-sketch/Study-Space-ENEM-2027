@@ -199,6 +199,43 @@ body.dark #nav button.active{background:#65495f;color:#fff0f9}
 *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 
+/* Cartões e timer */
+#v-home .card.s3{
+  box-shadow:0 1px 1px rgba(255,255,255,.85) inset,0 3px 5px rgba(68,45,58,.08),0 10px 22px rgba(68,45,58,.10);
+  border:1px solid rgba(255,255,255,.65);
+  transition:box-shadow .2s ease,transform .2s ease;
+}
+#v-home .card.s3:hover{transform:translateY(-2px);box-shadow:0 1px 1px rgba(255,255,255,.85) inset,0 6px 8px rgba(68,45,58,.09),0 14px 26px rgba(68,45,58,.13)}
+body.dark #v-home .card.s3{border-color:rgba(255,255,255,.12);box-shadow:0 1px 1px rgba(255,255,255,.09) inset,0 8px 20px rgba(0,0,0,.3)}
+.schedule-tabs{margin-bottom:16px}
+.timer-card{
+  background:linear-gradient(155deg,#fce5ef,#f6d2e5 65%,#ebd7f4);
+  border:1px solid #ecc4dc;color:#412d40;
+  box-shadow:0 1px 2px rgba(255,255,255,.9) inset,0 7px 14px rgba(140,76,114,.10),0 18px 35px rgba(140,76,114,.14);
+}
+.timer-dial{
+  --dial-progress:0deg;
+  width:clamp(185px,45%,260px);aspect-ratio:1;margin:22px auto;
+  border-radius:50%;padding:9px;display:grid;place-items:center;
+  background:conic-gradient(from -90deg,#b76e9a 0deg var(--dial-progress),#e8b8d1 var(--dial-progress) 360deg);
+  box-shadow:0 1px 2px rgba(255,255,255,.85) inset,0 6px 14px rgba(137,66,110,.19);
+}
+.timer-face{
+  width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#fff5fa,#f9dfec);border:1px solid rgba(255,255,255,.85);
+  box-shadow:0 2px 6px rgba(134,72,108,.13) inset;
+}
+.timer-clock{font-size:clamp(27px,4vw,43px);margin:0;letter-spacing:-.055em;line-height:1.15}
+.dial-caption{font-size:11px;letter-spacing:.8px;color:#80596f;margin-top:5px}
+.timer-card .eyebrow,.timer-card #timerStatus{color:#78566c}
+.timer-card input,.timer-card select{background:rgba(255,250,253,.72);color:#412d40;border-color:#e5bdd3}
+.timer-card #tStart{background:#87486e!important;color:white!important}
+.timer-card .ghost,.timer-card .soft{background:rgba(255,248,252,.7);border-color:#ddb1cb;color:#69465d}
+body.dark .timer-card{background:linear-gradient(145deg,#503748,#3b2e49);border-color:#65485e;color:#fff0f8}
+body.dark .timer-face{background:linear-gradient(145deg,#53394c,#3b2a3d);border-color:#79556c}
+body.dark .timer-card .eyebrow,body.dark .timer-card #timerStatus,body.dark .dial-caption{color:#e9c5dc}
+body.dark .timer-card input,body.dark .timer-card select{background:#392b3b;color:#fff0f8;border-color:#65485e}
+
 </style>
 </head>
 <body>
@@ -238,13 +275,14 @@ function parseTag(t){ const m = /\s*\[([A-ZÉÁÍÓÚÇ]+)\]\s*$/.exec(t); retur
 /* ---------- construção das telas ---------- */
 function navIcon(id){ const paths={"home":"<path d=\"m3 10 9-7 9 7v10h-6v-6H9v6H3z\"/>","cron":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"3\"/><path d=\"M7 3v4m10-4v4M3 10h18\"/>","chk":"<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"3\"/><path d=\"m8 12 3 3 5-6\"/>","quest":"<path d=\"M5 4h14v16H5zM8 8h8M8 12h8M8 16h5\"/>","flash":"<rect x=\"6\" y=\"7\" width=\"14\" height=\"13\" rx=\"2\"/><path d=\"M4 16V5a2 2 0 0 1 2-2h11\"/>","rep":"<path d=\"M3 5c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v14\"/>","canais":"<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m10 9 5 3-5 3z\"/>","red":"<path d=\"m4 16 12-12 4 4L8 20H4zM13 7l4 4\"/>","unis":"<path d=\"m2 9 10-6 10 6M4 10h16M6 10v8m6-8v8m6-8v8M3 21h18\"/>","timer":"<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 9v4l3 2M9 2h6M18 5l2 2\"/>"};return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[id]||"")+'</svg>'; }
 function build(){
-  $("nav").innerHTML = VIEWS.map(v => '<button data-view="'+v[0]+'"><i>'+navIcon(v[0])+'</i><span>'+v[2]+'</span></button>').join("");
+   $("nav").innerHTML = VIEWS.filter(v=>v[0]!=="chk").map(v => '<button data-view="'+v[0]+'"><i>'+navIcon(v[0])+'</i><span>'+v[2]+'</span></button>').join("");
   const V = {};
   V.home = "<div class=\"grid\"><section class=\"home-hero s12\"><div class=\"hero-copy\"><div class=\"hero-kicker\">✦ &nbsp; STUDY SPACE</div><h2>Seu espaço de estudos</h2><p>Organize seus conteúdos e acompanhe suas revisões no seu ritmo.</p><button data-go=\"cron\">Abrir cronograma <span aria-hidden=\"true\">→</span></button></div><svg class=\"hero-art\" viewBox=\"0 0 220 150\" aria-hidden=\"true\"><circle cx=\"119\" cy=\"75\" r=\"59\" fill=\"#f4ccdd\"/><path d=\"M43 119h128a8 8 0 0 1 0 16H43a8 8 0 0 1 0-16Z\" fill=\"#a7c8b9\" stroke=\"#507b6b\" stroke-width=\"2\"/><path d=\"M49 123h115v8H49Z\" fill=\"#fffaf2\"/><path d=\"M52 98h110a9 9 0 0 1 0 18H52a9 9 0 0 1 0-18Z\" fill=\"#c2b4ee\" stroke=\"#7564a9\" stroke-width=\"2\"/><path d=\"M59 102h96v10H59Z\" fill=\"#fffaf2\"/><path d=\"M45 77h113a9 9 0 0 1 0 18H45a9 9 0 0 1 0-18Z\" fill=\"#f1b376\" stroke=\"#ad7544\" stroke-width=\"2\"/><path d=\"M52 81h99v10H52Z\" fill=\"#fffaf2\"/><path d=\"m138 68 21-47 8 4-21 47-7 7Z\" fill=\"#e99dbb\" stroke=\"#975977\" stroke-width=\"2\"/><path d=\"m139 79 1-10 6 3Z\" fill=\"#75614b\"/><path d=\"m40 44 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z\" fill=\"#c17ca3\"/><path d=\"m181 70 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z\" fill=\"#a58ed7\"/></svg></section>" + '<div class="card s3 c-História"><div class="small">Horas estudadas</div><div class="big" id="stH">0h 00min</div></div><div class="card s3 c-Português"><div class="small">Blocos concluídos</div><div class="big" id="stD">0</div></div><div class="card s3 c-Física"><div class="small">Flashcards dominados</div><div class="big" id="stF">0</div></div><div class="card s3 c-Biologia"><div class="small">Erros registrados</div><div class="big" id="stE">0</div></div>'
    + '<div class="card s12" style="cursor:pointer" data-go="cron"><div class="row"><div><div class="eyebrow">Data de hoje · abrir cronograma</div><h3 id="homeWk" style="font-size:18px;margin:2px 0"></h3></div><span class="pill">Abrir cronograma →</span></div><div class="row" id="homeDays" style="margin-top:10px;flex-wrap:nowrap;gap:6px"></div></div>'
    + '<div class="card s12"><div class="row"><div><div class="eyebrow">Objetivo</div><h3 style="font-size:18px;margin:2px 0">Direito noturno em universidade pública</h3><div class="muted small">Cada bloco concluído aproxima você da aprovação no Sisu.</div></div><button class="ghost" data-go="unis">Ver notas de corte →</button></div></div></div>';
-  V.cron = '<div class="head"><div class="eyebrow">Planejamento de estudos</div><h2>Cronograma de Estudos</h2><div class="muted">Explore os conteúdos por mês e matéria.</div></div>'
-    + '<div class="weeknav"><button class="ghost" id="wkPrev">← Anterior</button><select id="wkSel" aria-label="Mês"></select><button class="ghost" id="wkNext">Próximo →</button><button class="soft" id="wkNow">Mês atual</button></div>'
+  V.cron = '<div class="head"><div class="eyebrow">Planejamento de estudos</div><h2>Cronograma de Estudos</h2><div class="muted">Acompanhe seus conteúdos por semana, mês ou disciplina.</div></div>'
+    + '<div class="tabs schedule-tabs" aria-label="Visão do cronograma"><button class="active" data-schedule-mode="week">Semanas</button><button data-schedule-mode="month">Mês</button><button data-schedule-mode="subject">Disciplina</button></div>'
+    + '<div class="weeknav" id="scheduleNav"><button class="ghost" id="wkPrev">← Anterior</button><select id="wkSel" aria-label="Período"></select><button class="ghost" id="wkNext">Próximo →</button><button class="soft" id="wkNow">Período atual</button></div>'
     + '<div class="toolbar"><select id="monthSubject" aria-label="Matéria"><option value="">Todas as matérias</option>'+MATERIAS.concat(["Inglês","Artes","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="monthSearch" placeholder="Buscar conteúdo..."></div>'
     + '<div id="wkBody"></div><div class="row small muted" style="margin-top:12px"><label for="startIn">Data de início do cronograma</label><input type="date" id="startIn" style="width:auto"></div>';
   V.chk = '<div class="head"><div class="eyebrow">Edital verticalizado</div><h2>Checklist de Conteúdos</h2><div class="muted small">Marque teoria, exercícios e revisão de cada tópico.</div></div><div class="row" style="margin-bottom:12px"><span class="pill" id="chkBadge">0% estudado</span></div><div class="toolbar"><select id="chkArea"><option value="">Todas as áreas</option>'+DATA.CHECKLIST_DATA.map(a=>'<option>'+esc(a.area)+'</option>').join("")+'</select><input id="chkQ" placeholder="Buscar tópico..."></div><div class="stack" id="chkBody"></div>';
@@ -263,7 +301,7 @@ function build(){
    + '<div class="panel" id="red-aulas"><div class="stack" id="aulasList"></div></div>'
    + '<div class="panel" id="red-reg"><div class="grid"><div class="card s4 c-Português"><div class="small">Redações feitas</div><div class="big" id="rgT">0</div></div><div class="card s4 c-História"><div class="small">Média</div><div class="big" id="rgA">—</div></div><div class="card s4 c-Biologia"><div class="small">Maior nota</div><div class="big" id="rgM">—</div></div><div class="card s12"><h3>Nova redação</h3><div class="stack"><div class="row" style="flex-wrap:nowrap"><input id="rgTheme" placeholder="Tema"><input type="date" id="rgDate" style="max-width:170px"></div><div class="row" style="flex-wrap:nowrap"><input type="number" id="rg1" min="0" max="200" step="20" placeholder="C1"><input type="number" id="rg2" min="0" max="200" step="20" placeholder="C2"><input type="number" id="rg3" min="0" max="200" step="20" placeholder="C3"><input type="number" id="rg4" min="0" max="200" step="20" placeholder="C4"><input type="number" id="rg5" min="0" max="200" step="20" placeholder="C5"></div><textarea id="rgNote" placeholder="Pontos a melhorar..."></textarea><button id="rgSave">Salvar redação</button></div></div><div class="card s12"><h3>Evolução</h3><div class="stack" id="rgList"></div></div></div></div>';
   V.unis = '<div class="head"><div class="eyebrow">Sisu · somente Direito noturno</div><h2>Universidades e Notas de Corte</h2><div class="muted small">Nota de corte de ampla concorrência no Sisu 2026, conforme dados do MEC reunidos pelo Simulador Sisu (atualizado em 19/12/2026). Notas por cota variam por modalidade e não estão incluídas.</div></div><div class="card"><div style="overflow-x:auto"><table><thead><tr><th>Universidade</th><th>Campus</th><th>Corte 2026</th><th>Vagas</th></tr></thead><tbody id="uniBody"></tbody></table></div></div>';
-  V.timer = '<div class="head"><div class="eyebrow">Sessões de foco</div><h2>Timer de Estudos</h2></div><div class="grid"><div class="card s8 timer-card"><div class="eyebrow">Sessão atual</div><div id="clock" class="timer-clock">00:00:00</div><div class="stack"><select id="tSub">'+MATERIAS.concat(["Revisão","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="tNote" placeholder="O que você vai estudar? (opcional)"></div><div class="row timer-controls"><button id="tStart">Iniciar</button><button class="ghost" id="tPause">Pausar</button><button class="soft" id="tSave">Finalizar sessão</button><button class="ghost" id="tReset">Zerar</button></div><p class="muted small" id="timerStatus" aria-live="polite">Pronto para começar.</p></div><div class="card s4"><h3>Tempo acumulado</h3><div class="big" id="timerTotal"></div><p class="muted small">Somatório das sessões salvas.</p></div><div class="card s12"><h3>Histórico de sessões</h3><div class="stack" id="sesList"></div></div></div>';
+  V.timer = '<div class="head"><div class="eyebrow">Sessões de foco</div><h2>Timer de Estudos</h2></div><div class="grid"><div class="card s8 timer-card"><div class="eyebrow">Sessão atual</div><div class="timer-dial" id="timerDial"><div class="timer-face"><div id="clock" class="timer-clock">00:00:00</div><span class="dial-caption">tempo de foco</span></div></div><div class="stack"><select id="tSub">'+MATERIAS.concat(["Revisão","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="tNote" placeholder="O que você vai estudar? (opcional)"></div><div class="row timer-controls"><button id="tStart">Iniciar</button><button class="ghost" id="tPause">Pausar</button><button class="soft" id="tSave">Finalizar sessão</button><button class="ghost" id="tReset">Zerar</button></div><p class="muted small" id="timerStatus" aria-live="polite">Pronto para começar.</p></div><div class="card s4"><h3>Tempo acumulado</h3><div class="big" id="timerTotal"></div><p class="muted small">Somatório das sessões salvas.</p></div><div class="card s12"><h3>Histórico de sessões</h3><div class="stack" id="sesList"></div></div></div>';
   $("views").innerHTML = VIEWS.map(v => '<section class="view" id="v-'+v[0]+'">'+V[v[0]]+'</section>').join("");
 }
 
@@ -288,28 +326,48 @@ function localDayNumber(d){ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDa
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
 function monthLabel(key){ const [y,m]=key.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("pt-BR",{month:"long",year:"numeric"}); }
 function scheduleMonths(){ return Array.from(new Set(DATA.SCHEDULE_WEEKS.flatMap(w=>weekDates(w.num-1).map(monthKey)))); }
+let scheduleMode="week";
 function renderWeek(){
-  const months=scheduleMonths(), sel=$("wkSel"), now=monthKey(new Date());
-  if (!months.includes(S.month)) S.month=months.includes(now)?now:(now<months[0]?months[0]:months[months.length-1]);
-  sel.innerHTML=months.map(k=>'<option value="'+k+'">'+esc(monthLabel(k))+'</option>').join("");
-  sel.value=S.month;
-  $("wkPrev").disabled=months.indexOf(S.month)===0;
-  $("wkNext").disabled=months.indexOf(S.month)===months.length-1;
-  const subject=$("monthSubject").value, query=$("monthSearch").value.trim().toLowerCase();
-  const groups=new Map(); let total=0, done=0;
-  DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((day,di)=>{
-    if(monthKey(weekDates(w.num-1)[di])!==S.month) return;
-    day.blocks.forEach((b,bi)=>{
-      total++; if(S.done["w"+w.num+"_d"+di+"_b"+bi]) done++;
-      if(subject && b.subject!==subject) return;
-      if(query && !(b.subject+" "+b.text).toLowerCase().includes(query)) return;
-      if(!groups.has(b.subject)) groups.set(b.subject,[]);
-      groups.get(b.subject).push(blockHtml(w.num,di,bi,b));
+  const months=scheduleMonths(), now=monthKey(new Date());
+  if(!Number.isInteger(S.week)||S.week<1||S.week>DATA.SCHEDULE_WEEKS.length) S.week=currentWeek();
+  if(!months.includes(S.month)) S.month=months.includes(now)?now:monthKey(weekDates(S.week-1)[0]);
+  const sel=$("wkSel"), subject=$("monthSubject");
+  document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.classList.toggle("active",b.dataset.scheduleMode===scheduleMode));
+  $("scheduleNav").style.display=scheduleMode==="subject"?"none":"";
+  subject.options[0].disabled=scheduleMode==="subject";
+  if(scheduleMode==="subject"&&!subject.value) subject.value=MATERIAS[0];
+  if(scheduleMode==="week"){
+    sel.innerHTML=DATA.SCHEDULE_WEEKS.map(w=>{const d=weekDates(w.num-1);return '<option value="'+w.num+'">Semana '+String(w.num).padStart(2,"0")+' · '+fmt(d[0])+' a '+fmt(d[6])+'</option>';}).join("");
+    sel.value=String(S.week);
+    $("wkPrev").disabled=S.week<=1; $("wkNext").disabled=S.week>=DATA.SCHEDULE_WEEKS.length;
+    $("wkNow").textContent="Semana atual";
+  }else if(scheduleMode==="month"){
+    sel.innerHTML=months.map(k=>'<option value="'+k+'">'+esc(monthLabel(k))+'</option>').join("");
+    sel.value=S.month;
+    $("wkPrev").disabled=months.indexOf(S.month)<=0; $("wkNext").disabled=months.indexOf(S.month)>=months.length-1;
+    $("wkNow").textContent="Mês atual";
+  }
+  const sub=subject.value, query=$("monthSearch").value.trim().toLowerCase(), groups=new Map();
+  let total=0,done=0;
+  DATA.SCHEDULE_WEEKS.forEach(w=>{
+    if(scheduleMode==="week"&&w.num!==S.week)return;
+    w.days.forEach((day,di)=>{
+      if(scheduleMode==="month"&&monthKey(weekDates(w.num-1)[di])!==S.month)return;
+      day.blocks.forEach((block,bi)=>{
+        if(sub&&block.subject!==sub)return;
+        total++;if(S.done["w"+w.num+"_d"+di+"_b"+bi])done++;
+        if(query&&!(block.subject+" "+block.text).toLowerCase().includes(query))return;
+        const key=scheduleMode==="subject"?"Semana "+String(w.num).padStart(2,"0"):block.subject;
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(blockHtml(w.num,di,bi,block));
+      });
     });
-  }));
+  });
+  const dates=weekDates(S.week-1);
+  const title=scheduleMode==="week"?"Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]):scheduleMode==="month"?monthLabel(S.month):sub;
   const pct=total?Math.round(done/total*100):0;
-  $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(monthLabel(S.month))+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
-   + (groups.size?'<div class="month-grid">'+Array.from(groups,([name,blocks])=>'<article class="card"><h3>'+esc(name)+'</h3><div class="stack">'+blocks.join("")+'</div></article>').join("")+'</div>':'<div class="card muted">Nenhum conteúdo encontrado.</div>');
+  $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
+    +(groups.size?'<div class="month-grid">'+Array.from(groups,([name,blocks])=>'<article class="card"><h3>'+esc(name)+'</h3><div class="stack">'+blocks.join("")+'</div></article>').join("")+'</div>':'<div class="card muted">Nenhum conteúdo encontrado.</div>');
   $("startIn").value=S.start;
 }
 function renderDayView(){}
@@ -428,7 +486,7 @@ let timerInterval=null;
 let timerState=S.timer || {elapsed:0,started:null,sub:"Matemática",note:""};
 function timerSeconds(){ return timerState.elapsed + (timerState.started ? Math.max(0,Math.floor((Date.now()-timerState.started)/1000)) : 0); }
 function duration(seconds){ const n=Math.max(0,Math.floor(seconds)); return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,"0")).join(":"); }
-function clockDraw(){ $("clock").textContent=duration(timerSeconds()); }
+function clockDraw(){ const seconds=timerSeconds(); $("clock").textContent=duration(seconds); $("timerDial").style.setProperty("--dial-progress",((seconds%60)/60*360)+"deg"); }
 function persistTimer(){ S.timer=timerState; save(); }
 function stopTicker(){ clearInterval(timerInterval); timerInterval=null; }
 function startTicker(){ stopTicker(); timerInterval=setInterval(clockDraw,250); }
@@ -473,11 +531,19 @@ function bind(){
     if (t.dataset.chk) { const p = t.dataset.chk.split("|"); S.chk[p[0]] = S.chk[p[0]] || {}; S.chk[p[0]][p[1]] = t.checked; save(); return renderChk(); }
     if (t.dataset.rv) { S.chk["rv_" + t.dataset.rv] = t.checked; save(); }
   });
-  $("wkSel").addEventListener("change",e=>{S.month=e.target.value; save(); renderWeek();});
-  function stepMonth(n){ const m=scheduleMonths(), i=m.indexOf(S.month); S.month=m[Math.max(0,Math.min(m.length-1,i+n))]; save(); renderWeek(); }
-  $("wkPrev").addEventListener("click",()=>stepMonth(-1));
-  $("wkNext").addEventListener("click",()=>stepMonth(1));
-  $("wkNow").addEventListener("click",()=>{S.month=monthKey(new Date()); save(); renderWeek();});
+  document.querySelectorAll("[data-schedule-mode]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.scheduleMode==="month"&&scheduleMode==="week")S.month=monthKey(weekDates(S.week-1)[0]);
+    scheduleMode=b.dataset.scheduleMode;renderWeek();
+  }));
+  $("wkSel").addEventListener("change",e=>{if(scheduleMode==="week")S.week=Number(e.target.value);else S.month=e.target.value;save();renderWeek();});
+  function stepPeriod(n){
+    if(scheduleMode==="week")S.week=Math.max(1,Math.min(DATA.SCHEDULE_WEEKS.length,S.week+n));
+    else{const m=scheduleMonths(),i=m.indexOf(S.month);S.month=m[Math.max(0,Math.min(m.length-1,i+n))];}
+    save();renderWeek();
+  }
+  $("wkPrev").addEventListener("click",()=>stepPeriod(-1));
+  $("wkNext").addEventListener("click",()=>stepPeriod(1));
+  $("wkNow").addEventListener("click",()=>{if(scheduleMode==="week")S.week=currentWeek();else S.month=monthKey(new Date());save();renderWeek();});
   $("monthSubject").addEventListener("change",renderWeek);
   $("monthSearch").addEventListener("input",renderWeek);
   $("startIn").addEventListener("change", e => { S.start = e.target.value || "2027-01-04"; S.month=null; save(); renderAll(); });
