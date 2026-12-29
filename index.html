@@ -1222,7 +1222,7 @@ function bind(){
     const remove=e.target.closest("[data-remove-block]");
     if(remove){
       const entry=scheduleEntries().find(item=>item.id===remove.dataset.removeBlock);if(!entry)return;
-      if(isPriorityActivity(entry.block)){
+      if(isPriorityActivity(entry.block)&&!S.done[entry.id]){
         const today=new Date(),base=localDayNumber(entry.date)>=localDayNumber(today)?entry.date:today,earliest=addDays(base,1);
         const plan=planScheduleReorganization(today,[entry],earliest);
         if(plan.error){alert(plan.error);return;}if(!plan.moved){alert("Não encontrei outro dia disponível antes do fim do cronograma.");return;}
@@ -1728,10 +1728,10 @@ function sameCloudData(a,b){
 }
 function mergeCloudData(cloud,local){
   const merged={...cloud,...local};
-  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves","scheduleRemoved"]){
+  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves"]){
     if(cloud[key]||local[key])merged[key]={...(cloud[key]||{}),...(local[key]||{})};
   }
-  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras"]){
+  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras","scheduleRemoved"]){
     const records=new Map();
     for(const record of [...(Array.isArray(cloud[key])?cloud[key]:[]),...(Array.isArray(local[key])?local[key]:[])]){
       const id=record&&record.id!=null?String(record.id):JSON.stringify(record);
