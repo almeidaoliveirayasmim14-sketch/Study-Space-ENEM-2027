@@ -648,7 +648,40 @@ html,*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-tra
 #v-settings .settings-reset{border-color:var(--line);background:var(--panel)}
 #v-settings .settings-reset button{border:1px solid var(--line);background:var(--soft)!important;color:var(--ink)!important}
 #v-settings .settings-reset button:hover{border-color:var(--theme-accent);background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-</style></head>
+</style>
+<style id="cohesive-theme-overrides">
+/* Interface uses the selected palette; subject and thematic-axis colors remain semantic. */
+body{--theme-on-deep:#fff;--theme-border:color-mix(in srgb,var(--theme-accent) 28%,var(--line));--theme-glow:color-mix(in srgb,var(--theme-accent) 18%,transparent)}
+body.dark{--theme-on-deep:#fff;--theme-border:color-mix(in srgb,var(--theme-accent) 34%,var(--line))}
+body .nav button.active,body .nav button:hover{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
+body .brand-mark,body .settings-mark{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
+body button:not(.ghost):not(.soft):not(.danger):not(.theme-option),body a.btn:not(.ghost){background:var(--theme-deep)!important;color:var(--theme-on-deep)!important;border-color:var(--theme-deep)!important}
+body .tabs button{background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
+body .tabs button.active{background:var(--theme-deep)!important;color:#fff!important;border-color:var(--theme-deep)!important}
+body button.ghost,body button.soft{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+body button.ghost:hover,body button.soft:hover{border-color:var(--theme-accent)!important;background:var(--theme-soft)!important;color:var(--theme-deep)!important}
+body .home-hero{background:var(--theme-hero)!important;border-color:var(--theme-border)!important;color:var(--ink)!important}
+body .home-hero h2,body .home-hero p,body .home-hero .hero-kicker{color:var(--ink)!important}
+body .home-hero button{background:var(--theme-deep)!important;color:#fff!important}
+body .progress i,body .bar i,body .progress-bar i{background:var(--theme-accent)!important}
+body .timer-card{background:var(--theme-hero)!important;border:1px solid var(--theme-border)!important;color:var(--ink)!important;box-shadow:0 8px 28px var(--theme-glow)!important}
+body .timer-dial{background:conic-gradient(from -90deg,var(--theme-accent) 0deg var(--dial-progress),var(--theme-soft) var(--dial-progress) 360deg)!important;box-shadow:0 5px 18px var(--theme-glow)!important}
+body .timer-face{background:var(--panel)!important;border:1px solid var(--theme-border)!important;color:var(--ink)!important}
+body .timer-card .eyebrow,body .timer-card #timerStatus,body .timer-card .dial-caption{color:var(--muted)!important}
+body .timer-card input,body .timer-card select{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--theme-border)!important}
+body .timer-card #tStart{background:var(--theme-deep)!important;color:#fff!important}
+body .timer-card .ghost,body .timer-card .soft{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--theme-border)!important}
+body .timer-card .timer-clock{color:var(--ink)!important}
+body .theme-option.active{background:var(--theme-soft)!important;color:var(--theme-deep)!important;border-color:var(--theme-accent)!important}
+body :focus-visible{outline-color:var(--theme-accent)!important}
+body.dark .home-hero h2,body.dark .home-hero p,body.dark .home-hero .hero-kicker{color:var(--ink)!important}
+@media(max-width:950px){
+ body .sidebar{background:color-mix(in srgb,var(--theme-side) 90%,transparent)!important;border-color:var(--theme-border)!important}
+ body #nav button{color:var(--ink)!important}
+ body #nav button.active,body #nav button:hover{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
+}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
