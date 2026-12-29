@@ -640,7 +640,7 @@ function build(){
    + '<div class="panel active" id="red-ferr"><div class="red-section-label">Ferramentas de correção</div><div class="grid"><article class="card s6 red-tool red-tool-rose"><div class="red-badge">01</div><div class="eyebrow">Correção por competência</div><h3>Redaciona</h3><p class="muted">Envie sua redação para receber uma avaliação por competência.</p><a class="btn" href="https://redaciona.com/" target="_blank" rel="noopener">Abrir Redaciona ↗</a></article><article class="card s6 red-tool red-tool-lilac"><div class="red-badge">02</div><div class="eyebrow">Correção personalizada</div><h3>Gemini</h3><p class="muted">Use seu próprio prompt para orientar a revisão do texto.</p><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir Gemini ↗</a></article></div></div>'
    + '<div class="panel" id="red-comp"><div class="stack" id="compList"></div></div>'
    + '<div class="panel" id="red-estr"><div class="grid"><div class="card s6 red-structure"><div class="red-section-label">Guia de escrita</div><h3>Estrutura do texto</h3><div class="red-steps"><div><b>01 · Introdução</b><span>Contextualização, apresentação do tema e tese.</span></div><div><b>02 · Desenvolvimento 1</b><span>Tópico frasal, argumento, repertório e aprofundamento.</span></div><div><b>03 · Desenvolvimento 2</b><span>Segundo argumento e ligação com a tese.</span></div><div><b>04 · Conclusão</b><span>Retomada da tese e proposta de intervenção.</span></div></div></div><div class="card s6 red-review"><div class="red-section-label">Antes de finalizar</div><h3>Revisão final</h3><div id="revList"></div></div></div></div>'
-   + '<div class="panel" id="red-n1000"><div class="card"><span class="pill">Fonte: coletâneas do g1</span><h3 style="margin:8px 0 6px">Redações Nota 1000 (2020 a 2026)</h3><p class="muted small" style="margin:0">Separadas por ano e tema. Textos integrais transcritos das coletâneas do g1 (2020 a 2025).</p><div class="n1000-toolbar"><input id="q1000" type="search" placeholder="Buscar ano, tema, autor, repertório ou palavra..."><select id="y1000" style="width:auto;flex:0 1 220px"><option value="">Todos os anos (2020–2026)</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select></div><div id="n1000Container"></div></div></div>'
+   + '<div class="panel" id="red-n1000"><div class="card"><span class="pill">Fonte: coletâneas do g1</span><h3 style="margin:8px 0 6px">Redações Nota 1000 (2020 a 2026)</h3><p class="muted small" style="margin:0">Separadas por ano e tema. Textos integrais transcritos das coletâneas do g1 (2020 a 2025).</p><div id="n1000Container"></div></div></div>'
    + '<div class="panel" id="red-aulas"><div class="stack" id="aulasList"></div></div>'
    + '<div class="panel" id="red-reg"><div class="grid"><div class="card s4 c-Português"><div class="small">Redações feitas</div><div class="big" id="rgT">0</div></div><div class="card s4 c-História"><div class="small">Média</div><div class="big" id="rgA">—</div></div><div class="card s4 c-Biologia"><div class="small">Maior nota</div><div class="big" id="rgM">—</div></div><div class="card s12"><h3>Nova redação</h3><div class="stack"><div class="row" style="flex-wrap:nowrap"><input id="rgTheme" placeholder="Tema"><input type="date" id="rgDate" style="max-width:170px"></div><div class="row" style="flex-wrap:nowrap"><input type="number" id="rg1" min="0" max="200" step="20" placeholder="C1"><input type="number" id="rg2" min="0" max="200" step="20" placeholder="C2"><input type="number" id="rg3" min="0" max="200" step="20" placeholder="C3"><input type="number" id="rg4" min="0" max="200" step="20" placeholder="C4"><input type="number" id="rg5" min="0" max="200" step="20" placeholder="C5"></div><textarea id="rgNote" placeholder="Pontos a melhorar..."></textarea><button id="rgSave">Salvar redação</button></div></div><div class="card s12"><h3>Evolução</h3><div class="stack" id="rgList"></div></div></div></div>';
   V.red += '<div class="panel" id="red-rep">'+V.rep+'</div>';
@@ -1697,31 +1697,18 @@ const el=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=t=>String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function toast(m){const t=el("n1000Toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1400);}
+let selectedYear="2026", selectedEssay=null;
 function render(){
-  const q=norm(el("q1000").value.trim()),y=el("y1000").value;let html="",any=false;
-  N1000.forEach(g=>{
-    if(y&&g.year!==y)return;
-    let blocks="";
-    g.themes.forEach(th=>{
-      const ess=th.essays.filter(e=>!q||norm(g.year+" "+th.theme+" "+e.author+" "+e.paragraphs.join(" ")).includes(q));
-      const themeHit=!q||norm(g.year+" "+th.theme).includes(q);
-      if(!themeHit&&!ess.length)return;
-      const list=themeHit&&!ess.length?th.essays:ess;
-      blocks+='<div class="n-theme"><div style="font-weight:800;font-size:15px;margin-bottom:4px">'+esc(th.theme)+'</div>'+
-        (list.length?list.map((e,i)=>'<div class="n-essay"><div class="n-essay-top"><b>'+esc(e.author)+'</b><button class="soft" data-copyessay="'+g.year+'|'+th.theme.length+'|'+i+'" type="button">Copiar texto</button></div><div class="n-essay-body">'+e.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join("")+'</div></div>').join(""):'<p class="muted small" style="margin:6px 0 0">Nenhum espelho adicionado ainda para este tema.</p>')+'</div>';
-    });
-    if(blocks){any=true;html+='<div class="n-year"><div class="n-year-title"><h3 style="margin:0">'+g.year+'</h3></div>'+blocks+'</div>';}
-  });
-  el("n1000Container").innerHTML=any?html:'<p class="muted">Nada encontrado para essa busca.</p>';
+ const g=N1000.find(x=>x.year===selectedYear), root=el("n1000Container");
+ const essays=(g?.themes||[]).flatMap(t=>t.essays.map(e=>({...e,theme:t.theme})));
+ root.innerHTML='<div class="row" style="flex-wrap:wrap;margin:12px 0">'+["2026","2025","2024","2023","2022","2021","2020"].map(y=>'<button type="button" class="'+(y===selectedYear?'':'ghost')+'" data-year1000="'+y+'">'+y+'</button>').join('')+'</div>'+
+ (selectedYear==="2026"?'<p class="muted">Aguardando divulgação.</p>':'')+
+ (g?.themes||[]).map(t=>'<div class="n-theme"><b>'+esc(t.theme)+'</b></div>').join('')+
+ (essays.length?'<h3>Autores</h3><div class="row" style="flex-wrap:wrap">'+essays.map((e,i)=>'<button type="button" class="'+(selectedEssay===i?'':'ghost')+'" data-essay1000="'+i+'">'+esc(e.author)+'</button>').join('')+'</div>':'')+
+ (selectedEssay!==null&&essays[selectedEssay]?'<div class="n-essay"><div class="n-essay-top"><b>'+esc(essays[selectedEssay].author)+'</b></div><div class="n-essay-body">'+essays[selectedEssay].paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div>':'');
+ root.onclick=e=>{const y=e.target.closest('[data-year1000]'),a=e.target.closest('[data-essay1000]');if(y){selectedYear=y.dataset.year1000;selectedEssay=null;render();}else if(a){selectedEssay=+a.dataset.essay1000;render();}};
 }
-el("q1000").addEventListener("input",render);el("y1000").addEventListener("change",render);
-el("n1000Container").addEventListener("click",ev=>{
-  const b=ev.target.closest("[data-copyessay]");if(!b)return;
-  const [yr,len,i]=b.dataset.copyessay.split("|");
-  const g=N1000.find(x=>x.year===yr),th=g.themes.find(t=>t.theme.length==len),e=th.essays[+i];
-  const txt=e.paragraphs.join("\n\n");
-  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copiado!")).catch(()=>toast("Não foi possível copiar"));
-});
+
 render();
 })();
 </script>
