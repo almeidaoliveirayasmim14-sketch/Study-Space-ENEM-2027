@@ -1343,7 +1343,7 @@ function applyAppearance(){
  document.querySelectorAll("[data-mode-choice]").forEach(b=>{const on=b.dataset.modeChoice===(S.dark?"dark":"light");b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
 
-build();build();
+build();
 applyAppearance();
 arrangeReview();
 $("rAxis").innerHTML += Array.from(new Set(DATA.REPERTORIOS_DATA.map(r => r.axis))).map(a => '<option>'+esc(a)+'</option>').join("");
