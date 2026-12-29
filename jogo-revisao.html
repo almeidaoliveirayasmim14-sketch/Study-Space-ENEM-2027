@@ -732,7 +732,32 @@ body .mode-option-card:focus-visible {
   outline-offset:3px;
 }
 </style>
-</head>
+<style id="studyspace-ios-game-polish">
+/* Integração visual do jogo com o Study Space: controles nativos suaves, sem alterar mecânicas. */
+#ssGameHub select,.sg-week-nav select,.j-map-dialog select,#ssGameHub input:not([type=checkbox]),#ssGameHub textarea{
+ appearance:none;-webkit-appearance:none;min-height:44px;padding:10px 40px 10px 14px;border:1px solid var(--sg-line)!important;border-radius:14px!important;background-color:var(--sg-card)!important;color:var(--sg-ink)!important;font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;box-shadow:0 2px 5px #27213b0a,0 5px 12px #27213b0a!important;transition:border-color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.22,1,.36,1)!important
+}
+#ssGameHub select,.sg-week-nav select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b7890' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 13px center!important}
+body[data-ss-theme=dark] #ssGameHub select,body[data-ss-theme=dark] .sg-week-nav select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c6c9dd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important}
+#ssGameHub select:focus,.sg-week-nav select:focus,#ssGameHub textarea:focus{outline:none;border-color:var(--sg-accent)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--sg-accent) 16%,transparent),0 5px 13px #27213b10!important}
+#ssGameHub button,.j-controls button,.j-hero,.j-gear,.j-map-open,.j-map-detail button,#jMapClose,.choice-card,.bench-item,.tactile-btn{
+ border-radius:14px!important;box-shadow:0 3px 8px #25213a12,0 1px 2px #25213a0a!important;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease,background-color .22s ease!important
+}
+#ssGameHub button:hover:not(:disabled),.j-controls button:hover,.j-map-open:hover,.choice-card:hover:not(:disabled),.bench-item:hover:not(:disabled),.tactile-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 17px #25213a1c!important}
+#ssGameHub button:active:not(:disabled),.j-controls button:active,.j-map-open:active,.choice-card:active:not(:disabled),.bench-item:active:not(:disabled),.tactile-btn:active:not(:disabled){transform:scale(.965) translateY(1px)!important;box-shadow:0 2px 4px #25213a18!important}
+#ssGameHub .sg-card{border-radius:22px;box-shadow:0 7px 22px #25213a0d,0 2px 5px #25213a08}
+#ssGameHub .sg-tabs{border-radius:16px;box-shadow:inset 0 1px 2px #25213a0a}
+#ssGameHub .sg-tabs button[aria-selected=true]{border-radius:12px;box-shadow:0 4px 10px #4936bd20}
+#ssGameHub .sg-mode{border-radius:18px;box-shadow:0 4px 12px #25213a0d}
+#ssGameHub .sg-mode[aria-pressed=true]{box-shadow:0 0 0 3px color-mix(in srgb,var(--sg-accent) 13%,transparent),0 7px 16px #25213a12}
+#ssGameHub .sg-answers button{border-radius:15px;min-height:48px}
+#ssGameHub .sg-primary{border-radius:14px;box-shadow:0 5px 12px #583bc033!important}
+.j-chooser,.j-arena,.j-map-open,.j-map-dialog{border-radius:20px;box-shadow:0 7px 20px #121a2b20}
+.j-hero[aria-pressed=true],.j-gear[aria-pressed=true]{box-shadow:0 0 0 3px #f5bd6930,0 5px 13px #121a2b30!important}
+#ssGameHub .sg-progress{border-radius:99px}
+@media(max-width:640px){#ssGameHub select,.sg-week-nav select{width:100%;max-width:100%}#ssGameHub .sg-area{align-items:stretch}#ssGameHub .sg-area label{width:100%}}
+@media(prefers-reduced-motion:reduce){#ssGameHub button,.j-controls button,.choice-card,.bench-item,.tactile-btn{transition:none!important}}
+</style></head>
 <body>
   <div class="shell-wrap max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-7">
     <!-- ====================================================================
