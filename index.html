@@ -492,6 +492,54 @@ button:not(:disabled):active,a.btn:active{transform:scale(.95)}
 #n1000Toast{position:fixed;right:18px;bottom:18px;background:#3d303f;color:#fff9fd;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:80}
 #n1000Toast.show{opacity:1}
 </style>
+<style id="n1000-redesign">
+#red-n1000 .n-year-tabs{margin:14px 0 20px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+#red-n1000 .n-year-tabs button{min-width:58px}
+#red-n1000 .n-theme-list{display:grid;gap:9px;margin:0 0 24px}
+#red-n1000 .n-theme{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(120deg,var(--soft),var(--panel));box-shadow:0 2px 8px rgba(50,35,55,.045);margin:0}
+#red-n1000 .n-theme-number,#red-n1000 .n-kicker{font-size:10px;letter-spacing:1.1px;font-weight:800;color:#98758f}
+#red-n1000 .n-theme b{font-size:13px;line-height:1.45}
+#red-n1000 .n-theme-count,#red-n1000 .n-total,#red-n1000 .n-paragraph-count{font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 9px;white-space:nowrap}
+#red-n1000 .n-author-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:22px 0 12px}
+#red-n1000 .n-author-heading h3{font-size:20px;letter-spacing:-.035em;margin:3px 0}
+#red-n1000 .n-author-heading p{margin:0}
+#red-n1000 .n-author-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#red-n1000 .n-author{display:flex;align-items:center;gap:11px;text-align:left;min-width:0;padding:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 5px rgba(50,35,55,.035),0 7px 16px rgba(50,35,55,.045);transition:transform .18s,border-color .18s,box-shadow .18s}
+#red-n1000 .n-author:hover{transform:translateY(-2px);border-color:#c7a4bf;box-shadow:0 8px 20px rgba(75,48,75,.10)}
+#red-n1000 .n-author.selected{border-color:#ad83a4;background:linear-gradient(120deg,rgba(239,220,235,.65),var(--panel));box-shadow:0 0 0 2px rgba(173,131,164,.13)}
+#red-n1000 .n-author-icon{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:12px;background:#f2e6ef;color:#8b6484;font-size:17px}
+#red-n1000 .n-author-copy{display:grid;gap:3px;min-width:0;flex:1}
+#red-n1000 .n-author-copy b{font-size:12px;line-height:1.4}
+#red-n1000 .n-author-copy small{font-size:10.5px;line-height:1.35;color:var(--muted)}
+#red-n1000 .n-author-arrow{color:var(--muted);font-size:16px}
+#red-n1000 .n-essay{margin-top:18px;padding:0;overflow:hidden;border-radius:21px;border:1px solid var(--line);background:var(--panel);box-shadow:0 3px 8px rgba(50,35,55,.045),0 14px 30px rgba(50,35,55,.07)}
+#red-n1000 .n-essay-top{padding:20px 22px;margin:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(120deg,#f8eaf1,#f0eafa 65%,#e9eef9);color:#382d3b;border-bottom:1px solid rgba(140,105,145,.15)}
+#red-n1000 .n-essay-top h3{font-size:20px;line-height:1.25;letter-spacing:-.035em;margin:5px 0}
+#red-n1000 .n-essay-top p{font-size:12px;margin:0;color:#77677a}
+#red-n1000 .n-paragraph-count{background:rgba(255,255,255,.55);color:#725b75;border-color:rgba(140,105,145,.2)}
+#red-n1000 .n-essay-body{padding:clamp(17px,3vw,30px);display:grid;gap:12px;background:linear-gradient(180deg,rgba(248,244,249,.45),transparent 180px)}
+#red-n1000 .n-essay-body p{display:grid;grid-template-columns:25px minmax(0,1fr);gap:12px;margin:0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.85;text-indent:0;text-align:left;box-shadow:0 2px 6px rgba(50,35,55,.025)}
+#red-n1000 .n-paragraph-number{font-size:10px;font-weight:800;color:#a27c9b;padding-top:4px}
+#red-n1000 .n-empty{display:grid;justify-items:center;text-align:center;padding:30px 16px;border:1px dashed var(--line);border-radius:18px;background:var(--soft);color:var(--muted)}
+#red-n1000 .n-empty span{font-size:24px;color:#a27c9b}
+#red-n1000 .n-empty b{color:var(--ink);margin-top:5px}
+#red-n1000 .n-empty p{margin:3px 0 0;font-size:12px}
+body.dark #red-n1000 .n-essay-top{background:linear-gradient(120deg,#493746,#3b344b);color:#fff0f8;border-color:#574458}
+body.dark #red-n1000 .n-essay-top p{color:#dfc9dd}
+body.dark #red-n1000 .n-paragraph-count{background:rgba(35,27,39,.55);color:#ead8e8}
+body.dark #red-n1000 .n-author-icon{background:#49384a;color:#e6c9e1}
+body.dark #red-n1000 .n-author.selected{background:linear-gradient(120deg,rgba(91,61,86,.45),var(--panel))}
+@media(max-width:650px){
+ #red-n1000 .n-theme{grid-template-columns:1fr auto;gap:6px 10px}
+ #red-n1000 .n-theme-number{grid-column:1/-1}
+ #red-n1000 .n-author-grid{grid-template-columns:1fr}
+ #red-n1000 .n-essay-top{align-items:flex-start;flex-direction:column;padding:17px}
+ #red-n1000 .n-essay-body{padding:12px;gap:9px}
+ #red-n1000 .n-essay-body p{grid-template-columns:20px minmax(0,1fr);gap:8px;padding:11px;font-size:13.5px;line-height:1.75}
+ #red-n1000 .n-year-tabs button{min-width:52px;padding:8px 11px}
+}
+</style>
+
 
 <style>
 /* Idiomas — cartões suaves com profundidade inspirada no iOS */
@@ -1749,11 +1797,12 @@ let selectedYear="2026", selectedEssay=null;
 function render(){
  const g=N1000.find(x=>x.year===selectedYear), root=el("n1000Container");
  const essays=(g?.themes||[]).flatMap(t=>t.essays.map(e=>({...e,theme:t.theme})));
- root.innerHTML='<div class="row" style="flex-wrap:wrap;margin:12px 0">'+["2026","2025","2024","2023","2022","2021","2020"].map(y=>'<button type="button" class="'+(y===selectedYear?'':'ghost')+'" data-year1000="'+y+'">'+y+'</button>').join('')+'</div>'+
- (selectedYear==="2026"?'<p class="muted">Aguardando divulgação.</p>':'')+
- (g?.themes||[]).map(t=>'<div class="n-theme"><b>'+esc(t.theme)+'</b></div>').join('')+
- (essays.length?'<h3>Autores</h3><div class="row" style="flex-wrap:wrap">'+essays.map((e,i)=>'<button type="button" class="'+(selectedEssay===i?'':'ghost')+'" data-essay1000="'+i+'">'+esc(e.author)+'</button>').join('')+'</div>':'')+
- (selectedEssay!==null&&essays[selectedEssay]?'<div class="n-essay"><div class="n-essay-top"><b>'+esc(essays[selectedEssay].author)+'</b></div><div class="n-essay-body">'+essays[selectedEssay].paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></div>':'');
+ const active=selectedEssay!==null?essays[selectedEssay]:null;
+ root.innerHTML='<div class="tabs schedule-tabs n-year-tabs" aria-label="Escolher ano">'+["2026","2025","2024","2023","2022","2021","2020"].map(y=>'<button type="button" class="'+(y===selectedYear?'active':'')+'" data-year1000="'+y+'">'+y+'</button>').join('')+'</div>'+
+ (selectedYear==="2026"?'<div class="n-empty"><span>✦</span><b>Coletânea de 2026</b><p>Aguardando a divulgação das redações.</p></div>':'')+
+ ((g?.themes||[]).length?'<div class="n-theme-list">'+g.themes.map((t,i)=>'<div class="n-theme"><span class="n-theme-number">TEMA 0'+(i+1)+'</span><b>'+esc(t.theme)+'</b><span class="n-theme-count">'+t.essays.length+' redações</span></div>').join('')+'</div>':'')+
+ (essays.length?'<div class="n-author-heading"><div><span class="n-kicker">COLETÂNEA '+selectedYear+'</span><h3>Escolha uma redação</h3><p class="muted small">Selecione o nome para abrir o texto completo.</p></div><span class="n-total">'+essays.length+' autores</span></div><div class="n-author-grid">'+essays.map((e,i)=>'<button type="button" class="n-author '+(selectedEssay===i?'selected':'')+'" data-essay1000="'+i+'"><span class="n-author-icon">✎</span><span class="n-author-copy"><b>'+esc(e.author)+'</b><small>'+esc(e.theme)+'</small></span><span class="n-author-arrow">↗</span></button>').join('')+'</div>':'')+
+ (active?'<article class="n-essay"><header class="n-essay-top"><div><span class="n-kicker">REDAÇÃO NOTA 1000 · '+selectedYear+'</span><h3>'+esc(active.author)+'</h3><p>'+esc(active.theme)+'</p></div><span class="n-paragraph-count">'+active.paragraphs.length+' parágrafos</span></header><div class="n-essay-body">'+active.paragraphs.map((p,i)=>'<p><span class="n-paragraph-number">0'+(i+1)+'</span><span>'+esc(p)+'</span></p>').join('')+'</div></article>':'');
  root.onclick=e=>{const y=e.target.closest('[data-year1000]'),a=e.target.closest('[data-essay1000]');if(y){selectedYear=y.dataset.year1000;selectedEssay=null;render();}else if(a){selectedEssay=+a.dataset.essay1000;render();}};
 }
 
@@ -1768,7 +1817,7 @@ function drawLanguage(){
  S.vocab=Array.isArray(S.vocab)?S.vocab:[];
  const words=d.f.map(v=>{const [w,m,t]=v.split("|");return '<article class="lang-word"><div><b>'+esc(w)+'</b><span>'+esc(m)+'</span></div>'+(t?'<small>Não confundir com: '+esc(t)+'</small>':'')+'</article>'}).join('');
  const links=d.c.map((v,i)=>'<article class="lang-connective"><span class="lang-index">0'+(i+1)+'</span><p>'+esc(v)+'</p></article>').join('');
- root.innerHTML='<section class="lang-hero"><div><span class="lang-kicker">VOCABULÁRIO E LEITURA</span><h2>Idiomas</h2><p>Repertório prático para reconhecer palavras, evitar confusões e conectar ideias.</p></div><div class="lang-orb" aria-hidden="true">'+(matLanguage==="Espanhol"?'ES':'EN')+'</div></section><div class="lang-switch" id="langSelect">'+Object.keys(langData).map(l=>'<button class="'+(l===matLanguage?'active':'')+'" data-language="'+l+'"><span>'+(l==="Espanhol"?'🇪🇸':'🇬🇧')+'</span>'+l+'</button>').join('')+'</div><div class="lang-section-head"><div><span class="lang-kicker">ATENÇÃO AOS DETALHES</span><h3>Falsos cognatos</h3></div><span class="lang-count">'+d.f.length+' palavras</span></div><div class="lang-word-grid">'+words+'</div><div class="lang-section-head"><div><span class="lang-kicker">PARA CONSTRUIR IDEIAS</span><h3>Conectivos essenciais</h3></div></div><div class="lang-connective-grid">'+links+'</div><section class="lang-notebook"><div class="lang-notebook-head"><div><span class="lang-kicker">SEU ESPAÇO PESSOAL</span><h3>Meu caderno de vocabulário</h3><p>Guarde palavras novas e seus significados.</p></div><span class="lang-book-icon">✎</span></div><form id="vocabForm" class="lang-form"><input type="hidden" name="language" value="'+matLanguage+'"><label>Palavra<input name="word" required placeholder="Ex.: aunque"></label><label>Significado ou contexto<input name="meaning" required placeholder="O que significa?"></label><button type="submit">Adicionar palavra <span>＋</span></button></form><div id="vocabList" class="lang-saved-list"></div></section><p class="muted small lang-source">Material de consulta para revisão. Use o caderno para registrar exemplos próprios.</p>';
+ root.innerHTML='<section class="lang-hero"><div><span class="lang-kicker">VOCABULÁRIO E LEITURA</span><h2>Idiomas</h2><p>Repertório prático para reconhecer palavras, evitar confusões e conectar ideias.</p></div><div class="lang-orb" aria-hidden="true">'+(matLanguage==="Espanhol"?'ES':'EN')+'</div></section><div class="tabs schedule-tabs lang-switch" id="langSelect">'+Object.keys(langData).map(l=>'<button class="'+(l===matLanguage?'active':'')+'" data-language="'+l+'"><span>'+(l==="Espanhol"?'🇪🇸':'🇬🇧')+'</span>'+l+'</button>').join('')+'</div><div class="lang-section-head"><div><span class="lang-kicker">ATENÇÃO AOS DETALHES</span><h3>Falsos cognatos</h3></div><span class="lang-count">'+d.f.length+' palavras</span></div><div class="lang-word-grid">'+words+'</div><div class="lang-section-head"><div><span class="lang-kicker">PARA CONSTRUIR IDEIAS</span><h3>Conectivos essenciais</h3></div></div><div class="lang-connective-grid">'+links+'</div><section class="lang-notebook"><div class="lang-notebook-head"><div><span class="lang-kicker">SEU ESPAÇO PESSOAL</span><h3>Meu caderno de vocabulário</h3><p>Guarde palavras novas e seus significados.</p></div><span class="lang-book-icon">✎</span></div><form id="vocabForm" class="lang-form"><input type="hidden" name="language" value="'+matLanguage+'"><label>Palavra<input name="word" required placeholder="Ex.: aunque"></label><label>Significado ou contexto<input name="meaning" required placeholder="O que significa?"></label><button type="submit">Adicionar palavra <span>＋</span></button></form><div id="vocabList" class="lang-saved-list"></div></section><p class="muted small lang-source">Material de consulta para revisão. Use o caderno para registrar exemplos próprios.</p>';
  function list(){const items=S.vocab.map((v,i)=>v.language===matLanguage?'<article class="lang-saved-word"><div><b>'+esc(v.word)+'</b><span>'+esc(v.meaning)+'</span></div><button class="lang-delete" data-delv="'+i+'" aria-label="Excluir palavra">×</button></article>':'').join('');$("vocabList").innerHTML=items||'<p class="lang-empty">Suas palavras salvas aparecerão aqui.</p>';}
  list();
  $("langSelect").onclick=e=>{const b=e.target.closest('[data-language]');if(b){matLanguage=b.dataset.language;drawLanguage();}};
