@@ -648,6 +648,43 @@ body.dark #v-flash .fc-ratings .fc-hard{background:#593638!important;border-colo
 body.dark #v-flash .fc-ratings .fc-good{background:#594a2b!important;border-color:#8b743c!important;color:#fff0c7!important}
 body.dark #v-flash .fc-ratings .fc-easy{background:#294b38!important;border-color:#47765a!important;color:#e0f6e6!important}
 @media(max-width:700px){#v-settings .settings-backup{align-items:flex-start}#v-settings .settings-backup button{width:100%}#v-flash #fcBox{min-height:210px}}
+</style><style id="studyspace-ios-finish">
+:root{--ios-shadow:0 8px 22px rgba(56,43,76,.08),0 2px 5px rgba(56,43,76,.05);--ios-shadow-hover:0 13px 28px rgba(56,43,76,.13),0 4px 9px rgba(56,43,76,.07);--ios-curve:cubic-bezier(.22,1,.36,1)}
+button,a.btn,select,input,textarea{transition:transform .22s var(--ios-curve),box-shadow .22s var(--ios-curve),background-color .22s ease,border-color .22s ease!important}
+button:not(:disabled):active,a.btn:active{transform:scale(.965)!important;box-shadow:0 2px 5px #31254420!important}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--theme-accent) 40%,transparent);outline-offset:2px}
+#v-flash .games-feature,#v-flash .thea-link{border:1px solid var(--line);border-radius:20px;box-shadow:var(--ios-shadow);transition:transform .25s var(--ios-curve),box-shadow .25s var(--ios-curve)}
+#v-flash .games-feature:hover,#v-flash .thea-link:hover{transform:translateY(-2px);box-shadow:var(--ios-shadow-hover)}
+#v-flash .games-feature-btn{min-height:40px;padding:9px 15px;border-radius:13px;box-shadow:0 4px 9px #60445c24}
+#v-flash .toolbar select,#v-flash #flash-meus select,#v-flash #flash-meus input,#v-rep select,#v-quest select{min-height:44px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:10px 38px 10px 14px;box-shadow:0 2px 6px rgba(45,35,60,.045);font:inherit;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238b7890' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+#v-flash .toolbar select:focus,#v-flash #flash-meus select:focus{border-color:var(--theme-accent);box-shadow:0 0 0 4px var(--theme-soft)}
+#v-flash .panel .card,#v-settings .settings-card{box-shadow:var(--ios-shadow);transition:transform .25s var(--ios-curve),box-shadow .25s var(--ios-curve),border-color .25s ease}
+#v-flash .panel .card:hover,#v-settings .settings-card:hover{box-shadow:var(--ios-shadow-hover)}
+#v-settings{max-width:1080px}
+#v-settings .settings-hero{display:flex;align-items:center;gap:18px;padding:clamp(20px,3vw,30px);margin-bottom:18px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(125deg,var(--panel),var(--soft));box-shadow:var(--ios-shadow)}
+#v-settings .settings-hero-icon{width:58px;height:58px;display:grid;place-items:center;flex:none;border-radius:19px;background:var(--theme-soft);color:var(--theme-deep);font-size:29px;box-shadow:inset 0 1px 0 #ffffffa8,0 5px 12px #40324a12}
+#v-settings .settings-hero h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.04em;margin:5px 0}
+#v-settings .settings-hero p{margin:0;color:var(--muted);max-width:580px}
+#v-settings .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#v-settings .settings-card{display:flex;align-items:flex-start;gap:15px;padding:clamp(17px,2.2vw,23px);border:1px solid var(--line);border-radius:21px;background:var(--panel);min-width:0}
+#v-settings .settings-card-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:15px;background:var(--soft);color:var(--theme-deep);font-size:22px;box-shadow:inset 0 1px 0 #ffffffa8}
+#v-settings .settings-card-body{min-width:0;flex:1}
+#v-settings .settings-card h3{font-size:17px;margin:5px 0 7px}
+#v-settings .settings-card p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 13px}
+#v-settings .settings-card small{display:block;color:var(--muted);font-size:11px;margin-top:9px}
+#v-settings .settings-mode{display:flex;gap:9px;margin-top:14px}
+#v-settings .settings-mode button,#v-settings .settings-action{min-height:43px;border:1px solid var(--line);border-radius:14px;padding:10px 15px;background:var(--soft);color:var(--ink);font-weight:700;box-shadow:0 3px 8px #3224430d}
+#v-settings .settings-mode button{flex:1}
+#v-settings .settings-mode button.active{background:var(--theme-soft);border-color:var(--theme-accent);color:var(--theme-deep);box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 13%,transparent),0 4px 10px #32244310}
+#v-settings .settings-action{display:inline-flex;align-items:center;gap:13px;background:var(--panel)}
+#v-settings .settings-action span{color:var(--theme-deep);font-size:17px}
+#v-settings .settings-backup{grid-column:1/-1;align-items:center}
+#v-settings .settings-backup .settings-card-body{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px}
+#v-settings .settings-backup .eyebrow,#v-settings .settings-backup h3,#v-settings .settings-backup p{grid-column:1}
+#v-settings .settings-backup .settings-action{grid-column:2;grid-row:1/4}
+#v-settings .settings-card button:hover{border-color:var(--theme-accent)}
+@media(max-width:680px){#v-settings .settings-grid{grid-template-columns:1fr}#v-settings .settings-backup{grid-column:auto;align-items:flex-start}#v-settings .settings-backup .settings-card-body{display:block}#v-settings .settings-backup .settings-action{margin-top:2px}#v-settings .settings-hero{align-items:flex-start}#v-settings .settings-hero-icon{width:46px;height:46px;border-radius:15px;font-size:23px}}
+@media(prefers-reduced-motion:reduce){button,a.btn,select,input,textarea,#v-settings .settings-card,#v-flash .games-feature{transition:none!important}}
 </style></head>
 <body>
 <div class="app">
@@ -813,10 +850,10 @@ function build(){
   V.unis = V.unis.replace('<div class="card"><div style="overflow-x:auto">',lawHero(false)+'<div class="card"><div style="overflow-x:auto">');
   V.timer = '<div class="head"><div class="eyebrow">Sessões de foco</div><h2>Timer de Estudos</h2></div><div class="grid"><div class="card s8 timer-card"><div class="eyebrow">Sessão atual</div><div class="timer-dial" id="timerDial"><div class="timer-face"><div id="clock" class="timer-clock">00:00:00</div><span class="dial-caption">tempo de foco</span></div></div><div class="stack"><select id="tSub">'+MATERIAS.concat(["Revisão","Simulado"]).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="tNote" placeholder="O que você vai estudar? (opcional)"></div><div class="row timer-controls"><button id="tStart">Iniciar</button><button class="ghost" id="tPause">Pausar</button><button class="soft" id="tSave">Finalizar sessão</button><button class="ghost" id="tReset">Zerar</button></div><p class="muted small" id="timerStatus" aria-live="polite">Pronto para começar.</p></div><div class="card s4"><h3>Tempo acumulado</h3><div class="big" id="timerTotal"></div><p class="muted small">Somatório das sessões salvas.</p></div><div class="card s12"><h3>Histórico de sessões</h3><div class="stack" id="sesList"></div></div></div>';
   V.jogo = '<button class="game-back" data-go="flash">← Voltar à revisão</button><iframe id="studyGameFrame" title="Jornada ENEM — jogo de revisão" src="jogo-revisao.html" style="display:block;width:100%;height:900px;border:0;margin-top:12px;border-radius:18px"></iframe>';
-  V.settings = '<div class="settings-head"><div><div class="eyebrow">Seu espaço, seu jeito</div><h2>Configurações</h2><p class="muted">Personalize a atmosfera do Study Space sem alterar seus materiais ou seu progresso.</p></div><span class="settings-mark">✦</span></div>'
-    + '<div class="grid settings-lower"><section class="card s6"><div class="eyebrow">02 · Iluminação</div><h3>Modo de visualização</h3><p class="muted small">O modo escuro mantém o painel lateral profundo e confortável.</p><div class="settings-mode"><button type="button" data-mode-choice="light">☀ Claro</button><button type="button" data-mode-choice="dark">☾ Escuro</button></div></section>'
-    + '<section class="card s6"><div class="eyebrow">03 · Conta</div><h3>Sincronização na nuvem</h3><p class="muted small">Acesse sua conta para manter seus estudos sincronizados.</p><button type="button" id="settingsOpenCloud">☁ Abrir conta e nuvem</button><p class="muted small">Seus dados também continuam salvos neste navegador.</p></section>'
-    + '<section class="card s12 settings-backup"><div class="eyebrow">04 · Segurança dos dados</div><h3>Backup dos estudos</h3><p class="muted small">Guarde uma cópia dos seus registros, redações e progresso.</p><button type="button" class="ghost" id="settingsBackup">↓ Baixar backup dos estudos</button></section></div>';
+  V.settings = '<div class="settings-hero"><div class="settings-hero-icon">✦</div><div><div class="eyebrow">STUDY SPACE · PERSONALIZAÇÃO</div><h2>Seu espaço de estudos</h2><p>Deixe tudo confortável para sua rotina. Suas escolhas não alteram seus materiais nem seu progresso.</p></div></div>'
+    + '<div class="settings-grid"><section class="settings-card settings-appearance"><div class="settings-card-icon">☼</div><div class="settings-card-body"><div class="eyebrow">APARÊNCIA</div><h3>Modo de visualização</h3><p>Escolha a iluminação ideal para estudar de dia ou à noite.</p><div class="settings-mode"><button type="button" data-mode-choice="light">☀ Claro</button><button type="button" data-mode-choice="dark">☾ Escuro</button></div></div></section>'
+    + '<section class="settings-card"><div class="settings-card-icon">☁</div><div class="settings-card-body"><div class="eyebrow">SINCRONIZAÇÃO</div><h3>Sua conta e seus aparelhos</h3><p>Mantenha seus estudos sincronizados para continuar de onde parou.</p><button type="button" class="settings-action" id="settingsOpenCloud">Abrir conta e nuvem <span>↗</span></button><small>Seus dados também ficam salvos neste navegador.</small></div></section>'
+    + '<section class="settings-card settings-backup"><div class="settings-card-icon">⇩</div><div class="settings-card-body"><div class="eyebrow">SEGURANÇA</div><h3>Backup dos estudos</h3><p>Baixe uma cópia dos seus registros, redações e progresso.</p><button type="button" class="settings-action" id="settingsBackup">Baixar backup <span>↓</span></button></div></section></div>';
     $("views").innerHTML = VIEWS.map(v => '<section class="view" id="v-'+v[0]+'">'+V[v[0]]+'</section>').join("");
 }
 
