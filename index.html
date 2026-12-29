@@ -588,6 +588,17 @@ body.dark .lang-word small{color:#c6a0c1}
 @media(max-width:760px){.lang-connective-grid{grid-template-columns:1fr}.lang-form{grid-template-columns:1fr 1fr}.lang-form button{grid-column:1/-1}}
 @media(max-width:520px){.lang-word-grid,.lang-saved-list{grid-template-columns:1fr}.lang-hero{padding:18px;border-radius:20px}.lang-orb{width:58px;height:58px;border-radius:19px;font-size:17px}.lang-switch{width:100%}.lang-switch button{flex:1;justify-content:center;padding:10px 8px}.lang-notebook{padding:15px}.lang-form{grid-template-columns:1fr}.lang-form button{grid-column:auto}}
 </style>
+<style id="n1000-comment-style">
+#red-n1000 .n-essay-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#red-n1000 .n-comment-toggle{background:#76566f;color:#fff;border:1px solid #76566f;padding:9px 13px;font-size:12px}
+#red-n1000 .n-comment-panel{padding:18px 22px;border-top:1px solid var(--line);background:linear-gradient(180deg,var(--soft),var(--panel))}
+#red-n1000 .n-comment-panel[hidden]{display:none!important}
+#red-n1000 .n-comment-source{font-size:11px;font-weight:750;letter-spacing:.04em;color:var(--muted);margin-bottom:12px}
+#red-n1000 .n-comment-body{display:grid;gap:12px}
+#red-n1000 .n-comment-body p{margin:0;white-space:pre-wrap;line-height:1.75;font-size:13.5px;color:var(--ink)}
+body.dark #red-n1000 .n-comment-panel{background:linear-gradient(180deg,#302a36,var(--panel))}
+@media(max-width:650px){#red-n1000 .n-essay-actions{justify-content:flex-start;width:100%}#red-n1000 .n-comment-panel{padding:15px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -640,6 +651,13 @@ const EXTRA_YOUTUBE_CHANNELS = [
   ]},
   {subject:"Geral / Várias matérias",channels:[
     {name:"Ciência Todo Dia",url:"https://www.youtube.com/c/CienciaTodoDia/videos",q:"https://www.youtube.com/results?search_query=Ci%C3%AAncia+Todo+Dia+ENEM"}
+  ]}
+  ,{subject:"Redação",color:"c-red",channels:[
+    {name:"Português não é Fácil",url:"https://www.youtube.com/@portugu%C3%AAsn%C3%A3o%C3%A9f%C3%A1cil",q:"https://www.youtube.com/results?search_query=Portugu%C3%AAs+n%C3%A3o+%C3%A9+F%C3%A1cil+redação+ENEM"},
+    {name:"Luma e Ponto",url:"https://www.youtube.com/@lumaeponto",q:"https://www.youtube.com/results?search_query=Luma+e+Ponto+redação+ENEM"}
+  ]},
+  {subject:"Inglês",color:"c-ing",channels:[
+    {name:"Prof. Celso Vieira",url:"https://www.youtube.com/@profe.celsovieira",q:"https://www.youtube.com/results?search_query=Prof.+Celso+Vieira+inglês+ENEM"}
   ]}
 ];
 EXTRA_YOUTUBE_CHANNELS.forEach(extra=>{
@@ -1048,7 +1066,7 @@ function renderRep(){
 /* ---------- canais, redação, universidades ---------- */
 function renderCanais(){
   const f = $("chSel").value;
-  $("chBody").innerHTML = DATA.YOUTUBE_CHANNELS.filter(g => !f || g.subject === f).map(g => '<div class="card '+g.color.replace("c-","c-")+'" style="margin-bottom:14px;background:var(--'+({"c-mat":"mat","c-fis":"fis","c-qui":"qui","c-bio":"bio","c-hist":"hist","c-geo":"geo","c-port":"port","c-lit":"lit","c-red":"red","c-soc":"soc"}[g.color]||"sim")+')"><h3>'+esc(g.subject)+' <span class="muted small">· '+g.channels.length+' canais</span></h3><div class="ch-grid">'+g.channels.map(ch => '<div class="card" style="box-shadow:none"><div style="font-weight:750">'+esc(ch.name)+'</div><div class="row" style="margin-top:8px;justify-content:flex-start"><a class="btn" href="'+esc(ch.url)+'" target="_blank" rel="noopener">Abrir canal ↗</a><a class="btn ghost" href="'+esc(ch.q)+'" target="_blank" rel="noopener">Buscar aulas</a></div></div>').join("")+'</div></div>').join("");
+  $("chBody").innerHTML = DATA.YOUTUBE_CHANNELS.filter(g => !f || g.subject === f).map(g => '<div class="card '+g.color.replace("c-","c-")+'" style="margin-bottom:14px;background:var(--'+({"c-mat":"mat","c-fis":"fis","c-qui":"qui","c-bio":"bio","c-hist":"hist","c-geo":"geo","c-port":"port","c-lit":"lit","c-red":"red","c-soc":"soc","c-ing":"ing"}[g.color]||"sim")+')"><h3>'+esc(g.subject)+' <span class="muted small">· '+g.channels.length+' canais</span></h3><div class="ch-grid">'+g.channels.map(ch => '<div class="card" style="box-shadow:none"><div style="font-weight:750">'+esc(ch.name)+'</div><div class="row" style="margin-top:8px;justify-content:flex-start"><a class="btn" href="'+esc(ch.url)+'" target="_blank" rel="noopener">Abrir canal ↗</a><a class="btn ghost" href="'+esc(ch.q)+'" target="_blank" rel="noopener">Buscar aulas</a></div></div>').join("")+'</div></div>').join("");
 }
 function renderRed(){
   $("compList").innerHTML = DATA.COMPETENCIAS_ENEM.map((c,i) => '<div class="card competence-card comp-'+i+'"><div class="row"><div><div class="eyebrow">'+esc(c.num)+' · '+esc(c.pts)+'</div><h3 style="margin:2px 0">'+esc(c.title)+'</h3></div></div><p class="small">'+esc(c.desc)+'</p><div class="box" style="background:var(--soft);color:inherit"><b>Dica prática:</b> '+esc(c.tip)+'</div><div class="stack" style="margin-top:10px">'+["Domino a norma padrão e os períodos estão completos","Atendi ao tema completo e usei repertório produtivo","Tese clara, argumentos coerentes e aprofundados","Conectivos variados entre e dentro dos parágrafos","Proposta com agente, ação, meio, detalhamento e finalidade"].slice(i,i+1).map(t => '<label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:17px;height:17px;padding:0" data-rv="c'+i+'"'+(S.chk["rv_c"+i]?' checked':'')+'>'+t+'</label>').join("")+'</div></div>').join("");
@@ -1776,6 +1794,7 @@ setInterval(()=>{if(!document.hidden&&studyCloudSession)syncCloudNow();},60000);
 initializeCloud();
 </script>
 
+<script src="cartilhas-comentadas.js"></script>
 <div id="n1000Toast">Copiado!</div>
 <script>
 (function(){
@@ -1798,12 +1817,13 @@ function render(){
  const g=N1000.find(x=>x.year===selectedYear), root=el("n1000Container");
  const essays=(g?.themes||[]).flatMap(t=>t.essays.map(e=>({...e,theme:t.theme})));
  const active=selectedEssay!==null?essays[selectedEssay]:null;
+ const cartilha=active?(window.CARTILHA_COMMENTS||[]).find(c=>c.year===selectedYear&&c.siteAuthor===active.author):null;
  root.innerHTML='<div class="tabs schedule-tabs n-year-tabs" aria-label="Escolher ano">'+["2026","2025","2024","2023","2022","2021","2020"].map(y=>'<button type="button" class="'+(y===selectedYear?'active':'')+'" data-year1000="'+y+'">'+y+'</button>').join('')+'</div>'+
  (selectedYear==="2026"?'<div class="n-empty"><span>✦</span><b>Coletânea de 2026</b><p>Aguardando a divulgação das redações.</p></div>':'')+
  ((g?.themes||[]).length?'<div class="n-theme-list">'+g.themes.map((t,i)=>'<div class="n-theme"><span class="n-theme-number">TEMA 0'+(i+1)+'</span><b>'+esc(t.theme)+'</b><span class="n-theme-count">'+t.essays.length+' redações</span></div>').join('')+'</div>':'')+
  (essays.length?'<div class="n-author-heading"><div><span class="n-kicker">COLETÂNEA '+selectedYear+'</span><h3>Escolha uma redação</h3><p class="muted small">Selecione o nome para abrir o texto completo.</p></div><span class="n-total">'+essays.length+' autores</span></div><div class="n-author-grid">'+essays.map((e,i)=>'<button type="button" class="n-author '+(selectedEssay===i?'selected':'')+'" data-essay1000="'+i+'"><span class="n-author-icon">✎</span><span class="n-author-copy"><b>'+esc(e.author)+'</b><small>'+esc(e.theme)+'</small></span><span class="n-author-arrow">↗</span></button>').join('')+'</div>':'')+
- (active?'<article class="n-essay"><header class="n-essay-top"><div><span class="n-kicker">REDAÇÃO NOTA 1000 · '+selectedYear+'</span><h3>'+esc(active.author)+'</h3><p>'+esc(active.theme)+'</p></div><span class="n-paragraph-count">'+active.paragraphs.length+' parágrafos</span></header><div class="n-essay-body">'+active.paragraphs.map((p,i)=>'<p><span class="n-paragraph-number">0'+(i+1)+'</span><span>'+esc(p)+'</span></p>').join('')+'</div></article>':'');
- root.onclick=e=>{const y=e.target.closest('[data-year1000]'),a=e.target.closest('[data-essay1000]');if(y){selectedYear=y.dataset.year1000;selectedEssay=null;render();}else if(a){selectedEssay=+a.dataset.essay1000;render();}};
+ (active?'<article class="n-essay"><header class="n-essay-top"><div><span class="n-kicker">REDAÇÃO NOTA 1000 · '+selectedYear+'</span><h3>'+esc(active.author)+'</h3><p>'+esc(active.theme)+'</p></div><div class="n-essay-actions">'+(cartilha?'<button type="button" class="n-comment-toggle" data-cartilha-toggle aria-expanded="false">Ver cartilha comentada</button>':'')+'<span class="n-paragraph-count">'+active.paragraphs.length+' parágrafos</span></div></header>'+(cartilha?'<section class="n-comment-panel" id="n1000CommentPanel" hidden><div class="n-comment-source">Cartilha Redação a Mil · edição '+esc(cartilha.edition)+' · páginas '+esc(cartilha.pages.join("–"))+'</div><div class="n-comment-body">'+cartilha.comment.split(/\n\s*\n/).map(p=>'<p>'+esc(p)+'</p>').join('')+'</div></section>':'')+'<div class="n-essay-body">'+active.paragraphs.map((p,i)=>'<p><span class="n-paragraph-number">0'+(i+1)+'</span><span>'+esc(p)+'</span></p>').join('')+'</div></article>':'');
+ root.onclick=e=>{const c=e.target.closest('[data-cartilha-toggle]');if(c){const panel=root.querySelector('#n1000CommentPanel');if(panel){panel.hidden=!panel.hidden;c.setAttribute('aria-expanded',String(!panel.hidden));c.textContent=panel.hidden?'Ver cartilha comentada':'Ocultar cartilha comentada';}return;}const y=e.target.closest('[data-year1000]'),a=e.target.closest('[data-essay1000]');if(y){selectedYear=y.dataset.year1000;selectedEssay=null;render();}else if(a){selectedEssay=+a.dataset.essay1000;render();}};
 }
 
 render();
