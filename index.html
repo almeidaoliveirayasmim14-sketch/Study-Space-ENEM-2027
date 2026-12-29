@@ -600,27 +600,35 @@ body.dark #red-n1000 .n-comment-panel{background:linear-gradient(180deg,#302a36,
 @media(max-width:650px){#red-n1000 .n-essay-actions{justify-content:flex-start;width:100%}#red-n1000 .n-comment-panel{padding:15px}}
 </style>
 <style id="theme-surface-system">
-body{--side:var(--theme-side)}body .sidebar{background:var(--theme-side)!important}
-body .nav button.active,body .nav button:hover{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-body .brand-mark{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-body button:not(.ghost):not(.soft):not(.danger),body a.btn:not(.ghost){background-color:var(--theme-deep)}
-body .home-hero{background:var(--theme-hero);border-color:var(--theme-soft)}
-body .home-hero button{background:var(--theme-deep)!important;color:#fff!important}
-body .tabs button.active{background:var(--theme-deep);border-color:var(--theme-deep);color:#fff}
-#v-settings .settings-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:22px 24px;border-radius:22px;background:var(--theme-hero);border:1px solid var(--theme-soft)}
-#v-settings .settings-head h2{margin:3px 0;font-size:clamp(24px,3vw,32px)}#v-settings .settings-head p{margin:4px 0 0}
+/* Paleta altera somente detalhes cromáticos; estrutura, painel lateral e cores das matérias ficam intactos. */
+#v-settings .settings-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding:22px 24px;border-radius:22px;background:var(--theme-hero);border:1px solid var(--line)}
+#v-settings .settings-head h2{margin:3px 0;font-size:clamp(24px,3vw,32px)}
+#v-settings .settings-head p{margin:4px 0 0}
 #v-settings .settings-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:var(--theme-soft);color:var(--theme-deep);font-size:27px;flex:none}
-#v-settings .settings-appearance{margin-bottom:14px}#v-settings .theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+#v-settings .settings-appearance{margin-bottom:14px}
+#v-settings .theme-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 #v-settings .theme-option{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;min-width:0;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:none}
 #v-settings .theme-option:hover{border-color:var(--theme-accent);background:var(--soft)}
-#v-settings .theme-option.active{border:2px solid var(--theme-accent);padding:12px;background:var(--theme-soft);color:var(--theme-deep)}
-#v-settings .theme-option b{font-size:13px}#v-settings .theme-option small{font-size:11px;font-weight:500;color:var(--muted)}
-#v-settings .theme-preview{display:flex;width:100%;height:34px;gap:4px;margin-bottom:5px}#v-settings .theme-preview i{display:block;flex:1;border-radius:7px;background:var(--sw)}
+#v-settings .theme-option.active{border:2px solid var(--theme-accent);padding:12px;background:var(--theme-soft);color:var(--ink)}
+#v-settings .theme-option b{font-size:13px}
+#v-settings .theme-option small{font-size:11px;font-weight:500;color:var(--muted)}
+#v-settings .theme-preview{display:flex;width:100%;height:34px;gap:4px;margin-bottom:5px}
+#v-settings .theme-preview i{display:block;flex:1;border-radius:7px;background:var(--sw)}
 #v-settings .settings-mode{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 #v-settings .settings-mode button{background:var(--soft)!important;color:var(--ink)!important;border:1px solid var(--line)}
-#v-settings .settings-mode button.active{background:var(--theme-soft)!important;color:var(--theme-deep)!important;border:1px solid var(--theme-accent);box-shadow:inset 0 0 0 1px var(--theme-accent)}
-#v-settings .settings-lower{margin-top:14px}#v-settings .settings-lower .card{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-#v-settings .settings-lower .card p{margin:0 0 5px}#v-settings .settings-lower .card button{margin-top:4px}
+#v-settings .settings-mode button.active{background:var(--theme-soft)!important;color:var(--ink)!important;border:1px solid var(--theme-accent);box-shadow:inset 0 0 0 1px var(--theme-accent)}
+#v-settings .settings-lower{margin-top:14px}
+#v-settings .settings-lower .card{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+#v-settings .settings-lower .card p{margin:0 0 5px}
+#v-settings .settings-lower .card button{margin-top:4px}
+body .nav button.active,body .nav button:hover{background:var(--theme-soft);color:var(--theme-deep)}
+body .brand-mark{background:var(--theme-soft);color:var(--theme-deep)}
+body .tabs button.active{background:var(--theme-deep);border-color:var(--theme-deep);color:#fff}
+body .home-hero{border-color:var(--theme-soft)}
+body .timer-dial{background:conic-gradient(from -90deg,var(--theme-accent) 0deg var(--dial-progress),var(--soft) var(--dial-progress) 360deg)}
+body .timer-face{background:var(--panel);color:var(--ink)}
+body .timer-card #tStart{background:var(--theme-deep);color:#fff}
+body :focus-visible{outline-color:var(--theme-accent)}
 @media(max-width:700px){#v-settings .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#v-settings .settings-head{padding:17px}}
 @media(max-width:390px){#v-settings .theme-grid{grid-template-columns:1fr}}
 </style><style id="schedule-day-polish">
@@ -649,38 +657,7 @@ html,*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-tra
 #v-settings .settings-reset button{border:1px solid var(--line);background:var(--soft)!important;color:var(--ink)!important}
 #v-settings .settings-reset button:hover{border-color:var(--theme-accent);background:var(--theme-soft)!important;color:var(--theme-deep)!important}
 </style>
-<style id="cohesive-theme-overrides">
-/* Interface uses the selected palette; subject and thematic-axis colors remain semantic. */
-body{--theme-on-deep:#fff;--theme-border:color-mix(in srgb,var(--theme-accent) 28%,var(--line));--theme-glow:color-mix(in srgb,var(--theme-accent) 18%,transparent)}
-body.dark{--theme-on-deep:#fff;--theme-border:color-mix(in srgb,var(--theme-accent) 34%,var(--line))}
-body .nav button.active,body .nav button:hover{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-body .brand-mark,body .settings-mark{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-body button:not(.ghost):not(.soft):not(.danger):not(.theme-option),body a.btn:not(.ghost){background:var(--theme-deep)!important;color:var(--theme-on-deep)!important;border-color:var(--theme-deep)!important}
-body .tabs button{background:transparent!important;color:var(--muted)!important;border-color:transparent!important}
-body .tabs button.active{background:var(--theme-deep)!important;color:#fff!important;border-color:var(--theme-deep)!important}
-body button.ghost,body button.soft{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
-body button.ghost:hover,body button.soft:hover{border-color:var(--theme-accent)!important;background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-body .home-hero{background:var(--theme-hero)!important;border-color:var(--theme-border)!important;color:var(--ink)!important}
-body .home-hero h2,body .home-hero p,body .home-hero .hero-kicker{color:var(--ink)!important}
-body .home-hero button{background:var(--theme-deep)!important;color:#fff!important}
-body .progress i,body .bar i,body .progress-bar i{background:var(--theme-accent)!important}
-body .timer-card{background:var(--theme-hero)!important;border:1px solid var(--theme-border)!important;color:var(--ink)!important;box-shadow:0 8px 28px var(--theme-glow)!important}
-body .timer-dial{background:conic-gradient(from -90deg,var(--theme-accent) 0deg var(--dial-progress),var(--theme-soft) var(--dial-progress) 360deg)!important;box-shadow:0 5px 18px var(--theme-glow)!important}
-body .timer-face{background:var(--panel)!important;border:1px solid var(--theme-border)!important;color:var(--ink)!important}
-body .timer-card .eyebrow,body .timer-card #timerStatus,body .timer-card .dial-caption{color:var(--muted)!important}
-body .timer-card input,body .timer-card select{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--theme-border)!important}
-body .timer-card #tStart{background:var(--theme-deep)!important;color:#fff!important}
-body .timer-card .ghost,body .timer-card .soft{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--theme-border)!important}
-body .timer-card .timer-clock{color:var(--ink)!important}
-body .theme-option.active{background:var(--theme-soft)!important;color:var(--theme-deep)!important;border-color:var(--theme-accent)!important}
-body :focus-visible{outline-color:var(--theme-accent)!important}
-body.dark .home-hero h2,body.dark .home-hero p,body.dark .home-hero .hero-kicker{color:var(--ink)!important}
-@media(max-width:950px){
- body .sidebar{background:color-mix(in srgb,var(--theme-side) 90%,transparent)!important;border-color:var(--theme-border)!important}
- body #nav button{color:var(--ink)!important}
- body #nav button.active,body #nav button:hover{background:var(--theme-soft)!important;color:var(--theme-deep)!important}
-}
-</style>
+
 </head>
 <body>
 <div class="app">
@@ -848,11 +825,11 @@ function build(){
   V.jogo = '<button class="game-back" data-go="flash">← Voltar à revisão</button><iframe id="studyGameFrame" title="Jornada ENEM — jogo de revisão" src="jogo-revisao.html" style="display:block;width:100%;height:900px;border:0;margin-top:12px;border-radius:18px"></iframe>';
   V.settings = '<div class="settings-head"><div><div class="eyebrow">Seu espaço, seu jeito</div><h2>Configurações</h2><p class="muted">Personalize a atmosfera do Study Space sem alterar seus materiais ou seu progresso.</p></div><span class="settings-mark">✦</span></div>'
     + '<section class="card settings-appearance"><div class="row"><div><div class="eyebrow">01 · Aparência</div><h3>Escolha uma paleta</h3><p class="muted small">As cores mudam os detalhes da interface. As cores das matérias e dos eixos continuam iguais.</p></div><span class="pill">6 temas</span></div><div class="theme-grid">'
-    + '<button type="button" class="theme-option" data-theme-choice="jardim"><span class="theme-preview"><i style="--sw:#e9c6d9"></i><i style="--sw:#d8cbed"></i><i style="--sw:#c6ddec"></i><i style="--sw:#cce3d3"></i><i style="--sw:#f1dfaa"></i></span><b>Jardim Pastel</b><small>O colorido suave original</small></button>'
-    + '<button type="button" class="theme-option" data-theme-choice="rose"><span class="theme-preview"><i style="--sw:#e7b7c8"></i><i style="--sw:#d98ca5"></i><i style="--sw:#bd718b"></i><i style="--sw:#8f536d"></i><i style="--sw:#573548"></i></span><b>Romance Rosé</b><small>Rosa, cereja e vinho</small></button>'
-    + '<button type="button" class="theme-option" data-theme-choice="blue"><span class="theme-preview"><i style="--sw:#d7e5f2"></i><i style="--sw:#b6cde2"></i><i style="--sw:#8eabc9"></i><i style="--sw:#6485a8"></i><i style="--sw:#3c5877"></i></span><b>Brisa Azul</b><small>Azuis calmos e acinzentados</small></button>'
-    + '<button type="button" class="theme-option" data-theme-choice="sun"><span class="theme-preview"><i style="--sw:#f5e7bd"></i><i style="--sw:#efd29a"></i><i style="--sw:#e4b875"></i><i style="--sw:#d59658"></i><i style="--sw:#a96e43"></i></span><b>Sol de Âmbar</b><small>Baunilha, mel e pêssego</small></button>'
-    + '<button type="button" class="theme-option" data-theme-choice="green"><span class="theme-preview"><i style="--sw:#d9e9dc"></i><i style="--sw:#bad6c3"></i><i style="--sw:#9cbea9"></i><i style="--sw:#719b82"></i><i style="--sw:#496e5a"></i></span><b>Jardim Botânico</b><small>Sálvia e folhas suaves</small></button>'
+    + '<button type="button" class="theme-option" data-theme-choice="jardim"><span class="theme-preview"><i style="--sw:#f0c8d8"></i><i style="--sw:#d9c9ee"></i><i style="--sw:#c5e1e8"></i><i style="--sw:#cce6d3"></i><i style="--sw:#f3e2b8"></i></span><b>Colorido</b><small>O pastel colorido original</small></button>'
+    + '<button type="button" class="theme-option" data-theme-choice="rose"><span class="theme-preview"><i style="--sw:#f4dce5"></i><i style="--sw:#e9b9cc"></i><i style="--sw:#d795ad"></i><i style="--sw:#bd718b"></i><i style="--sw:#704354"></i></span><b>Rosa</b><small>Rosa suave e rosé</small></button>'
+    + ''
+    + ''
+    + ''
     + '<button type="button" class="theme-option" data-theme-choice="lilac"><span class="theme-preview"><i style="--sw:#ded6ee"></i><i style="--sw:#bfb0dc"></i><i style="--sw:#a9cdbb"></i><i style="--sw:#83b49a"></i><i style="--sw:#8273aa"></i></span><b>Lavanda & Menta</b><small>Lilás com verde fresco</small></button></div></section>'
     + '<div class="grid settings-lower"><section class="card s6"><div class="eyebrow">02 · Iluminação</div><h3>Modo de visualização</h3><p class="muted small">O modo escuro mantém o painel lateral profundo e confortável.</p><div class="settings-mode"><button type="button" data-mode-choice="light">☀ Claro</button><button type="button" data-mode-choice="dark">☾ Escuro</button></div></section>'
     + '<section class="card s6"><div class="eyebrow">03 · Conta</div><h3>Sincronização na nuvem</h3><p class="muted small">Acesse sua conta para manter seus estudos sincronizados.</p><button type="button" id="settingsOpenCloud">☁ Abrir conta e nuvem</button><p class="muted small">Seus dados também continuam salvos neste navegador.</p></section>'
@@ -1373,20 +1350,17 @@ function arrangeReview(){
   reps.forEach(r=>{const old=DATA.REPERTORIOS_DATA.find(x=>norm(x.title)===norm(r.title));if(old){old.example=r.example;old.source=r.source;}else DATA.REPERTORIOS_DATA.push(r);});
 }
 /* ---------- início ---------- */
-S.theme=S.theme||"jardim";
+if(!["jardim","rose","lilac"].includes(S.theme))S.theme="jardim";
 const THEME_PALETTES={
-jardim:{light:["#c58baa","#ead7e2","#503447","#241c27","linear-gradient(112deg,#f8e5ed,#eee4f6 58%,#e0edf0)"],dark:["#d6a5c1","#493342","#f4dce9","#17131b","linear-gradient(112deg,#493442,#3d344f 58%,#34404a)"]},
-rose:{light:["#bd718b","#f0d9e2","#573548","#251821","linear-gradient(112deg,#f6e1e9,#ead3df 58%,#e6dbe5)"],dark:["#d795ad","#4b2c3b","#f8e6ee","#1b1218","linear-gradient(112deg,#49303d,#392333 58%,#30232e)"]},
-blue:{light:["#7898b9","#dce8f3","#30465e","#19232f","linear-gradient(112deg,#e2edf6,#d5e3ef 58%,#e2eaf0)"],dark:["#9bb9d5","#293b50","#e0edf8","#111a24","linear-gradient(112deg,#2e4054,#27384b 58%,#26333d)"]},
-sun:{light:["#c28d4e","#f4e7cf","#5b4328","#2b2117","linear-gradient(112deg,#f8edcf,#f3e1c2 58%,#f4dfd0)"],dark:["#ddb477","#493722","#fff0d5","#1e1812","linear-gradient(112deg,#493a28,#403325 58%,#49352b)"]},
-green:{light:["#7fa58d","#dcebe1","#345344","#192720","linear-gradient(112deg,#e4efe5,#d8e9df 58%,#e2ece3)"],dark:["#a0c5ad","#2d4738","#e4f2e8","#121d17","linear-gradient(112deg,#304739,#293f34 58%,#293c35)"]},
-lilac:{light:["#9584b8","#e8e2f2","#473d5c","#211d2d","linear-gradient(112deg,#eee8f7,#e3e0f1 58%,#dcebe4)"],dark:["#b8a8d8","#3d354e","#eee8fa","#181522","linear-gradient(112deg,#40364f,#37334a 58%,#2d453b)"]}
+ jardim:{light:["#a88bbd","#eee6f3","#594568","#18181a","linear-gradient(112deg,#f8e5ed,#eee4f6 58%,#e0edf0)"],dark:["#c8afd9","#382f43","#eadff4","#18181a","linear-gradient(112deg,#352c3b,#302d43 58%,#273747)"]},
+ rose:{light:["#bd718b","#f0d9e2","#704354","#18181a","linear-gradient(112deg,#f6e1e9,#ead3df 58%,#e6dbe5)"],dark:["#d795ad","#432b37","#f7e5ed","#18181a","linear-gradient(112deg,#392832,#352431 58%,#30232e)"]},
+ lilac:{light:["#9584b8","#e8e2f2","#55466f","#18181a","linear-gradient(112deg,#eee8f7,#e3e0f1 58%,#e5e0ef)"],dark:["#b8a8d8","#393247","#eee8fa","#18181a","linear-gradient(112deg,#373044,#302d40 58%,#2d3440)"]}
 };
 function applyAppearance(){
  const colors=(THEME_PALETTES[S.theme]||THEME_PALETTES.jardim)[S.dark?"dark":"light"];
  document.body.classList.toggle("dark",!!S.dark);
  const root=document.body.style;
- root.setProperty("--theme-accent",colors[0]);root.setProperty("--theme-soft",colors[1]);root.setProperty("--theme-deep",colors[2]);root.setProperty("--theme-side",colors[3]);root.setProperty("--theme-hero",colors[4]);root.setProperty("--side",colors[3]);
+ root.setProperty("--theme-accent",colors[0]);root.setProperty("--theme-soft",colors[1]);root.setProperty("--theme-deep",colors[2]);root.setProperty("--theme-side",colors[3]);root.setProperty("--theme-hero",colors[4]);
  document.querySelectorAll("[data-theme-choice]").forEach(b=>{const on=b.dataset.themeChoice===S.theme;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
  document.querySelectorAll("[data-mode-choice]").forEach(b=>{const on=b.dataset.modeChoice===(S.dark?"dark":"light");b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
 }
