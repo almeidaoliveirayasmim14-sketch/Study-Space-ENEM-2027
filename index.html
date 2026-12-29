@@ -492,6 +492,54 @@ button:not(:disabled):active,a.btn:active{transform:scale(.95)}
 #n1000Toast{position:fixed;right:18px;bottom:18px;background:#3d303f;color:#fff9fd;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:80}
 #n1000Toast.show{opacity:1}
 </style>
+
+<style>
+/* Idiomas — cartões suaves com profundidade inspirada no iOS */
+#matLang{max-width:100%;padding:4px 1px 18px}
+.lang-hero{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:clamp(20px,3vw,30px);margin:8px 0 16px;border:1px solid rgba(255,255,255,.72);border-radius:25px;background:linear-gradient(125deg,#f8eaf1 0%,#eeeafa 58%,#e6effc 100%);box-shadow:0 2px 5px rgba(255,255,255,.9) inset,0 12px 28px rgba(85,75,120,.12);color:#302c3c}
+.lang-kicker{display:block;font-size:10px;font-weight:800;letter-spacing:1.35px;color:#8a718d}
+.lang-hero h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em;margin:5px 0 3px}
+.lang-hero p{margin:0;color:#696273;font-size:13px;max-width:480px}
+.lang-orb{width:76px;height:76px;flex:none;border-radius:24px;display:grid;place-items:center;font-size:21px;font-weight:850;letter-spacing:-1px;color:#765c83;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,255,255,.48));box-shadow:0 8px 18px rgba(92,74,116,.13),inset 0 1px 1px #fff}
+.lang-switch{display:flex;gap:8px;padding:5px;background:var(--soft);border:1px solid var(--line);border-radius:17px;width:fit-content;max-width:100%;margin:0 0 22px;box-shadow:inset 0 1px 2px rgba(0,0,0,.035)}
+.lang-switch button{display:flex;align-items:center;gap:8px;padding:10px 17px;border-radius:12px;background:transparent;color:var(--muted);box-shadow:none;font-size:13px}
+.lang-switch button.active{background:var(--panel);color:var(--ink);box-shadow:0 2px 5px rgba(35,30,50,.09),0 1px 1px rgba(35,30,50,.04)}
+.lang-section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:20px 2px 11px}
+.lang-section-head h3,.lang-notebook h3{margin:3px 0 0;font-size:19px;letter-spacing:-.035em}
+.lang-count{font-size:11px;color:var(--muted);background:var(--soft);border:1px solid var(--line);padding:5px 10px;border-radius:30px}
+.lang-word-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lang-word{padding:13px 14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 2px 4px rgba(30,25,45,.025),0 7px 18px rgba(45,38,65,.045);min-width:0}
+.lang-word div,.lang-saved-word div{display:grid;gap:2px}
+.lang-word b,.lang-saved-word b{font-size:13px}
+.lang-word span,.lang-saved-word span{font-size:12.5px;color:var(--muted)}
+.lang-word small{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:10.5px;color:#94738f}
+.lang-connective-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lang-connective{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);box-shadow:0 3px 12px rgba(45,38,65,.045)}
+.lang-index{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:9px;background:#eee7f5;color:#785f87;font-size:10px;font-weight:800}
+.lang-connective p{font-size:12px;line-height:1.55;margin:2px 0;color:var(--muted)}
+.lang-notebook{margin-top:20px;padding:19px;border:1px solid var(--line);border-radius:21px;background:var(--panel);box-shadow:0 2px 5px rgba(30,25,45,.025),0 10px 25px rgba(45,38,65,.06)}
+.lang-notebook-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang-notebook-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.lang-book-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#f3e9f2;color:#8c6888;font-size:20px}
+.lang-form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:9px;align-items:end;margin-top:16px}
+.lang-form label{display:grid;gap:5px;font-size:11px;font-weight:700;color:var(--muted)}
+.lang-form input{font-size:13px;min-width:0}
+.lang-form button{height:41px;white-space:nowrap;padding:9px 13px;background:#765e82;color:white;box-shadow:0 4px 10px rgba(95,72,112,.2)}
+.lang-saved-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.lang-saved-word{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border-radius:13px;background:var(--soft);border:1px solid var(--line)}
+.lang-delete{width:27px;height:27px;padding:0;border-radius:9px;background:transparent;color:var(--muted);font-size:19px}
+.lang-empty{font-size:12px;color:var(--muted);padding:10px 2px;margin:0}
+.lang-source{margin:12px 2px}
+body.dark .lang-hero{background:linear-gradient(125deg,#382b3b,#302d43 58%,#273747);border-color:#514458;color:#f6eff8;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+body.dark .lang-hero p{color:#c5b9cb}
+body.dark .lang-kicker{color:#c6a8c8}
+body.dark .lang-orb{background:linear-gradient(145deg,#51445d,#393344);color:#ead9ee;box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px 1px rgba(255,255,255,.12)}
+body.dark .lang-switch button.active{box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.dark .lang-index,body.dark .lang-book-icon{background:#403548;color:#e2c9e4}
+body.dark .lang-word small{color:#c6a0c1}
+@media(max-width:760px){.lang-connective-grid{grid-template-columns:1fr}.lang-form{grid-template-columns:1fr 1fr}.lang-form button{grid-column:1/-1}}
+@media(max-width:520px){.lang-word-grid,.lang-saved-list{grid-template-columns:1fr}.lang-hero{padding:18px;border-radius:20px}.lang-orb{width:58px;height:58px;border-radius:19px;font-size:17px}.lang-switch{width:100%}.lang-switch button{flex:1;justify-content:center;padding:10px 8px}.lang-notebook{padding:15px}.lang-form{grid-template-columns:1fr}.lang-form button{grid-column:auto}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1718,12 +1766,13 @@ let matLanguage="Espanhol";
 function drawLanguage(){
  const root=$("matLang"),d=langData[matLanguage]; if(!root)return;
  S.vocab=Array.isArray(S.vocab)?S.vocab:[];
- root.innerHTML='<div class="row" id="langSelect">'+Object.keys(langData).map(l=>'<button class="'+(l===matLanguage?'':'ghost')+'" data-language="'+l+'">'+l+'</button>').join('')+'</div><div class="card"><details open><summary><b>Falsos cognatos</b></summary>'+d.f.map(v=>{const [w,m,t]=v.split('|');return '<p><b>'+esc(w)+':</b> '+esc(m)+(t?' <span class="muted">('+esc(t)+')</span>':'')+'</p>'}).join('')+'</details></div><div class="card"><details><summary><b>Conectivos essenciais</b></summary>'+d.c.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details></div><div class="card"><h3>Meu Caderno de Vocabulário</h3><form id="vocabForm" class="stack"><select name="language"><option>Espanhol</option><option>Inglês</option></select><input name="word" required placeholder="Palavra"><input name="meaning" required placeholder="Significado/Contexto"><button>Adicionar palavra</button></form><div id="vocabList"></div></div><p class="muted small">Fontes: <a href="https://brasilescola.uol.com.br/espanhol/falso-amigo.htm" target="_blank">Brasil Escola</a> · <a href="https://www.todamateria.com.br/falsos-cognatos-no-espanhol-falsos-amigos/" target="_blank">Toda Matéria</a></p>';
- $("vocabForm").elements.language.value=matLanguage;
- function list(){ $("vocabList").innerHTML=S.vocab.map((v,i)=>v.language===matLanguage?'<p><b>'+esc(v.word)+'</b> — '+esc(v.meaning)+' <button class="ghost" data-delv="'+i+'">Excluir</button></p>':'').join(''); }
+ const words=d.f.map(v=>{const [w,m,t]=v.split("|");return '<article class="lang-word"><div><b>'+esc(w)+'</b><span>'+esc(m)+'</span></div>'+(t?'<small>Não confundir com: '+esc(t)+'</small>':'')+'</article>'}).join('');
+ const links=d.c.map((v,i)=>'<article class="lang-connective"><span class="lang-index">0'+(i+1)+'</span><p>'+esc(v)+'</p></article>').join('');
+ root.innerHTML='<section class="lang-hero"><div><span class="lang-kicker">VOCABULÁRIO E LEITURA</span><h2>Idiomas</h2><p>Repertório prático para reconhecer palavras, evitar confusões e conectar ideias.</p></div><div class="lang-orb" aria-hidden="true">'+(matLanguage==="Espanhol"?'ES':'EN')+'</div></section><div class="lang-switch" id="langSelect">'+Object.keys(langData).map(l=>'<button class="'+(l===matLanguage?'active':'')+'" data-language="'+l+'"><span>'+(l==="Espanhol"?'🇪🇸':'🇬🇧')+'</span>'+l+'</button>').join('')+'</div><div class="lang-section-head"><div><span class="lang-kicker">ATENÇÃO AOS DETALHES</span><h3>Falsos cognatos</h3></div><span class="lang-count">'+d.f.length+' palavras</span></div><div class="lang-word-grid">'+words+'</div><div class="lang-section-head"><div><span class="lang-kicker">PARA CONSTRUIR IDEIAS</span><h3>Conectivos essenciais</h3></div></div><div class="lang-connective-grid">'+links+'</div><section class="lang-notebook"><div class="lang-notebook-head"><div><span class="lang-kicker">SEU ESPAÇO PESSOAL</span><h3>Meu caderno de vocabulário</h3><p>Guarde palavras novas e seus significados.</p></div><span class="lang-book-icon">✎</span></div><form id="vocabForm" class="lang-form"><input type="hidden" name="language" value="'+matLanguage+'"><label>Palavra<input name="word" required placeholder="Ex.: aunque"></label><label>Significado ou contexto<input name="meaning" required placeholder="O que significa?"></label><button type="submit">Adicionar palavra <span>＋</span></button></form><div id="vocabList" class="lang-saved-list"></div></section><p class="muted small lang-source">Material de consulta para revisão. Use o caderno para registrar exemplos próprios.</p>';
+ function list(){const items=S.vocab.map((v,i)=>v.language===matLanguage?'<article class="lang-saved-word"><div><b>'+esc(v.word)+'</b><span>'+esc(v.meaning)+'</span></div><button class="lang-delete" data-delv="'+i+'" aria-label="Excluir palavra">×</button></article>':'').join('');$("vocabList").innerHTML=items||'<p class="lang-empty">Suas palavras salvas aparecerão aqui.</p>';}
  list();
  $("langSelect").onclick=e=>{const b=e.target.closest('[data-language]');if(b){matLanguage=b.dataset.language;drawLanguage();}};
- $("vocabForm").onsubmit=e=>{e.preventDefault();const f=e.currentTarget;S.vocab.push({language:f.elements.language.value,word:f.elements.word.value.trim(),meaning:f.elements.meaning.value.trim()});save();matLanguage=f.elements.language.value;drawLanguage();};
+ $("vocabForm").onsubmit=e=>{e.preventDefault();const f=e.currentTarget;S.vocab.push({language:matLanguage,word:f.elements.word.value.trim(),meaning:f.elements.meaning.value.trim()});save();drawLanguage();};
  $("vocabList").onclick=e=>{const b=e.target.closest('[data-delv]');if(b){S.vocab.splice(+b.dataset.delv,1);save();list();}};
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#matTabs button");if(!b)return;document.querySelectorAll("#matTabs button").forEach(x=>x.classList.toggle("active",x===b));$("matPlatform").hidden=b.dataset.mat!=="platform";$("matLang").hidden=b.dataset.mat!=="lang";if(b.dataset.mat==="lang")drawLanguage();});
