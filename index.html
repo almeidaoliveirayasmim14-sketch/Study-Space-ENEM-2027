@@ -623,6 +623,18 @@ body .tabs button.active{background:var(--theme-deep);border-color:var(--theme-d
 #v-settings .settings-lower .card p{margin:0 0 5px}#v-settings .settings-lower .card button{margin-top:4px}
 @media(max-width:700px){#v-settings .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#v-settings .settings-head{padding:17px}}
 @media(max-width:390px){#v-settings .theme-grid{grid-template-columns:1fr}}
+</style><style id="schedule-day-polish">
+.day.today{border:2px solid var(--theme-accent);background:var(--theme-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 15%,transparent)}
+.day.today .day-head:after{content:"HOJE";font-size:9px;letter-spacing:.8px;padding:3px 7px;border-radius:99px;background:var(--theme-deep);color:white}
+.blk{position:relative}.blk .remove-day{display:block;margin:7px 0 0 auto;background:transparent!important;color:var(--muted)!important;border:1px solid rgba(90,80,90,.2);font-size:10px;padding:6px 8px;border-radius:9px;font-weight:600}
+.blk .remove-day:hover{background:var(--soft)!important;color:var(--ink)!important}
+.day-add{width:100%;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.day-add summary{cursor:pointer;color:var(--theme-deep);font-size:11px;font-weight:750;list-style:none}.day-add summary::-webkit-details-marker{display:none}
+.day-add-fields{display:grid;gap:6px;margin-top:8px}.day-add-fields select,.day-add-fields input{font-size:12px;padding:8px;border-radius:9px}.day-add-fields button{font-size:11px;padding:8px}
+#overduePanel .card{border:1px solid #e7a0a0;background:linear-gradient(135deg,#fff5f4,#fffafa)}
+#overduePanel h3{color:#a52f36}#overduePanel .blk{border-left:3px solid #c84c55}
+#overduePanel .tag.overdue-tag{background:#f7d6d8;color:#8c2028}
+body.dark #overduePanel .card{background:#321f24;border-color:#81444b}body.dark #overduePanel h3{color:#ffb2b7}body.dark #overduePanel .tag.overdue-tag{background:#5b2d35;color:#ffe3e5}
 </style></head>
 <body>
 <div class="app">
@@ -818,8 +830,8 @@ function setTab(group, t){
 
 /* ---------- cronograma ---------- */
 function blockHtml(id, blk, overdue){
-  const on = !!S.done[id], p = parseTag(blk.text);
-  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+'"><label><input type="checkbox" data-blk="'+id+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(overdue?'<span class="tag">atrasada</span>':'')+'</b>'+esc(p.txt)+'</span></label></div>';
+  const on=!!S.done[id],p=parseTag(blk.text);
+  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+(overdue?' overdue-item':'')+'"><label><input type="checkbox" data-blk="'+esc(id)+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(overdue?'<span class="tag overdue-tag">ATRASADA</span>':'')+'</b>'+esc(p.txt)+'</span></label><button type="button" class="remove-day" data-remove-block="'+esc(id)+'">Remover do dia</button></div>';
 }
 function localDayNumber(d){ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000; }
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
@@ -830,33 +842,38 @@ function addDays(d,n){ const next=new Date(d);next.setDate(next.getDate()+n);ret
 function isSunday(d){ return d.getDay()===0; }
 function scheduleWeekForDate(d){ return Math.floor((localDayNumber(d)-localDayNumber(dateFromKey(SCHEDULE_START)))/7)+1; }
 function scheduleEntries(){
-  const moved=S.scheduleMoves||{},entries=[];let order=0;
-  DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((day,di)=>day.blocks.forEach((block,bi)=>{
-    if(!block.subject||block.kind==="livre")return;
-    const id=scheduleBlockId(w.num,di,bi,block),originalDate=weekDates(w.num-1)[di];
-    const savedDate=typeof moved[id]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(moved[id])?dateFromKey(moved[id]):originalDate;
-    const dateValid=Number.isFinite(savedDate.getTime())&&dateKey(savedDate)===moved[id]||!moved[id];
-    entries.push({id,block,week:w.num,dayIndex:di,originalDate,date:dateValid?savedDate:originalDate,order:order++});
-  })));
-  return entries;
+ const moved=S.scheduleMoves||{},removed=new Set(S.scheduleRemoved||[]),entries=[];let order=0;
+ DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((day,di)=>day.blocks.forEach((block,bi)=>{
+  if(!block.subject||block.kind==="livre")return;
+  const id=scheduleBlockId(w.num,di,bi,block);if(removed.has(id))return;
+  const originalDate=weekDates(w.num-1)[di],savedDate=typeof moved[id]==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(moved[id])?dateFromKey(moved[id]):originalDate;
+  const dateValid=Number.isFinite(savedDate.getTime())&&(dateKey(savedDate)===moved[id]||!moved[id]);
+  entries.push({id,block,week:w.num,dayIndex:di,originalDate,date:dateValid?savedDate:originalDate,order:order++});
+ })));
+ (S.scheduleExtras||[]).forEach(extra=>{const date=dateFromKey(extra.date);if(Number.isFinite(date.getTime()))entries.push({id:extra.id,block:extra.block,week:scheduleWeekForDate(date),dayIndex:(date.getDay()+6)%7,originalDate:date,date,order:order++,extra:true});});
+ return entries;
 }
+function isPriorityActivity(block){return ["BASE","ALTA","MÉDIA"].includes(parseTag(block.text).tag);}
+function isDifficultSubject(subject){return ["Matemática","Física","Química","Biologia"].includes(subject);}
 function overdueDays(entry,today){ return localDayNumber(today)-localDayNumber(entry.date); }
 function pendingOverdueEntries(today=new Date()){
-  return scheduleEntries().filter(entry=>!S.done[entry.id]&&overdueDays(entry,today)>0);
+  return scheduleEntries().filter(entry=>isPriorityActivity(entry.block)&&!S.done[entry.id]&&overdueDays(entry,today)>0);
 }
 function fmtDayLabel(d){ return DIAS[(d.getDay()+6)%7].slice(0,3).toLowerCase()+" "+fmt(d); }
-function planScheduleReorganization(today=new Date(),selectedEntries){
+function planScheduleReorganization(today=new Date(),selectedEntries,earliestDate){
   const entries=scheduleEntries();
-  const targets=(selectedEntries||pendingOverdueEntries(today)).filter(e=>!isSunday(e.date)&&!S.done[e.id]).sort((a,b)=>a.order-b.order);
+  const targets=(selectedEntries||pendingOverdueEntries(today)).filter(e=>isPriorityActivity(e.block)&&!isSunday(e.date)&&!S.done[e.id]).sort((a,b)=>a.order-b.order);
   if(!targets.length)return {moves:{},moved:0,items:[],error:null};
   const lastDate=weekDates(DATA.SCHEDULE_WEEKS.length-1)[6];
   const targetIds=new Set(targets.map(e=>e.id));
   const used=new Map();
-  const slot=k=>{let v=used.get(k);if(!v){v={count:0,subjects:new Set()};used.set(k,v);}return v;};
-  const add=(entry,date)=>{const v=slot(dateKey(date));v.count++;v.subjects.add(entry.block.subject);};
+  const slot=k=>{let v=used.get(k);if(!v){v={count:0,subjects:new Set(),difficult:0};used.set(k,v);}return v;};
+  const add=(entry,date)=>{const v=slot(dateKey(date));v.count++;v.subjects.add(entry.block.subject);if(isDifficultSubject(entry.block.subject))v.difficult++;};
   entries.forEach(e=>{if(!targetIds.has(e.id))add(e,e.date);});
   const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate()),st=dateFromKey(SCHEDULE_START);
-  const startDate=localDayNumber(t0)>=localDayNumber(st)?t0:st;
+  const requested=earliestDate?new Date(earliestDate.getFullYear(),earliestDate.getMonth(),earliestDate.getDate()):t0;
+  const floor=localDayNumber(requested)>localDayNumber(t0)?requested:t0;
+  const startDate=localDayNumber(floor)>=localDayNumber(st)?floor:st;
   const endN=localDayNumber(lastDate);
   const moves={...(S.scheduleMoves||{})},items=[];
   const pick=(entry,limitN)=>{
@@ -866,7 +883,7 @@ function planScheduleReorganization(today=new Date(),selectedEntries){
       if(localDayNumber(d)>limitN)break;
       if(isSunday(d))continue;
       const v=slot(dateKey(d));
-      const score=v.count*10+(v.subjects.has(entry.block.subject)?5:0)+i*0.01;
+      const score=v.count*10+v.difficult*9+(v.subjects.has(entry.block.subject)?7:0)+i*0.01;
       if(score<bestScore){bestScore=score;best=d;}
     }
     return best;
@@ -891,7 +908,7 @@ function applyScheduleReorganization(plan,today=new Date()){
   if(plan.error){alert(plan.error);return false;}
   if(!plan.moved)return false;
   const lines=plan.items.map(it=>"• "+it.entry.block.subject+": "+parseTag(it.entry.block.text).txt+"\n    "+fmtDayLabel(it.entry.date)+" → "+fmtDayLabel(it.date));
-  if(!confirm("Colocar em dia "+plan.moved+" atividade(s)? Só as atrasadas serão movidas; o resto do cronograma não muda.\n\n"+lines.join("\n")+(plan.maxLoad>3?"\n\nAtenção: faltam poucos dias até o fim do cronograma, então algum dia ficará com mais de 3 atividades.":"")))return false;
+  if(!confirm("Redistribuir "+plan.moved+" atividade(s) para dias mais leves, sem usar domingo? O cronograma original será preservado.\n\n"+lines.join("\n")+(plan.maxLoad>3?"\n\nAlgum dia poderá ficar com mais de 3 atividades por falta de espaço no período.":"")))return false;
   S.scheduleMoves=plan.moves;
   S.scheduleReorganizationDate=dateKey(today);
   save();
@@ -905,9 +922,10 @@ function updateReorganizationButton(today=new Date()){
   const panel=$("overduePanel");if(!panel)return;
   const late=pendingOverdueEntries(today).filter(e=>!isSunday(e.date));
   if(!late.length){panel.innerHTML="";return;}
-  panel.innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">Atividades atrasadas ('+late.length+')</h3><button type="button" data-desatrasar>Colocar em dia</button></div>'
-    +'<div class="small muted" style="margin:6px 0 10px">Colocar em dia espalha só estas atividades pelos próximos dias, nunca no domingo e sem passar do fim do cronograma. O resto do cronograma não muda.</div>'
-    +'<div class="stack">'+late.map(e=>'<div class="blk '+subClass(e.block.subject)+'"><b>'+esc(e.block.subject)+'<span class="tag">atrasada '+overdueDays(e,today)+'d</span></b>'+esc(parseTag(e.block.text).txt)+' <span class="small muted">· era '+esc(fmtDayLabel(e.date))+'</span></div>').join("")+'</div></div>';
+  panel.innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">Atenção · '+late.length+' atividade(s) atrasada(s)</h3><button type="button" data-desatrasar>Colocar em dia</button></div>'
+    +'<div class="small muted" style="margin:6px 0 10px">Apenas atividades BASE, ALTA e MÉDIA entram na recuperação. A redistribuição prioriza dias leves e evita juntar matérias difíceis. Domingo continua livre.</div>'
+    +'<div class="stack">'+late.map(e=>'<div class="blk '+subClass(e.block.subject)+' overdue-item"><b>'+esc(e.block.subject)+'<span class="tag overdue-tag">ATRASADA · '+overdueDays(e,today)+'d</span></b>'+esc(parseTag(e.block.text).txt)+' <span class="small muted">· prevista para '+esc(fmtDayLabel(e.date))+'</span></div>').join("")+'</div></div>';
+
 }
 function desatrasarAgora(){
   const today=new Date(),late=pendingOverdueEntries(today).filter(e=>!isSunday(e.date));
@@ -1014,8 +1032,8 @@ function renderWeek(){
   const title="Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]);
   const pct=total?Math.round(done/total*100):0;
   $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
-   +'<div class="schedule-days">'+groups.map(g=>{const dayEntries=entries.filter(entry=>dateKey(entry.date)===dateKey(g.date));const simulation=dayEntries.some(entry=>entry.block.kind==="simulado"||entry.block.kind==="prova");const scheduledDay=DATA.SCHEDULE_WEEKS[S.week-1].days[g.dayIndex];const free=dayEntries.length===0&&scheduledDay.blocks.length>0&&scheduledDay.blocks.every(block=>block.kind==="livre");return '<article class="day'+(simulation?' simulado':free?' livre':'')+'"><div class="day-head">'+DIAS[g.dayIndex]+'<span>'+fmt(g.date)+'</span></div>'
-   +(g.blocks.length?g.blocks.join(""):free?'':'<div class="small muted">'+(g.dayIndex===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'</article>';}).join("")+'</div>';
+   +'<div class="schedule-days">'+groups.map(g=>{const dayEntries=entries.filter(entry=>dateKey(entry.date)===dateKey(g.date));const simulation=dayEntries.some(entry=>entry.block.kind==="simulado"||entry.block.kind==="prova");const scheduledDay=DATA.SCHEDULE_WEEKS[S.week-1].days[g.dayIndex];const free=dayEntries.length===0&&scheduledDay.blocks.length>0&&scheduledDay.blocks.every(block=>block.kind==="livre");const isToday=dateKey(g.date)===dateKey(new Date());return '<article class="day'+(simulation?' simulado':free?' livre':'')+(isToday?' today':'')+'"><div class="day-head">'+DIAS[g.dayIndex]+'<span>'+fmt(g.date)+'</span></div>'
+    +(g.blocks.length?g.blocks.join(""):free?'<div class="small muted">Dia reservado para descanso.</div>':'<div class="small muted">'+(g.dayIndex===6?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'<details class="day-add"><summary>＋ Adicionar atividade extra</summary><div class="day-add-fields"><select data-extra-subject><option>Redação</option><option>Matemática</option><option>Física</option><option>Química</option><option>Biologia</option><option>Português</option><option>Literatura</option><option>Inglês</option><option>História</option><option>Geografia</option><option>Filosofia</option><option>Sociologia</option><option>Revisão</option><option>Organização</option></select><input type="text" maxlength="100" data-extra-title placeholder="Qual atividade?"><button type="button" data-add-extra="'+dateKey(g.date)+'">Adicionar ao dia</button></div></details></article>';}).join("")+'</div>';
 }
 function renderDayView(){}
 /* ---------- checklist ---------- */
@@ -1191,7 +1209,31 @@ function bind(){
     if (t.dataset.chk) { const p = t.dataset.chk.split("|"); S.chk[p[0]] = S.chk[p[0]] || {}; S.chk[p[0]][p[1]] = t.checked; save(); renderChk(); if(scheduleMode==="subject")renderWeek(); return; }
     if (t.dataset.rv) { S.chk["rv_" + t.dataset.rv] = t.checked; save(); }
   });
-  $("wkBody").addEventListener("click",e=>{const b=e.target.closest("[data-open-week]");if(!b)return;S.week=Number(b.dataset.openWeek);scheduleMode="week";save();renderWeek();$("scheduleNav").scrollIntoView({block:"start"});});
+  $("wkBody").addEventListener("click",e=>{
+    const open=e.target.closest("[data-open-week]");
+    if(open){S.week=Number(open.dataset.openWeek);scheduleMode="week";save();renderWeek();$("scheduleNav").scrollIntoView({block:"start"});return;}
+    const add=e.target.closest("[data-add-extra]");
+    if(add){
+      const card=add.closest(".day"),subject=card.querySelector("[data-extra-subject]").value,title=card.querySelector("[data-extra-title]").value.trim();
+      if(!title){alert("Escreva o nome da atividade.");card.querySelector("[data-extra-title]").focus();return;}
+      S.scheduleExtras=S.scheduleExtras||[];S.scheduleExtras.push({id:"extra_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),date:add.dataset.addExtra,block:{subject,text:title,kind:"extra"}});
+      save();renderWeek();renderHome();return;
+    }
+    const remove=e.target.closest("[data-remove-block]");
+    if(remove){
+      const entry=scheduleEntries().find(item=>item.id===remove.dataset.removeBlock);if(!entry)return;
+      if(isPriorityActivity(entry.block)){
+        const today=new Date(),base=localDayNumber(entry.date)>=localDayNumber(today)?entry.date:today,earliest=addDays(base,1);
+        const plan=planScheduleReorganization(today,[entry],earliest);
+        if(plan.error){alert(plan.error);return;}if(!plan.moved){alert("Não encontrei outro dia disponível antes do fim do cronograma.");return;}
+        applyScheduleReorganization(plan,today);return;
+      }
+      if(!confirm("Retirar esta atividade do dia? Ela não entrará na lista de recuperação."))return;
+      if(entry.extra)S.scheduleExtras=(S.scheduleExtras||[]).filter(x=>x.id!==entry.id);
+      else{S.scheduleRemoved=S.scheduleRemoved||[];if(!S.scheduleRemoved.includes(entry.id))S.scheduleRemoved.push(entry.id);}
+      delete S.done[entry.id];save();renderAll();window.dispatchEvent(new Event("ss-refresh-week"));
+    }
+  });
   $("reorganizeTasks").addEventListener("click",()=>{
     const today=new Date(),late=pendingOverdueEntries(today).filter(entry=>!isSunday(entry.date));
     if(!late.length)return;
@@ -1686,10 +1728,10 @@ function sameCloudData(a,b){
 }
 function mergeCloudData(cloud,local){
   const merged={...cloud,...local};
-  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves"]){
+  for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves","scheduleRemoved"]){
     if(cloud[key]||local[key])merged[key]={...(cloud[key]||{}),...(local[key]||{})};
   }
-  for(const key of ["myfc","errs","sessions","reds","qlog"]){
+  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras"]){
     const records=new Map();
     for(const record of [...(Array.isArray(cloud[key])?cloud[key]:[]),...(Array.isArray(local[key])?local[key]:[])]){
       const id=record&&record.id!=null?String(record.id):JSON.stringify(record);
