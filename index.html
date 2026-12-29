@@ -1234,12 +1234,12 @@ function bind(){
     if (t.dataset.t) { const grp = t.closest("[data-tabs]").dataset.tabs; return setTab(grp, t.dataset.t); }
     if (t.dataset.day !== undefined) { document.querySelectorAll("#dayTabs button").forEach(b => b.classList.toggle("active", b === t)); return renderDayView(); }
 
-    if (t.dataset.delq) { S.qlog = S.qlog.filter(x => String(x.id) !== t.dataset.delq); save(); return renderQuest(); }
-    if (t.dataset.dele) { S.errs = S.errs.filter(x => String(x.id) !== t.dataset.dele); save(); renderQuest(); return renderHome(); }
-    if (t.dataset.delfc) { S.myfc = S.myfc.filter(x => String(x.id) !== t.dataset.delfc); save(); return renderMyFc(); }
+    if (t.dataset.delq) { markRecordDeleted("qlog",t.dataset.delq); S.qlog = S.qlog.filter(x => String(x.id) !== t.dataset.delq); save(); return renderQuest(); }
+    if (t.dataset.dele) { markRecordDeleted("errs",t.dataset.dele); S.errs = S.errs.filter(x => String(x.id) !== t.dataset.dele); save(); renderQuest(); return renderHome(); }
+    if (t.dataset.delfc) { markRecordDeleted("myfc",t.dataset.delfc); S.myfc = S.myfc.filter(x => String(x.id) !== t.dataset.delfc); save(); return renderMyFc(); }
     if (t.dataset.edfc) { const c = S.myfc.find(x => String(x.id) === t.dataset.edfc); if (!c) return; $("myId").value = c.id; $("mySub").value = c.sub; $("myTop").value = c.topic; $("myFront").value = c.front; $("myBack").value = c.back; $("myTitle").textContent = "Editar flashcard"; $("myCancel").style.display = "inline-block"; return window.scrollTo(0,0); }
-    if (t.dataset.dels) { S.sessions = S.sessions.filter(x => String(x.id) !== t.dataset.dels); save(); renderSes(); return renderHome(); }
-    if (t.dataset.delr) { S.reds = S.reds.filter(x => String(x.id) !== t.dataset.delr); save(); return renderRegRed(); }
+    if (t.dataset.dels) { markRecordDeleted("sessions",t.dataset.dels); S.sessions = S.sessions.filter(x => String(x.id) !== t.dataset.dels); save(); renderSes(); return renderHome(); }
+    if (t.dataset.delr) { markRecordDeleted("reds",t.dataset.delr); S.reds = S.reds.filter(x => String(x.id) !== t.dataset.delr); save(); return renderRegRed(); }
     if (t.dataset.rq) { $("rQ").value = t.dataset.rq; $("rAxis").value = ""; $("rType").value = ""; renderRep(); return window.scrollTo(0,0); }
   });
   document.addEventListener("change", function(e){
@@ -1774,18 +1774,34 @@ function sameCloudData(a,b){
   const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();
   return ak.length===bk.length&&ak.every((key,i)=>key===bk[i]&&sameCloudData(a[key],b[key]));
 }
+function recordCloudKey(record){
+  return record&&record.id!=null?String(record.id):JSON.stringify(record);
+}
+function markRecordDeleted(collection,record){
+  S.deletedRecords=S.deletedRecords||{};
+  const key=record&&typeof record==="object"?recordCloudKey(record):String(record);
+  S.deletedRecords[collection]=Array.isArray(S.deletedRecords[collection])?S.deletedRecords[collection]:[];
+  if(!S.deletedRecords[collection].includes(key))S.deletedRecords[collection].push(key);
+}
 function mergeCloudData(cloud,local){
   const merged={...cloud,...local};
   for(const key of ["done","chk","mast","annual","fcReview","mathBankStats","scheduleMoves"]){
     if(cloud[key]||local[key])merged[key]={...(cloud[key]||{}),...(local[key]||{})};
   }
-  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras","scheduleRemoved"]){
+  const tombstones={};
+  for(const source of [cloud.deletedRecords||{},local.deletedRecords||{}]){
+    for(const [collection,ids] of Object.entries(source)){
+      tombstones[collection]=Array.from(new Set([...(tombstones[collection]||[]),...(Array.isArray(ids)?ids:[]).map(String)]));
+    }
+  }
+  merged.deletedRecords=tombstones;
+  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras","scheduleRemoved","vocab"]){
     const records=new Map();
     for(const record of [...(Array.isArray(cloud[key])?cloud[key]:[]),...(Array.isArray(local[key])?local[key]:[])]){
-      const id=record&&record.id!=null?String(record.id):JSON.stringify(record);
-      records.set(id,record);
+      records.set(recordCloudKey(record),record);
     }
-    merged[key]=Array.from(records.values());
+    const deleted=new Set(tombstones[key]||[]);
+    merged[key]=Array.from(records.entries()).filter(([id])=>!deleted.has(id)).map(([,record])=>record);
   }
   return merged;
 }
@@ -1993,7 +2009,7 @@ function drawLanguage(){
  list();
  $("langSelect").onclick=e=>{const b=e.target.closest('[data-language]');if(b){matLanguage=b.dataset.language;drawLanguage();}};
  $("vocabForm").onsubmit=e=>{e.preventDefault();const f=e.currentTarget;S.vocab.push({language:matLanguage,word:f.elements.word.value.trim(),meaning:f.elements.meaning.value.trim()});save();drawLanguage();};
- $("vocabList").onclick=e=>{const b=e.target.closest('[data-delv]');if(b){S.vocab.splice(+b.dataset.delv,1);save();list();}};
+ $("vocabList").onclick=e=>{const b=e.target.closest('[data-delv]');if(b){const record=S.vocab[+b.dataset.delv];if(record){markRecordDeleted("vocab",record);S.vocab.splice(+b.dataset.delv,1);save();list();}}};
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#matTabs button");if(!b)return;document.querySelectorAll("#matTabs button").forEach(x=>x.classList.toggle("active",x===b));$("matPlatform").hidden=b.dataset.mat!=="platform";$("matLang").hidden=b.dataset.mat!=="lang";if(b.dataset.mat==="lang")drawLanguage();});
 </script></body>
