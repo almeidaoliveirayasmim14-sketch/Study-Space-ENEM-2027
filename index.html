@@ -792,7 +792,7 @@ function setTab(group, t){
 /* ---------- cronograma ---------- */
 function blockHtml(id, blk, overdue){
   const on = !!S.done[id], p = parseTag(blk.text);
-  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+'"><label><input type="checkbox" data-blk="'+id+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(overdue?'<span class="tag">atrasada</span>':'')+'</b>'+esc(p.txt)+'</span></label></div>';
+  return '<div class="blk '+subClass(blk.subject)+(on?' done':'')+(overdue?' overdue':'')+'"><label><input type="checkbox" data-blk="'+id+'"'+(on?' checked':'')+'><span class="t"><b>'+esc(blk.subject)+(p.tag?'<span class="tag">'+esc(p.tag)+'</span>':'')+(overdue?'<span class="tag overdue-tag">ATRASADA</span>':'')+'</b>'+esc(p.txt)+'</span></label></div>';
 }
 function localDayNumber(d){ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()) / 86400000; }
 function monthKey(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"); }
@@ -814,8 +814,37 @@ function scheduleEntries(){
   return entries;
 }
 function overdueDays(entry,today){ return localDayNumber(today)-localDayNumber(entry.date); }
+function isPriorityEntry(entry){return ["BASE","ALTA","MÉDIA"].includes(parseTag(entry.block.text).tag);}
 function pendingOverdueEntries(today=new Date()){
-  return scheduleEntries().filter(entry=>!S.done[entry.id]&&overdueDays(entry,today)>0);
+  return scheduleEntries().filter(entry=>isPriorityEntry(entry)&&!S.done[entry.id]&&overdueDays(entry,today)>0);
+}
+function customDayEntries(date){
+  S.dayExtras=S.dayExtras||{};
+  return (S.dayExtras[dateKey(date)]||[]).map(x=>({id:x.id,block:{subject:x.subject,text:x.text+" [PERSONALIZADO]",kind:"extra"},date,originalDate:date,custom:true}));
+}
+function dayEntriesFor(date,entries){
+  const hidden=(S.dayHidden&&S.dayHidden[dateKey(date)])||[];
+  return entries.filter(e=>dateKey(e.date)===dateKey(date)&&!hidden.includes(e.id)).concat(customDayEntries(date));
+}
+function addTodaySubject(){
+  const date=dateKey(new Date()),subject=$("todaySubject")?.value,note=$("todayTopic")?.value.trim()||"Estudo extra";
+  if(!subject)return;
+  S.dayExtras=S.dayExtras||{};S.dayExtras[date]=S.dayExtras[date]||[];
+  S.dayExtras[date].push({id:"extra_"+Date.now(),subject,text:note});save();renderWeek();
+}
+function removeTodayTask(id){
+  const today=new Date(),entry=scheduleEntries().find(e=>e.id===id);
+  if(!entry||dateKey(entry.date)!==dateKey(today))return;
+  if(isPriorityEntry(entry)){
+    const plan=planScheduleReorganization(today,[entry]);
+    if(plan.error||!plan.moved){alert(plan.error||"Não encontrei um dia disponível.");return;}
+    if(!confirm("Esta atividade é de incidência "+parseTag(entry.block.text).tag+". Ela será transferida para "+fmtDayLabel(plan.items[0].date)+", sem usar domingo. Continuar?"))return;
+    S.scheduleMoves=plan.moves;
+  }else{
+    if(!confirm("Remover esta atividade de hoje? Ela não entrará na lista 'Colocar em dia'."))return;
+    S.dayHidden=S.dayHidden||{};S.dayHidden[dateKey(today)]=[...(S.dayHidden[dateKey(today)]||[]),id];
+  }
+  save();renderWeek();
 }
 function fmtDayLabel(d){ return DIAS[(d.getDay()+6)%7].slice(0,3).toLowerCase()+" "+fmt(d); }
 function planScheduleReorganization(today=new Date(),selectedEntries){
@@ -878,7 +907,7 @@ function updateReorganizationButton(today=new Date()){
   const panel=$("overduePanel");if(!panel)return;
   const late=pendingOverdueEntries(today).filter(e=>!isSunday(e.date));
   if(!late.length){panel.innerHTML="";return;}
-  panel.innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">Atividades atrasadas ('+late.length+')</h3><button type="button" data-desatrasar>Colocar em dia</button></div>'
+  panel.innerHTML='<div class="card overdue-panel" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">⚠ Você tem atividades atrasadas ('+late.length+')</h3><button type="button" data-desatrasar>Colocar em dia</button></div>'
     +'<div class="small muted" style="margin:6px 0 10px">Colocar em dia espalha só estas atividades pelos próximos dias, nunca no domingo e sem passar do fim do cronograma. O resto do cronograma não muda.</div>'
     +'<div class="stack">'+late.map(e=>'<div class="blk '+subClass(e.block.subject)+'"><b>'+esc(e.block.subject)+'<span class="tag">atrasada '+overdueDays(e,today)+'d</span></b>'+esc(parseTag(e.block.text).txt)+' <span class="small muted">· era '+esc(fmtDayLabel(e.date))+'</span></div>').join("")+'</div></div>';
 }
@@ -987,8 +1016,8 @@ function renderWeek(){
   const title="Semana "+String(S.week).padStart(2,"0")+" · "+fmt(dates[0])+" a "+fmt(dates[6]);
   const pct=total?Math.round(done/total*100):0;
   $("wkBody").innerHTML='<div class="card" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+esc(title)+'</h3><span class="pill">'+done+' / '+total+' blocos · '+pct+'%</span></div><div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
-   +'<div class="schedule-days">'+groups.map(g=>{const dayEntries=entries.filter(entry=>dateKey(entry.date)===dateKey(g.date));const simulation=dayEntries.some(entry=>entry.block.kind==="simulado"||entry.block.kind==="prova");const scheduledDay=DATA.SCHEDULE_WEEKS[S.week-1].days[g.dayIndex];const free=dayEntries.length===0&&scheduledDay.blocks.length>0&&scheduledDay.blocks.every(block=>block.kind==="livre");return '<article class="day'+(simulation?' simulado':free?' livre':'')+'"><div class="day-head">'+DIAS[g.dayIndex]+'<span>'+fmt(g.date)+'</span></div>'
-   +(g.blocks.length?g.blocks.join(""):free?'':'<div class="small muted">'+(g.dayIndex===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+'</article>';}).join("")+'</div>';
+   +'<div class="schedule-days">'+groups.map(g=>{const dayEntries=dayEntriesFor(g.date,entries);const simulation=dayEntries.some(entry=>entry.block.kind==="simulado"||entry.block.kind==="prova");const scheduledDay=DATA.SCHEDULE_WEEKS[S.week-1].days[g.dayIndex];const free=dayEntries.length===0&&scheduledDay.blocks.length>0&&scheduledDay.blocks.every(block=>block.kind==="livre");const isToday=dateKey(g.date)===dateKey(new Date());const dayHtml=dayEntries.filter(entry=>!sub||entry.block.subject===sub).filter(entry=>!query||(entry.block.subject+" "+entry.block.text).toLowerCase().includes(query)).map(entry=>{const late=!S.done[entry.id]&&overdueDays(entry,new Date())>0;if(entry.custom)return '<div class="blk '+subClass(entry.block.subject)+'"><label><input type="checkbox" data-custom-blk="'+entry.id+'"'+(S.done[entry.id]?' checked':'')+'><span class="t"><b>'+esc(entry.block.subject)+'</b>'+esc(entry.block.text.replace(" [PERSONALIZADO]",""))+'</span></label><button class="ghost" data-remove-extra="'+entry.id+'">Remover</button></div>';return blockHtml(entry.id,entry.block,late)+(isToday?'<button class="ghost day-remove" data-remove-day="'+entry.id+'">Remover do dia</button>':'');}).join("");return '<article class="day'+(simulation?' simulado':free?' livre':'')+(isToday?' today-day':'')+'"><div class="day-head">'+DIAS[g.dayIndex]+(isToday?' · HOJE':'')+'<span>'+fmt(g.date)+'</span></div>'
+   +(dayHtml?dayHtml:free?'':'<div class="small muted">'+(g.dayIndex===6&&!sub&&!query?'Descanso e recuperação':'Nenhum conteúdo neste filtro.')+'</div>')+(isToday&&!sub&&!query?'<div class="today-add"><select id="todaySubject">'+MATERIAS.map(m=>'<option>'+esc(m)+'</option>').join("")+'</select><input id="todayTopic" placeholder="Assunto ou atividade (ex.: redação)"><button type="button" data-add-today>+ Adicionar ao dia</button></div>':'')+'</article>';}).join("")+'</div>';
 }
 function renderDayView(){}
 /* ---------- checklist ---------- */
@@ -1137,6 +1166,9 @@ function bind(){
   document.addEventListener("click", function(e){
     const t = e.target.closest("[data-view],[data-go],[data-t],[data-day],[data-mode],[data-delq],[data-dele],[data-delfc],[data-edfc],[data-dels],[data-delr],[data-rq]");
     if (!t) return;
+    if(t.dataset.addToday!==undefined){addTodaySubject();return;}
+    if(t.dataset.removeDay){removeTodayTask(t.dataset.removeDay);return;}
+    if(t.dataset.removeExtra){const date=dateKey(new Date());S.dayExtras[date]=(S.dayExtras[date]||[]).filter(x=>x.id!==t.dataset.removeExtra);delete S.done[t.dataset.removeExtra];save();renderWeek();return;}
     if (t.dataset.view) return show(t.dataset.view);
     if (t.dataset.go) return show(t.dataset.go);
     if (t.dataset.t) { const grp = t.closest("[data-tabs]").dataset.tabs; return setTab(grp, t.dataset.t); }
@@ -1158,6 +1190,7 @@ function bind(){
       if(entry.keys.length===1)S.done[entry.keys[0]]=t.checked;
       save();renderWeek();renderHome();return;
     }
+    if(t.dataset.customBlk){S.done[t.dataset.customBlk]=t.checked;save();renderWeek();return;}
     if (t.dataset.blk) { S.done[t.dataset.blk] = t.checked;
       if(S.annual) DATA.SCHEDULE_WEEKS.forEach(w=>w.days.forEach((d,di)=>d.blocks.forEach((b,bi)=>{if(scheduleBlockId(w.num,di,bi,b)===t.dataset.blk)delete S.annual[b.subject+"|"+parseTag(b.text).txt];})));
       save(); renderWeek(); renderDayView(); return renderHome(); }
@@ -1557,6 +1590,7 @@ body .sidebar{background:var(--side);color:#f7f4ff;border:0}
  body .main{margin:0;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,38px);box-shadow:0 12px 38px #3124450b}
 }
 .settings-choice{display:flex;gap:10px;flex-wrap:wrap}.settings-choice button{min-width:120px}.palette{display:flex;gap:12px;flex-wrap:wrap}.swatch{width:38px;height:38px;padding:0;border:4px solid var(--panel);outline:2px solid var(--line);border-radius:50%;background:var(--swatch)}.swatch.active{outline:3px solid var(--ink)}.settings-account{padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:12px;margin:12px 0}@media(max-width:700px){.settings-choice button{flex:1}}
+.blk.overdue{border:1.5px solid #d94848;background:color-mix(in srgb,#d94848 9%,var(--panel))}.overdue-tag{background:#b42318!important;color:#fff!important;font-weight:800}.overdue-panel{border:1.5px solid #d94848}.today-day{outline:2px solid var(--user-accent,#e8a9c3);outline-offset:2px}.today-add{display:grid;grid-template-columns:1fr 1.5fr auto;gap:7px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.day-remove{font-size:11px;padding:4px 8px;margin:2px 0 6px}.today-add select,.today-add input{min-width:0}@media(max-width:650px){.today-add{grid-template-columns:1fr}.today-add button{width:100%}}
 </style>
 
 <script>
