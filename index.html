@@ -685,7 +685,24 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 #v-settings .settings-card button:hover{border-color:var(--theme-accent)}
 @media(max-width:680px){#v-settings .settings-grid{grid-template-columns:1fr}#v-settings .settings-backup{grid-column:auto;align-items:flex-start}#v-settings .settings-backup .settings-card-body{display:block}#v-settings .settings-backup .settings-action{margin-top:2px}#v-settings .settings-hero{align-items:flex-start}#v-settings .settings-hero-icon{width:46px;height:46px;border-radius:15px;font-size:23px}}
 @media(prefers-reduced-motion:reduce){button,a.btn,select,input,textarea,#v-settings .settings-card,#v-flash .games-feature{transition:none!important}}
-</style></head>
+</style><style id="studyspace-harmony-controls">
+:root{--control-shadow:0 3px 8px rgba(56,43,76,.09),0 1px 2px rgba(56,43,76,.05);--control-shadow-hover:0 7px 15px rgba(56,43,76,.13),0 2px 4px rgba(56,43,76,.06)}
+#v-red .red-tabs,#v-materiais #matTabs,#v-materiais .lang-switch,#v-flash [data-tabs="flash"],#v-cron .schedule-tabs,#v-quest [data-tabs="quest"]{display:flex;align-items:center;gap:5px;width:fit-content;max-width:100%;padding:5px;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);box-shadow:inset 0 1px 2px rgba(35,30,50,.035)}
+#v-red .red-tabs button,#v-materiais #matTabs button,#v-materiais .lang-switch button,#v-flash [data-tabs="flash"] button,#v-cron .schedule-tabs button,#v-quest [data-tabs="quest"] button{flex:0 0 auto;min-height:38px;padding:9px 15px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--muted);box-shadow:none;font-size:13px;font-weight:700;transition:background .2s ease,color .2s ease,box-shadow .22s ease,transform .22s ease}
+#v-red .red-tabs button.active,#v-materiais #matTabs button.active,#v-materiais .lang-switch button.active,#v-flash [data-tabs="flash"] button.active,#v-cron .schedule-tabs button.active,#v-quest [data-tabs="quest"] button.active{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 2px 6px rgba(56,43,76,.13),0 1px 2px rgba(56,43,76,.06)}
+#v-materiais .lang-switch{margin-bottom:22px}
+#v-red .red-tabs button:not(.active):hover,#v-materiais #matTabs button:not(.active):hover,#v-materiais .lang-switch button:not(.active):hover,#v-flash [data-tabs="flash"] button:not(.active):hover,#v-cron .schedule-tabs button:not(.active):hover,#v-quest [data-tabs="quest"] button:not(.active):hover{background:color-mix(in srgb,var(--panel) 65%,transparent);color:var(--ink)}
+button:not(:disabled),a.btn{box-shadow:var(--control-shadow);transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s cubic-bezier(.22,1,.36,1),background-color .22s ease,border-color .22s ease!important}
+button:not(:disabled):hover,a.btn:hover{box-shadow:var(--control-shadow-hover)}
+button:not(:disabled):active,a.btn:active{transform:scale(.975);box-shadow:0 2px 4px rgba(56,43,76,.12)!important}
+#v-settings .settings-mode button,#v-settings .settings-action{box-shadow:var(--control-shadow)}
+#v-settings .settings-mode button.active{box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 13%,transparent),var(--control-shadow-hover)}
+#v-cron a.btn,#v-quest .question-links a.btn{border:1px solid var(--line);border-radius:13px}
+#v-cron a.btn.ghost,#v-quest .question-links a.btn.ghost{background:var(--panel)}
+@media(max-width:700px){#v-red .red-tabs,#v-materiais #matTabs,#v-materiais .lang-switch,#v-flash [data-tabs="flash"],#v-cron .schedule-tabs,#v-quest [data-tabs="quest"]{width:100%;overflow-x:auto;scrollbar-width:none}#v-red .red-tabs::-webkit-scrollbar,#v-materiais #matTabs::-webkit-scrollbar,#v-materiais .lang-switch::-webkit-scrollbar,#v-flash [data-tabs="flash"]::-webkit-scrollbar,#v-cron .schedule-tabs::-webkit-scrollbar,#v-quest [data-tabs="quest"]::-webkit-scrollbar{display:none}#v-red .red-tabs button,#v-materiais #matTabs button,#v-materiais .lang-switch button,#v-flash [data-tabs="flash"] button,#v-cron .schedule-tabs button,#v-quest [data-tabs="quest"] button{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){#v-red .red-tabs button,#v-materiais #matTabs button,#v-materiais .lang-switch button,#v-flash [data-tabs="flash"] button,#v-cron .schedule-tabs button,#v-quest [data-tabs="quest"] button{transition:none}}
+</style>
+</head>
 <body>
 <div class="app">
 <aside class="sidebar">
