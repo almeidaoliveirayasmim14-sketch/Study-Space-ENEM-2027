@@ -626,7 +626,29 @@ html,*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) var(--scroll-tra
 #v-settings .settings-reset button:hover{border-color:var(--theme-accent);background:var(--theme-soft)!important;color:var(--theme-deep)!important}
 </style>
 
-</head>
+<style id="settings-review-polish">
+#v-settings .settings-head{padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:20px;background:linear-gradient(120deg,var(--panel),var(--soft));box-shadow:var(--surface-shadow);margin-bottom:16px}
+#v-settings .settings-head h2{margin:4px 0 6px;letter-spacing:-.035em}#v-settings .settings-head p{margin:0;max-width:540px}
+#v-settings .settings-mark{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:15px;background:var(--soft);color:var(--theme-accent);font-size:24px}
+#v-settings .settings-lower{gap:14px}#v-settings .settings-lower>.card{border:1px solid var(--line);border-radius:18px;box-shadow:var(--surface-shadow);padding:clamp(16px,2vw,22px)}
+#v-settings .settings-lower h3{margin:5px 0 7px}#v-settings .settings-mode{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}#v-settings .settings-mode button{flex:1;min-width:110px;min-height:42px}
+#v-settings .settings-backup{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}#v-settings .settings-backup button{flex:none}
+#v-flash .head{margin-bottom:14px}#v-flash .tabs{margin-bottom:14px}
+#v-flash .panel>.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--panel);margin-bottom:14px}
+#v-flash .panel>.toolbar select{flex:1;min-width:170px}#v-flash .panel>.grid{align-items:stretch;gap:14px}
+#v-flash .panel .card{border:1px solid var(--line);border-radius:18px;box-shadow:var(--surface-shadow);padding:clamp(15px,2vw,21px)}
+#v-flash #fcTags{line-height:1.5}#v-flash #fcDiff{white-space:nowrap;font-weight:700}
+#v-flash #fcBox{min-height:245px;border-radius:16px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:12px;line-height:1.55}
+#v-flash .fc-ratings{gap:10px}#v-flash .fc-ratings button{border-radius:12px;min-height:46px}
+#v-flash #fcUndoMastered:disabled{opacity:.5;cursor:not-allowed}#v-flash #fcMast{font-size:clamp(30px,4vw,42px);line-height:1.1}#v-flash #fcBar{border-radius:99px}
+#v-flash .fc-ratings .fc-hard{background:#f8dada!important;border-color:#edb8b8!important;color:#8b2929!important}
+#v-flash .fc-ratings .fc-good{background:#fff0c7!important;border-color:#ead58d!important;color:#785a12!important}
+#v-flash .fc-ratings .fc-easy{background:#dff0df!important;border-color:#b9dabb!important;color:#28623a!important}
+body.dark #v-flash .fc-ratings .fc-hard{background:#593638!important;border-color:#855052!important;color:#ffe5e5!important}
+body.dark #v-flash .fc-ratings .fc-good{background:#594a2b!important;border-color:#8b743c!important;color:#fff0c7!important}
+body.dark #v-flash .fc-ratings .fc-easy{background:#294b38!important;border-color:#47765a!important;color:#e0f6e6!important}
+@media(max-width:700px){#v-settings .settings-backup{align-items:flex-start}#v-settings .settings-backup button{width:100%}#v-flash #fcBox{min-height:210px}}
+</style></head>
 <body>
 <div class="app">
 <aside class="sidebar">
@@ -772,7 +794,7 @@ function build(){
    + '<div class="panel active" id="quest-reg"><div class="grid"><div class="card s5"><h3>Registrar prática</h3><div class="stack"><select id="qMat">'+MATERIAS.slice(0,10).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="qTopic" placeholder="Assunto (ex.: Estequiometria)"><input id="qFonte" placeholder="Origem (ex.: ENEM 2023, simulado, apostila)"><div class="row" style="flex-wrap:nowrap"><input id="qTot" type="number" min="1" placeholder="Questões feitas"><input id="qOk" type="number" min="0" placeholder="Acertos"></div><button id="qSave">Salvar</button></div></div><div class="card s7"><h3>Desempenho por matéria</h3><div id="qStats" class="stack"></div></div><div class="card s12"><h3>Histórico</h3><div id="qList" class="stack"></div></div></div></div>'
    + '<div class="panel" id="quest-err"><div class="grid"><div class="card s5"><h3>Registrar erro</h3><div class="stack"><select id="eMat">'+MATERIAS.slice(0,10).map(m=>'<option>'+m+'</option>').join("")+'</select><input id="eTopic" placeholder="Assunto"><select id="eWhy"><option>Falta de base teórica</option><option>Erro de interpretação / leitura</option><option>Erro de conta / atenção</option><option>Falta de tempo</option></select><textarea id="eNote" placeholder="O que você errou e como resolver da próxima vez..."></textarea><button id="eSave">Salvar erro</button></div></div><div class="card s7"><div class="row"><h3>Caderno de erros</h3><span class="pill" id="eCount">0 erros</span></div><div id="eList" class="stack"></div></div></div></div>';
   V.flash = '<div class="head"><div class="eyebrow">Revisão ativa</div><h2>Flashcards</h2></div><div class="tabs" data-tabs="flash"><button data-t="prontos" class="active">Biblioteca pronta</button><button data-t="meus">Meus flashcards</button></div>'
-   + '<div class="panel active" id="flash-prontos"><div class="toolbar"><select id="fcSub"><option value="">Todas as matérias</option>'+MATERIAS.map(m=>'<option>'+m+'</option>').join("")+'</select><select id="fcTop"><option value="">Todos os assuntos</option></select><button class="soft" id="fcShuf">⇄ Embaralhar</button><span class="pill" id="fcCnt">0 / 0</span></div><div class="grid"><div class="card s8"><div class="row small muted" style="margin-bottom:8px"><span id="fcTags"></span><span id="fcDiff"></span></div><div class="fc" id="fcBox" role="button" tabindex="0" aria-label="Virar flashcard"></div><div class="fc-ratings" id="fcRatings"><button class="fc-hard" data-fc-rate="hard">Difícil</button><button class="fc-good" data-fc-rate="good">Bom</button><button class="fc-easy" data-fc-rate="easy">Fácil</button></div></div><div class="card s4"><h3>Progresso</h3><div class="big" id="fcMast">0</div><div class="muted small" id="fcMastTxt"></div><div class="bar" style="margin:10px 0"><i id="fcBar" style="width:0%"></i></div><button class="soft" style="width:100%" id="fcMark">Revisar todos novamente</button></div></div></div>'
+   + '<div class="panel active" id="flash-prontos"><div class="toolbar"><select id="fcSub"><option value="">Todas as matérias</option>'+MATERIAS.map(m=>'<option>'+m+'</option>').join("")+'</select><select id="fcTop"><option value="">Todos os assuntos</option></select><button class="soft" id="fcShuf">⇄ Embaralhar</button><span class="pill" id="fcCnt">0 / 0</span></div><div class="grid"><div class="card s8"><div class="row small muted" style="margin-bottom:8px"><span id="fcTags"></span><span id="fcDiff"></span></div><div class="fc" id="fcBox" role="button" tabindex="0" aria-label="Virar flashcard"></div><div class="fc-ratings" id="fcRatings"><button class="fc-hard" data-fc-rate="hard">Difícil</button><button class="fc-good" data-fc-rate="good">Bom</button><button class="fc-easy" data-fc-rate="easy">Fácil</button></div></div><div class="card s4"><h3>Progresso</h3><div class="big" id="fcMast">0</div><div class="muted small" id="fcMastTxt"></div><div class="bar" style="margin:10px 0"><i id="fcBar" style="width:0%"></i></div><button class="soft" style="width:100%" id="fcMark">Revisar todos novamente</button><button class="ghost" style="width:100%;margin-top:8px" id="fcUndoMastered" type="button">Desfazer último domínio</button><p class="muted small" style="margin:8px 0 0">Desfaz somente o último cartão marcado como fácil/dominado.</p></div></div></div>'
    + '<div class="panel" id="flash-meus"><div class="grid"><div class="card s5"><h3 id="myTitle">Criar flashcard pessoal</h3><div class="stack"><input type="hidden" id="myId"><select id="mySub">'+MATERIAS.map(m=>'<option>'+m+'</option>').join("")+'</select><input id="myTop" placeholder="Assunto"><textarea id="myFront" placeholder="Frente: pergunta ou conceito"></textarea><textarea id="myBack" placeholder="Verso: resposta"></textarea><div class="row"><button id="mySave">Salvar cartão</button><button class="ghost" id="myCancel" style="display:none">Cancelar</button></div></div></div><div class="card s7"><div class="row"><h3>Meus cartões</h3><span class="pill" id="myCnt">0</span></div><div class="stack" id="myList"></div></div></div></div>';
   V.rep = '<div class="head"><div class="eyebrow">Repertório sociocultural</div><h2>Repertórios para Redação</h2><div class="muted small">Cada repertório traz a síntese, como usar, um esboço de aplicação e as conexões com outros repertórios.</div></div><div class="toolbar"><input id="rQ" placeholder="Buscar obra, autor ou tema..."><select id="rAxis"><option value="">Todos os eixos</option></select><select id="rType"><option value="">Todos os tipos</option><option>Livro Nacional</option><option>Livro Estrangeiro</option><option>Sociologia</option><option>Filosofia</option><option>Filme</option><option>Música</option><option>Arte</option><option>Histórico</option><option>Conceito</option><option>Poema</option><option>Música</option><option>Filósofo</option></select></div><div class="rep-grid" id="repGrid"></div>';
   V.pod = podcastView();
@@ -794,8 +816,7 @@ function build(){
   V.settings = '<div class="settings-head"><div><div class="eyebrow">Seu espaço, seu jeito</div><h2>Configurações</h2><p class="muted">Personalize a atmosfera do Study Space sem alterar seus materiais ou seu progresso.</p></div><span class="settings-mark">✦</span></div>'
     + '<div class="grid settings-lower"><section class="card s6"><div class="eyebrow">02 · Iluminação</div><h3>Modo de visualização</h3><p class="muted small">O modo escuro mantém o painel lateral profundo e confortável.</p><div class="settings-mode"><button type="button" data-mode-choice="light">☀ Claro</button><button type="button" data-mode-choice="dark">☾ Escuro</button></div></section>'
     + '<section class="card s6"><div class="eyebrow">03 · Conta</div><h3>Sincronização na nuvem</h3><p class="muted small">Acesse sua conta para manter seus estudos sincronizados.</p><button type="button" id="settingsOpenCloud">☁ Abrir conta e nuvem</button><p class="muted small">Seus dados também continuam salvos neste navegador.</p></section>'
-    + '<section class="card s12"><div class="eyebrow">04 · Segurança dos dados</div><h3>Backup dos estudos</h3><p class="muted small">Guarde uma cópia dos seus registros, redações e progresso.</p><button type="button" class="ghost" id="settingsBackup">↓ Baixar backup dos estudos</button></section>'
-    + '<section class="card s12 settings-reset"><div class="eyebrow">04 · Preferências</div><h3>Restaurar modo claro</h3><p class="muted small">Volta à visualização clara, sem alterar seus estudos ou registros.</p><button type="button" class="ghost" id="settingsRestore">☀ Voltar ao modo claro</button></section></div>';
+    + '<section class="card s12 settings-backup"><div class="eyebrow">04 · Segurança dos dados</div><h3>Backup dos estudos</h3><p class="muted small">Guarde uma cópia dos seus registros, redações e progresso.</p><button type="button" class="ghost" id="settingsBackup">↓ Baixar backup dos estudos</button></section></div>';
     $("views").innerHTML = VIEWS.map(v => '<section class="view" id="v-'+v[0]+'">'+V[v[0]]+'</section>').join("");
 }
 
@@ -1064,6 +1085,7 @@ function fcRender(){
   const box = $("fcBox");
   const done = Object.keys(S.mast).filter(k => S.mast[k]).length, tot = DATA.READY_FLASHCARDS.length;
   $("fcMast").textContent = done; $("fcMastTxt").textContent = "de " + tot + " cartões dominados"; $("fcBar").style.width = Math.round(done/tot*100) + "%";
+  const undo=$("fcUndoMastered"); if(undo){undo.disabled=!S.lastMastered||!S.mast[S.lastMastered];undo.textContent=undo.disabled?"Nenhum domínio recente para desfazer":"Desfazer último domínio";}
   const finished=!fcList.length || fcI>=fcList.length;
   $("fcRatings").hidden=finished;
   if (finished) { box.className = "fc"; box.innerHTML = "Nenhum cartão pendente neste filtro. Você pode revisar todos novamente em Progresso."; $("fcCnt").textContent = "0 / 0"; $("fcTags").textContent = ""; $("fcDiff").textContent = ""; return; }
@@ -1250,10 +1272,12 @@ function bind(){
     const b=e.target.closest("[data-fc-rate]"), c=fcList[fcI]; if(!b||!c)return;
     const rating=b.dataset.fcRate; S.fcReview=S.fcReview||{};
     S.mast[c.id]=rating==="easy";
+    if(rating==="easy")S.lastMastered=c.id;
     S.fcReview[c.id]={rating,due:Date.now()+(rating==="hard"?0:rating==="good"?86400000:0)};
     if(rating==="hard")fcList.push(c);
     fcI++;fcFlip=false;save();fcRender();renderHome();
   });
+  $("fcUndoMastered").addEventListener("click",()=>{const id=S.lastMastered;if(!id||!S.mast[id])return;S.mast[id]=false;if(S.fcReview)delete S.fcReview[id];S.lastMastered=null;save();fcFilter(true);renderHome();});
   $("fcMark").addEventListener("click", () => {
     const sub=$("fcSub").value, topic=$("fcTop").value;
     fcList=DATA.READY_FLASHCARDS.filter(c=>(!sub||c.sub===sub)&&(!topic||c.topic===topic));
@@ -1272,7 +1296,6 @@ function bind(){
     if(mode){S.dark=mode.dataset.modeChoice==="dark";applyAppearance();save();return;}
     if(e.target.closest("#settingsOpenCloud")){$("cloudDialog").showModal();updateCloudUI();return;}
     if(e.target.closest("#settingsBackup")){$("backupBtn").click();return;}
-    if(e.target.closest("#settingsRestore")){if(!confirm("Voltar ao modo claro? Seus estudos e registros serão preservados."))return;S.dark=false;applyAppearance();save();return;}
   });
 }
 function fallbackCopy(txt, ok){ const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch(e) {} document.body.removeChild(ta); }
