@@ -34,6 +34,7 @@
 
 - **Matemática** — 105 min: Potenciação, Radiciação e Equação do 1º Grau [BASE]
   Complemento de base: equações do 1º grau e introdução a sistemas lineares — 30 min, com exercícios.
+  Base algébrica antecipada: linguagem algébrica, termos, redução de termos semelhantes, propriedade distributiva e simplificação de expressões — com exemplos e questões curtas.
 - **Filosofia** — 75 min: Pré-socráticos e Sócrates [MÉDIA] • introdução à lógica
 
 ### SÁB
@@ -884,7 +885,7 @@
 ### QUA
 
 - **Biologia** — 75 min: Botânica: Grupos Vegetais e Fisiol. [BAIXA]
-- **Sociologia** — 75 min: Mídia, Fake News e Sociedade [ALTA]
+- **Química** — 75 min: Radioatividade: emissões alfa, beta e gama; meia-vida, decaimento, aplicações e cuidados socioambientais — teoria introdutória + questões.
 
 ### QUI
 
@@ -955,12 +956,12 @@
 ### TER
 
 - **Química** — 75 min: Reações Orgânicas (P1: Adição e Substituição + P2: Eliminação e Oxidação) [MÉDIA]
-- **Sociologia** — 75 min: Democracia e Participação Popular [ALTA]
+- **Filosofia** — 60 min: Revisão Ética, Política e Iluminismo [ALTA] • estética
 
 ### QUA
 
 - **Química** — 75 min: Polímeros, Chuva Ácida, Camada de Ozônio e Tratamento de Água/Esgoto/Lixo [ALTA]
-- **Filosofia** — 60 min: Revisão Ética, Política e Iluminismo [ALTA] • estética
+- **Sociologia** — 75 min: Democracia e Participação Popular [ALTA]
 
 ### QUI
 
@@ -1209,11 +1210,11 @@
 - **Matemática** — 75 min: Matemática — questões de diagnóstico e revisão dos fundamentos: conjuntos, MMC/MDC e divisibilidade [RETOMADA]
   
   Complemento integrado ao bloco (sem sessão extra): matrizes: leitura, representação, operações básicas e aplicações simples em tabelas e situações contextualizadas.
-- **História** — 90 min: História da África e povos indígenas no Brasil — processos históricos, cultura e resistência; teoria + questões [CONSOLIDAÇÃO]
+- **Português** — 90 min: Concordância verbal e nominal — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
 
 ### TER
 
-- **Português** — 90 min: Concordância verbal e nominal — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
+- **História** — 90 min: História da África e povos indígenas no Brasil — processos históricos, cultura e resistência; teoria + questões [CONSOLIDAÇÃO]
 - **Matemática** — 90 min: Matemática — questões de sistemas, equações e funções de 1º e 2º graus; correção dos erros [RETOMADA]
   
   Complemento integrado ao bloco (sem sessão extra): inequações do 1º e 2º graus e sistemas de inequações: interpretação gráfica e resolução de questões.
@@ -1223,17 +1224,17 @@
 ### QUA
 
 - **Química** — 90 min: Radioatividade: emissões, meia-vida e aplicações — teoria + questões [CONSOLIDAÇÃO]
-- **Matemática** — 75 min: Matemática — revisão de geometria plana, Pitágoras e questões contextualizadas [RETOMADA]
+- **Literatura** — 90 min: Literatura feminina e contemporânea — autoras, contexto e leitura de textos; revisão de escolas literárias [CONSOLIDAÇÃO]
 
 ### QUI
 
 - **Filosofia** — 90 min: Nietzsche e Hannah Arendt — conceitos centrais, leitura e questões; revisão de ética e política [CONSOLIDAÇÃO]
-- **Português** — 90 min: Regência verbal e nominal e crase — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
+- **Biologia** — 90 min: Saúde pública: viroses, bacterioses, protozooses e verminoses — prevenção, transmissão e questões; revisão de imunologia [CONSOLIDAÇÃO]
 
 ### SEX
 
-- **Literatura** — 90 min: Literatura feminina e contemporânea — autoras, contexto e leitura de textos; revisão de escolas literárias [CONSOLIDAÇÃO]
-- **Biologia** — 90 min: Saúde pública: viroses, bacterioses, protozooses e verminoses — prevenção, transmissão e questões; revisão de imunologia [CONSOLIDAÇÃO]
+- **Matemática** — 75 min: Matemática — revisão de geometria plana, Pitágoras e questões contextualizadas [RETOMADA]
+- **Português** — 90 min: Regência verbal e nominal e crase — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
 
 ### SÁB
 
