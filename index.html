@@ -758,813 +758,2837 @@ main .view select:focus{outline:none;border-color:var(--theme-accent);box-shadow
 (function(){const p=new URLSearchParams(location.search).get("hoje");if(!p||!/^\d{4}-\d{2}-\d{2}$/.test(p))return;const [y,m,d]=p.split("-").map(Number),Real=Date,off=new Real(y,m-1,d,12,0,0).getTime()-Real.now();class FakeDate extends Real{constructor(...a){if(a.length===0)super(Real.now()+off);else super(...a);}static now(){return Real.now()+off;}}window.Date=FakeDate;})();
 const DATA = {
   "READY_FLASHCARDS": [
-    {
-      "id": "fc_mat_1",
-      "sub": "Matemática",
-      "topic": "Aritmética e Proporção",
-      "subtopic": "Porcentagem e Juros",
-      "diff": "Fácil",
-      "q": "Qual a diferença prática entre aumento percentual sucessivo e juros compostos?",
-      "a": "Ambos incidem sobre o valor acumulado anterior (base móvel), não sobre o valor inicial.",
-      "exp": "Fórmula: M = C · (1 + i)ᵗ. Ex.: Dois aumentos seguidos de 10% resultam em 1,10 × 1,10 = 1,21 (+21%), e não 20%."
-    },
-    {
-      "id": "fc_mat_2",
-      "sub": "Matemática",
-      "topic": "Geometria Plana",
-      "subtopic": "Áreas de Figuras Planas",
-      "diff": "Médio",
-      "q": "Como calcular a área de um triângulo equilátero conhecendo apenas o lado L?",
-      "a": "A = (L² · √3) / 4",
-      "exp": "A altura h vale (L√3)/2. Como A = (base × altura)/2, substituindo base por L chega-se direto a (L²√3)/4."
-    },
-    {
-      "id": "fc_mat_3",
-      "sub": "Matemática",
-      "topic": "Geometria Espacial",
-      "subtopic": "Volumes de Sólidos",
-      "diff": "Médio",
-      "q": "Qual a relação de volume entre um cilindro e um cone de mesma base e mesma altura?",
-      "a": "O volume do cone é exatamente 1/3 do volume do cilindro: V_cone = (π · R² · h) / 3.",
-      "exp": "Todo sólido com ponta (pirâmide e cone) tem volume igual a 1/3 da área da base vezes a altura."
-    },
-    {
-      "id": "fc_mat_4",
-      "sub": "Matemática",
-      "topic": "Funções",
-      "subtopic": "Função Quadrática (2º Grau)",
-      "diff": "Médio",
-      "q": "Como encontrar o valor máximo ou mínimo de uma função f(x) = ax² + bx + c?",
-      "a": "Calculando o y do vértice: Yv = -Δ / (4a), onde Δ = b² - 4ac.",
-      "exp": "Se a > 0, concavidade para cima (mínimo). Se a < 0, concavidade para baixo (máximo). O Xv = -b/(2a) indica onde ocorre."
-    },
-    {
-      "id": "fc_mat_5",
-      "sub": "Matemática",
-      "topic": "Análise Combinatória e Probabilidade",
-      "subtopic": "Arranjo vs. Combinação",
-      "diff": "Difícil",
-      "q": "Quando usar Arranjo e quando usar Combinação em problemas de contagem?",
-      "a": "Arranjo: a ordem importa (ex.: pódio, senha). Combinação: a ordem NÃO importa (ex.: comissão, equipe).",
-      "exp": "Combinação: C(n,p) = n! / [p! · (n - p)!]. Divide-se por p! para eliminar repetições de mesma escolha em ordens diferentes."
-    },
-    {
-      "id": "fc_mat_6",
-      "sub": "Matemática",
-      "topic": "Estatística",
-      "subtopic": "Medidas de Tendência Central",
-      "diff": "Fácil",
-      "q": "Quando a Mediana é mais confiável que a Média Aritmética para analisar dados sociais?",
-      "a": "Quando há valores extremos muito discrepantes (outliers), como na distribuição de renda.",
-      "exp": "A mediana (termo central do rol ordenado) não sofre distorção por valores muito altos ou muito baixos nas pontas."
-    },
-    {
-      "id": "fc_fis_1",
-      "sub": "Física",
-      "topic": "Mecânica",
-      "subtopic": "Leis de Newton",
-      "diff": "Fácil",
-      "q": "Por que o par ação e reação (3ª Lei de Newton) nunca se equilibra?",
-      "a": "Porque as forças de ação e reação atuam sempre em corpos diferentes.",
-      "exp": "Para haver equilíbrio (força resultante nula), as forças precisam atuar sobre o mesmo corpo."
-    },
-    {
-      "id": "fc_fis_2",
-      "sub": "Física",
-      "topic": "Termologia",
-      "subtopic": "Calorimetria (Sensível vs. Latente)",
-      "diff": "Médio",
-      "q": "Qual a diferença entre Calor Sensível e Calor Latente?",
-      "a": "Calor sensível altera a temperatura sem mudar o estado físico (Q = m·c·ΔT). Calor latente muda o estado físico mantendo a temperatura constante (Q = m·L).",
-      "exp": "Durante a ebulição da água pura ao nível do mar, a temperatura permanece em 100 °C enquanto recebe calor latente de vaporização."
-    },
-    {
-      "id": "fc_fis_3",
-      "sub": "Física",
-      "topic": "Ondulatória",
-      "subtopic": "Equação Fundamental e Fenômenos",
-      "diff": "Médio",
-      "q": "O que acontece com velocidade, comprimento de onda e frequência quando uma onda sofre refração?",
-      "a": "A frequência (f) NÃO muda. A velocidade (v) e o comprimento de onda (λ) mudam proporcionalmente (v = λ · f).",
-      "exp": "Ao passar do ar para a água, a luz diminui sua velocidade e seu comprimento de onda, mantendo sua frequência."
-    },
-    {
-      "id": "fc_fis_4",
-      "sub": "Física",
-      "topic": "Eletrodinâmica",
-      "subtopic": "Circuitos Elétricos",
-      "diff": "Médio",
-      "q": "Em uma instalação residencial, por que os aparelhos são ligados em paralelo?",
-      "a": "Para que todos recebam a mesma tensão (ddp) e funcionem de forma independente.",
-      "exp": "Em paralelo, se uma lâmpada queimar, a corrente continua passando pelos outros ramos."
-    },
-    {
-      "id": "fc_qui_1",
-      "sub": "Química",
-      "topic": "Físico-Química",
-      "subtopic": "Soluções e Concentração",
-      "diff": "Fácil",
-      "q": "O que permanece constante durante a diluição de uma solução aquosa?",
-      "a": "A quantidade de soluto (massa m₁ ou número de mols n₁): C₁ · V₁ = C₂ · V₂.",
-      "exp": "Ao adicionar apenas solvente, o volume aumenta e a concentração diminui na mesma proporção."
-    },
-    {
-      "id": "fc_qui_2",
-      "sub": "Química",
-      "topic": "Química Geral",
-      "subtopic": "Forças Intermoleculares",
-      "diff": "Médio",
-      "q": "Por que a água (H₂O) tem ponto de ebulição muito maior que o gás sulfídrico (H₂S)?",
-      "a": "Porque a água realiza Ligações de Hidrogênio (H ligado a F, O ou N), interações muito mais fortes que o dipolo-dipolo do H₂S.",
-      "exp": "Quanto mais intensa a força intermolecular, mais energia térmica é necessária para separar as moléculas."
-    },
-    {
-      "id": "fc_qui_3",
-      "sub": "Química",
-      "topic": "Eletroquímica",
-      "subtopic": "Pilhas e Eletrólise",
-      "diff": "Difícil",
-      "q": "O que ocorre no ânodo e no cátodo de qualquer célula eletroquímica?",
-      "a": "Ânodo: sempre OXIDAÇÃO (perda de elétrons). Cátodo: sempre REDUÇÃO (ganho de elétrons).",
-      "exp": "Mnemônico: CRAO (Cátodo Reduz, Ânodo Oxida). Na pilha é espontâneo (ΔE > 0); na eletrólise é forçado."
-    },
-    {
-      "id": "fc_qui_4",
-      "sub": "Química",
-      "topic": "Química Orgânica",
-      "subtopic": "Funções Oxigenadas",
-      "diff": "Fácil",
-      "q": "Como diferenciar estruturalmente um Ácido Carboxílico de um Éster?",
-      "a": "Ácido carboxílico possui carboxila terminal (-COOH). Éster possui o grupo -COO- entre dois carbonos.",
-      "exp": "Ésteres são formados pela reação entre um ácido carboxílico e um álcool, liberando água."
-    },
-    {
-      "id": "fc_bio_1",
-      "sub": "Biologia",
-      "topic": "Ecologia",
-      "subtopic": "Ciclo do Nitrogênio",
-      "diff": "Médio",
-      "q": "Qual o papel das bactérias do gênero Rhizobium nas raízes de leguminosas?",
-      "a": "Realizam a fixação biológica do nitrogênio atmosférico (N₂), convertendo-o em amônia (NH₃) aproveitável pelas plantas.",
-      "exp": "Relação de mutualismo: a bactéria fornece nitrogênio assimilável e a planta fornece matéria orgânica e abrigo."
-    },
-    {
-      "id": "fc_bio_2",
-      "sub": "Biologia",
-      "topic": "Ecologia",
-      "subtopic": "Impactos Ambientais",
-      "diff": "Fácil",
-      "q": "O que é eutrofização artificial e por que ela causa a morte de peixes?",
-      "a": "Excesso de nutrientes (N e P) na água, gerando proliferação de algas, bloqueio de luz e consumo do O₂ por bactérias aeróbicas decompositoras.",
-      "exp": "Com a queda do oxigênio dissolvido, os peixes morrem por asfixia."
-    },
-    {
-      "id": "fc_bio_3",
-      "sub": "Biologia",
-      "topic": "Genética",
-      "subtopic": "1ª Lei de Mendel",
-      "diff": "Médio",
-      "q": "Como identificar no heredograma que uma característica genética é autossômica recessiva?",
-      "a": "Quando pais fenotipicamente iguais (normais) têm um filho(a) afetado(a).",
-      "exp": "Prova que ambos os pais são heterozigotos (Aa) e o filho afetado é homozigoto recessivo (aa)."
-    },
-    {
-      "id": "fc_bio_4",
-      "sub": "Biologia",
-      "topic": "Imunologia",
-      "subtopic": "Vacina vs. Soro",
-      "diff": "Fácil",
-      "q": "Qual a diferença imunológica entre vacina e soro terapêutico?",
-      "a": "Vacina contém antígenos e gera imunização ativa duradoura (memória). Soro contém anticorpos prontos para ação imediata (passiva, sem memória).",
-      "exp": "Vacina é preventiva; soro é curativo de emergência."
-    },
-    {
-      "id": "fc_hist_1",
-      "sub": "História",
-      "topic": "Brasil Colônia",
-      "subtopic": "Economia Açucareira",
-      "diff": "Fácil",
-      "q": "Quais eram os quatro pilares do sistema de plantation no Brasil Colonial?",
-      "a": "Latifúndio, monocultura, trabalho escravo e produção voltada para exportação.",
-      "exp": "Consolidou a concentração fundiária e de renda no Nordeste colonial."
-    },
-    {
-      "id": "fc_hist_2",
-      "sub": "História",
-      "topic": "Brasil República",
-      "subtopic": "Era Vargas (1930–1945)",
-      "diff": "Médio",
-      "q": "O que caracterizou o trabalhismo de Getúlio Vargas durante o Estado Novo?",
-      "a": "Criação da CLT (1943) combinada com controle estatal dos sindicatos (peleguismo) e propaganda política (DIP).",
-      "exp": "Concedeu direitos trabalhistas urbanos ao mesmo tempo em que suprimiu a autonomia sindical."
-    },
-    {
-      "id": "fc_hist_3",
-      "sub": "História",
-      "topic": "História Contemporânea",
-      "subtopic": "Guerra Fria",
-      "diff": "Médio",
-      "q": "O que foi a Doutrina Truman e qual seu objetivo no pós-Segunda Guerra?",
-      "a": "Política externa dos EUA (1947) voltada a conter o avanço do socialismo soviético no mundo.",
-      "exp": "Desdobrou-se no Plano Marshall e na criação da OTAN."
-    },
-    {
-      "id": "fc_geo_1",
-      "sub": "Geografia",
-      "topic": "Geografia Agrária",
-      "subtopic": "Estrutura Fundiária",
-      "diff": "Médio",
-      "q": "O que explica a modernização conservadora do campo brasileiro a partir da Revolução Verde?",
-      "a": "Aumento da produtividade agrícola com mecanização e biotecnologia, mas sem alterar a histórica concentração fundiária.",
-      "exp": "Resultou em êxodo rural intenso e conflitos no campo."
-    },
-    {
-      "id": "fc_geo_2",
-      "sub": "Geografia",
-      "topic": "Climatologia",
-      "subtopic": "Massas de Ar no Brasil",
-      "diff": "Médio",
-      "q": "Por que a Massa Equatorial Continental (mEc) é quente e úmida, apesar de se formar no continente?",
-      "a": "Porque se origina sobre a Floresta Amazônica, onde a evapotranspiração da vegetação fornece enorme umidade ao ar.",
-      "exp": "Atua nos chamados 'rios voadores', levando chuvas para o Centro-Oeste e Sudeste."
-    },
-    {
-      "id": "fc_fil_1",
-      "sub": "Filosofia",
-      "topic": "Filosofia Política",
-      "subtopic": "Contratualismo",
-      "diff": "Médio",
-      "q": "Como difere a visão do 'estado de natureza' entre Thomas Hobbes e Jean-Jacques Rousseau?",
-      "a": "Para Hobbes, o homem é o lobo do homem (guerra de todos contra todos). Para Rousseau, nasce naturalmente bom, mas é corrompido pela sociedade.",
-      "exp": "Hobbes defende um Estado absolutista forte (Leviatã); Rousseau defende a soberania popular."
-    },
-    {
-      "id": "fc_soc_1",
-      "sub": "Sociologia",
-      "topic": "Sociologia Contemporânea",
-      "subtopic": "Zygmunt Bauman",
-      "diff": "Fácil",
-      "q": "O que significa o conceito de 'Modernidade Líquida' de Zygmunt Bauman?",
-      "a": "A fluidez, instabilidade e transitoriedade das relações sociais, de trabalho e de consumo na contemporaneidade.",
-      "exp": "Aplicável em temas sobre vínculos digitais frágeis, precarização do trabalho e consumismo."
-    },
-    {
-      "id": "fc_port_1",
-      "sub": "Português",
-      "topic": "Sintaxe e Pontuação",
-      "subtopic": "Uso da Crase",
-      "diff": "Fácil",
-      "q": "Qual a regra geral para ocorrer o acento grave indicativo de crase (à)?",
-      "a": "Fusão da preposição 'a' com o artigo definido feminino 'a' (ou pronome demonstrativo aquele/a).",
-      "exp": "Teste prático: troque o substantivo feminino por um masculino equivalente; se aparecer 'ao', ocorre crase."
-    },
-    {
-      "id": "fc_lit_1",
-      "sub": "Literatura",
-      "topic": "Modernismo Brasileiro",
-      "subtopic": "Geração de 30 (Romance Regionalista)",
-      "diff": "Médio",
-      "q": "Quais são as principais marcas do Romance de 30 (Graciliano Ramos, Rachel de Queiroz, Jorge Amado)?",
-      "a": "Denúncia social realista, foco nas desigualdades do Nordeste (seca, latifúndio, pobreza) e linguagem crítica.",
-      "exp": "Obras-chave: 'Vidas Secas', 'O Quinze' e 'Capitães da Areia'."
-    },
-    {
-      "id": "fx_0",
-      "sub": "Matemática",
-      "topic": "Progressões",
-      "subtopic": "PA",
-      "diff": "Fácil",
-      "q": "Qual a fórmula da soma dos n primeiros termos de uma PA?",
-      "a": "S = n·(a₁ + aₙ) / 2",
-      "exp": "Vale a ideia de Gauss: somar o primeiro com o último termo e multiplicar pelo número de pares."
-    },
-    {
-      "id": "fx_1",
-      "sub": "Matemática",
-      "topic": "Progressões",
-      "subtopic": "PG",
-      "diff": "Médio",
-      "q": "Qual o termo geral de uma PG e quando a soma infinita converge?",
-      "a": "aₙ = a₁·qⁿ⁻¹. A soma infinita converge para a₁/(1−q) quando |q| < 1.",
-      "exp": "Aparece em problemas de juros, depreciação e crescimento populacional."
-    },
-    {
-      "id": "fx_2",
-      "sub": "Matemática",
-      "topic": "Probabilidade",
-      "subtopic": "Probabilidade condicional",
-      "diff": "Médio",
-      "q": "Como calcular P(A|B)?",
-      "a": "P(A|B) = P(A∩B) / P(B)",
-      "exp": "Lê-se: probabilidade de A dado que B ocorreu. O espaço amostral passa a ser B."
-    },
-    {
-      "id": "fx_3",
-      "sub": "Matemática",
-      "topic": "Funções",
-      "subtopic": "Logaritmos",
-      "diff": "Médio",
-      "q": "Qual a propriedade do logaritmo de um produto?",
-      "a": "log_b(x·y) = log_b x + log_b y",
-      "exp": "Também: log_b(x/y) = log_b x − log_b y e log_b(xᵏ) = k·log_b x."
-    },
-    {
-      "id": "fx_4",
-      "sub": "Física",
-      "topic": "Mecânica",
-      "subtopic": "Cinemática",
-      "diff": "Médio",
-      "q": "Quando usar a equação de Torricelli?",
-      "a": "Quando não se conhece o tempo: v² = v₀² + 2·a·Δs.",
-      "exp": "Vale para MRUV; relaciona velocidades, aceleração e deslocamento."
-    },
-    {
-      "id": "fx_5",
-      "sub": "Física",
-      "topic": "Mecânica",
-      "subtopic": "Energia",
-      "diff": "Médio",
-      "q": "Quando a energia mecânica se conserva?",
-      "a": "Quando só forças conservativas (como peso e elástica) realizam trabalho.",
-      "exp": "Com atrito, parte da energia vira calor e a energia mecânica diminui."
-    },
-    {
-      "id": "fx_6",
-      "sub": "Física",
-      "topic": "Eletrodinâmica",
-      "subtopic": "Leis de Ohm",
-      "diff": "Fácil",
-      "q": "Qual a relação entre tensão, resistência e corrente? E a potência elétrica?",
-      "a": "U = R·i e P = U·i",
-      "exp": "Energia consumida (kWh) = potência (kW) × tempo (h)."
-    },
-    {
-      "id": "fx_7",
-      "sub": "Física",
-      "topic": "Hidrostática",
-      "subtopic": "Teorema de Stevin",
-      "diff": "Médio",
-      "q": "Como varia a pressão em um líquido em equilíbrio com a profundidade?",
-      "a": "p = p₀ + d·g·h",
-      "exp": "A pressão depende da profundidade, não do formato do recipiente."
-    },
-    {
-      "id": "fx_8",
-      "sub": "Química",
-      "topic": "Físico-Química",
-      "subtopic": "pH",
-      "diff": "Fácil",
-      "q": "Como se define pH e qual a escala?",
-      "a": "pH = −log[H⁺]. Menor que 7: ácido; igual a 7: neutro (25 °C); maior que 7: básico.",
-      "exp": "Cada unidade de pH representa variação de 10 vezes na concentração de H⁺."
-    },
-    {
-      "id": "fx_9",
-      "sub": "Química",
-      "topic": "Equilíbrio Químico",
-      "subtopic": "Le Chatelier",
-      "diff": "Médio",
-      "q": "O que diz o Princípio de Le Chatelier?",
-      "a": "Quando um equilíbrio sofre perturbação, o sistema se desloca no sentido que minimiza essa perturbação.",
-      "exp": "Aumentar a concentração de reagente desloca o equilíbrio para os produtos. Catalisador não desloca o equilíbrio."
-    },
-    {
-      "id": "fx_10",
-      "sub": "Química",
-      "topic": "Química Orgânica",
-      "subtopic": "Isomeria",
-      "diff": "Médio",
-      "q": "O que são isômeros?",
-      "a": "Compostos com a mesma fórmula molecular e estruturas diferentes.",
-      "exp": "Podem ser planos (cadeia, posição, função) ou espaciais (cis-trans e óptica)."
-    },
-    {
-      "id": "fx_11",
-      "sub": "Química",
-      "topic": "Termoquímica",
-      "subtopic": "Lei de Hess",
-      "diff": "Difícil",
-      "q": "O que afirma a Lei de Hess?",
-      "a": "A variação de entalpia de uma reação depende apenas dos estados inicial e final, não do caminho.",
-      "exp": "Permite somar equações termoquímicas para obter a entalpia de uma reação desejada."
-    },
-    {
-      "id": "fx_12",
-      "sub": "Biologia",
-      "topic": "Citologia",
-      "subtopic": "Mitose e Meiose",
-      "diff": "Médio",
-      "q": "Qual a diferença essencial entre mitose e meiose?",
-      "a": "Mitose: 1 célula gera 2 idênticas (2n), para crescimento e reparo. Meiose: gera 4 células haploides (n) diferentes, para formar gametas.",
-      "exp": "A meiose tem crossing-over, que aumenta a variabilidade genética."
-    },
-    {
-      "id": "fx_13",
-      "sub": "Biologia",
-      "topic": "Fisiologia Vegetal",
-      "subtopic": "Fotossíntese",
-      "diff": "Fácil",
-      "q": "Qual a equação geral da fotossíntese e onde ocorre?",
-      "a": "6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂, nos cloroplastos.",
-      "exp": "A etapa clara ocorre nos tilacoides; a etapa química (Ciclo de Calvin), no estroma."
-    },
-    {
-      "id": "fx_14",
-      "sub": "Biologia",
-      "topic": "Evolução",
-      "subtopic": "Seleção natural",
-      "diff": "Fácil",
-      "q": "Como Darwin explica a evolução das espécies?",
-      "a": "Pela seleção natural: indivíduos com variações vantajosas sobrevivem e se reproduzem mais, transmitindo essas características.",
-      "exp": "Diferente de Lamarck, que defendia a herança de caracteres adquiridos pelo uso e desuso."
-    },
-    {
-      "id": "fx_15",
-      "sub": "Biologia",
-      "topic": "Ecologia",
-      "subtopic": "Fluxo de energia",
-      "diff": "Fácil",
-      "q": "Por que há poucos níveis tróficos em uma cadeia alimentar?",
-      "a": "Porque em média só cerca de 10% da energia passa de um nível trófico ao seguinte.",
-      "exp": "O restante se perde como calor, respiração e matéria não aproveitada."
-    },
-    {
-      "id": "fx_16",
-      "sub": "História",
-      "topic": "Brasil Império",
-      "subtopic": "Abolição",
-      "diff": "Fácil",
-      "q": "Qual o marco legal do fim da escravidão no Brasil?",
-      "a": "A Lei Áurea, de 13 de maio de 1888.",
-      "exp": "Foi precedida por leis graduais: Eusébio de Queirós (1850), Ventre Livre (1871) e Sexagenários (1885)."
-    },
-    {
-      "id": "fx_17",
-      "sub": "História",
-      "topic": "Brasil República",
-      "subtopic": "Coronelismo",
-      "diff": "Médio",
-      "q": "O que foi o coronelismo na Primeira República?",
-      "a": "Sistema de poder local em que coronéis controlavam votos (voto de cabresto) em troca de favores e apoio ao governo.",
-      "exp": "Sustentou a Política dos Governadores e as oligarquias de São Paulo e Minas."
-    },
-    {
-      "id": "fx_18",
-      "sub": "História",
-      "topic": "História Moderna",
-      "subtopic": "Revolução Industrial",
-      "diff": "Médio",
-      "q": "Por que a Revolução Industrial começou na Inglaterra?",
-      "a": "Capital acumulado, carvão e ferro abundantes, mercado consumidor, mão de obra liberada pelos cercamentos e domínio marítimo.",
-      "exp": "Teve como símbolos a máquina a vapor e a indústria têxtil."
-    },
-    {
-      "id": "fx_19",
-      "sub": "Geografia",
-      "topic": "Demografia",
-      "subtopic": "Transição demográfica",
-      "diff": "Médio",
-      "q": "O que é a transição demográfica?",
-      "a": "Passagem de altas taxas de natalidade e mortalidade para taxas baixas, com fase intermediária de crescimento acelerado.",
-      "exp": "O Brasil vive envelhecimento da população, com pirâmide etária se estreitando na base."
-    },
-    {
-      "id": "fx_20",
-      "sub": "Geografia",
-      "topic": "Meio Ambiente",
-      "subtopic": "Efeito estufa",
-      "diff": "Fácil",
-      "q": "Qual a diferença entre efeito estufa e aquecimento global?",
-      "a": "O efeito estufa é natural e mantém a Terra habitável. O aquecimento global é o aumento artificial da temperatura por excesso de gases (CO₂, CH₄) emitidos por atividades humanas.",
-      "exp": "Principais fontes: queima de combustíveis fósseis e desmatamento."
-    },
-    {
-      "id": "fx_21",
-      "sub": "Geografia",
-      "topic": "Cartografia",
-      "subtopic": "Fusos horários",
-      "diff": "Fácil",
-      "q": "Quantos graus de longitude correspondem a 1 hora de diferença?",
-      "a": "15°. A Terra gira 360° em 24 h.",
-      "exp": "A leste, soma-se horas; a oeste, subtraem-se."
-    },
-    {
-      "id": "fx_22",
-      "sub": "Filosofia",
-      "topic": "Filosofia Antiga",
-      "subtopic": "Platão",
-      "diff": "Fácil",
-      "q": "O que representa a Alegoria da Caverna, de Platão?",
-      "a": "A passagem da ignorância (sombras, mundo sensível) ao conhecimento verdadeiro (mundo das ideias).",
-      "exp": "Serve para discutir alienação, manipulação da informação e educação como libertação."
-    },
-    {
-      "id": "fx_23",
-      "sub": "Filosofia",
-      "topic": "Ética",
-      "subtopic": "Kant",
-      "diff": "Médio",
-      "q": "O que é o imperativo categórico de Kant?",
-      "a": "Agir apenas segundo princípios que você aceitaria como lei universal, tratando a humanidade sempre como fim e nunca só como meio.",
-      "exp": "Base para argumentar sobre dignidade humana e direitos humanos."
-    },
-    {
-      "id": "fx_24",
-      "sub": "Sociologia",
-      "topic": "Clássicos",
-      "subtopic": "Durkheim, Weber e Marx",
-      "diff": "Médio",
-      "q": "Qual o conceito central de Durkheim, Weber e Marx?",
-      "a": "Durkheim: fato social. Weber: ação social e racionalização. Marx: luta de classes e mais-valia.",
-      "exp": "Dica: Durkheim estuda a coesão; Weber, o sentido da ação; Marx, o conflito entre classes."
-    },
-    {
-      "id": "fx_25",
-      "sub": "Português",
-      "topic": "Semântica",
-      "subtopic": "Denotação e conotação",
-      "diff": "Fácil",
-      "q": "Qual a diferença entre sentido denotativo e conotativo?",
-      "a": "Denotativo: sentido literal, de dicionário. Conotativo: sentido figurado, que depende do contexto.",
-      "exp": "Figuras de linguagem como metáfora e ironia operam no sentido conotativo."
-    },
-    {
-      "id": "fx_26",
-      "sub": "Português",
-      "topic": "Coesão",
-      "subtopic": "Conectivos",
-      "diff": "Fácil",
-      "q": "Qual conectivo usar para ideia de oposição, adição e conclusão em uma redação?",
-      "a": "Oposição: contudo, entretanto. Adição: ademais, além disso. Conclusão: portanto, logo.",
-      "exp": "Evite repetir o mesmo conectivo no texto inteiro."
-    },
-    {
-      "id": "fx_27",
-      "sub": "Literatura",
-      "topic": "Realismo",
-      "subtopic": "Machado de Assis",
-      "diff": "Médio",
-      "q": "Qual a principal inovação de Machado de Assis em Memórias Póstumas de Brás Cubas?",
-      "a": "Narrador-defunto, ironia e análise psicológica, com crítica à sociedade e à elite do Segundo Reinado.",
-      "exp": "Marca o início do Realismo no Brasil (1881)."
-    },
-    {
-      "id": "fx_28",
-      "sub": "Literatura",
-      "topic": "Barroco",
-      "subtopic": "Barroco",
-      "diff": "Fácil",
-      "q": "Quais as marcas do Barroco brasileiro?",
-      "a": "Contraste e conflito entre o mundo espiritual e o material, uso de antíteses e paradoxos.",
-      "exp": "Representantes: Gregório de Matos (poesia) e Padre Antônio Vieira (sermões)."
-    },
-    {
-      "id": "fx_29",
-      "sub": "Redação",
-      "topic": "Competência 5",
-      "subtopic": "Proposta de intervenção",
-      "diff": "Médio",
-      "q": "Quais os 5 elementos da proposta de intervenção?",
-      "a": "Agente, ação, meio/modo, detalhamento e finalidade.",
-      "exp": "Precisa ser detalhada, articulada à discussão do texto e respeitar os direitos humanos."
-    }
-  ],
+  {
+    "id": "fc_mat_1",
+    "sub": "Matemática",
+    "topic": "Aritmética e Proporção",
+    "subtopic": "Porcentagem e Juros",
+    "diff": "Fácil",
+    "q": "Qual a diferença prática entre aumento percentual sucessivo e juros compostos?",
+    "a": "Ambos incidem sobre o valor acumulado anterior (base móvel), não sobre o valor inicial.",
+    "exp": "Fórmula: M = C · (1 + i)ᵗ. Ex.: Dois aumentos seguidos de 10% resultam em 1,10 × 1,10 = 1,21 (+21%), e não 20%."
+  },
+  {
+    "id": "fc_mat_2",
+    "sub": "Matemática",
+    "topic": "Geometria Plana",
+    "subtopic": "Áreas de Figuras Planas",
+    "diff": "Médio",
+    "q": "Como calcular a área de um triângulo equilátero conhecendo apenas o lado L?",
+    "a": "A = (L² · √3) / 4",
+    "exp": "A altura h vale (L√3)/2. Como A = (base × altura)/2, substituindo base por L chega-se direto a (L²√3)/4."
+  },
+  {
+    "id": "fc_mat_3",
+    "sub": "Matemática",
+    "topic": "Geometria Espacial",
+    "subtopic": "Volumes de Sólidos",
+    "diff": "Médio",
+    "q": "Qual a relação de volume entre um cilindro e um cone de mesma base e mesma altura?",
+    "a": "O volume do cone é exatamente 1/3 do volume do cilindro: V_cone = (π · R² · h) / 3.",
+    "exp": "Todo sólido com ponta (pirâmide e cone) tem volume igual a 1/3 da área da base vezes a altura."
+  },
+  {
+    "id": "fc_mat_4",
+    "sub": "Matemática",
+    "topic": "Funções",
+    "subtopic": "Função Quadrática (2º Grau)",
+    "diff": "Médio",
+    "q": "Como encontrar o valor máximo ou mínimo de uma função f(x) = ax² + bx + c?",
+    "a": "Calculando o y do vértice: Yv = -Δ / (4a), onde Δ = b² - 4ac.",
+    "exp": "Se a > 0, concavidade para cima (mínimo). Se a < 0, concavidade para baixo (máximo). O Xv = -b/(2a) indica onde ocorre."
+  },
+  {
+    "id": "fc_mat_5",
+    "sub": "Matemática",
+    "topic": "Análise Combinatória e Probabilidade",
+    "subtopic": "Arranjo vs. Combinação",
+    "diff": "Difícil",
+    "q": "Quando usar Arranjo e quando usar Combinação em problemas de contagem?",
+    "a": "Arranjo: a ordem importa (ex.: pódio, senha). Combinação: a ordem NÃO importa (ex.: comissão, equipe).",
+    "exp": "Combinação: C(n,p) = n! / [p! · (n - p)!]. Divide-se por p! para eliminar repetições de mesma escolha em ordens diferentes."
+  },
+  {
+    "id": "fc_mat_6",
+    "sub": "Matemática",
+    "topic": "Estatística",
+    "subtopic": "Medidas de Tendência Central",
+    "diff": "Fácil",
+    "q": "Quando a Mediana é mais confiável que a Média Aritmética para analisar dados sociais?",
+    "a": "Quando há valores extremos muito discrepantes (outliers), como na distribuição de renda.",
+    "exp": "A mediana (termo central do rol ordenado) não sofre distorção por valores muito altos ou muito baixos nas pontas."
+  },
+  {
+    "id": "fc_fis_1",
+    "sub": "Física",
+    "topic": "Mecânica",
+    "subtopic": "Leis de Newton",
+    "diff": "Fácil",
+    "q": "Por que o par ação e reação (3ª Lei de Newton) nunca se equilibra?",
+    "a": "Porque as forças de ação e reação atuam sempre em corpos diferentes.",
+    "exp": "Para haver equilíbrio (força resultante nula), as forças precisam atuar sobre o mesmo corpo."
+  },
+  {
+    "id": "fc_fis_2",
+    "sub": "Física",
+    "topic": "Termologia",
+    "subtopic": "Calorimetria (Sensível vs. Latente)",
+    "diff": "Médio",
+    "q": "Qual a diferença entre Calor Sensível e Calor Latente?",
+    "a": "Calor sensível altera a temperatura sem mudar o estado físico (Q = m·c·ΔT). Calor latente muda o estado físico mantendo a temperatura constante (Q = m·L).",
+    "exp": "Durante a ebulição da água pura ao nível do mar, a temperatura permanece em 100 °C enquanto recebe calor latente de vaporização."
+  },
+  {
+    "id": "fc_fis_3",
+    "sub": "Física",
+    "topic": "Ondulatória",
+    "subtopic": "Equação Fundamental e Fenômenos",
+    "diff": "Médio",
+    "q": "O que acontece com velocidade, comprimento de onda e frequência quando uma onda sofre refração?",
+    "a": "A frequência (f) NÃO muda. A velocidade (v) e o comprimento de onda (λ) mudam proporcionalmente (v = λ · f).",
+    "exp": "Ao passar do ar para a água, a luz diminui sua velocidade e seu comprimento de onda, mantendo sua frequência."
+  },
+  {
+    "id": "fc_fis_4",
+    "sub": "Física",
+    "topic": "Eletrodinâmica",
+    "subtopic": "Circuitos Elétricos",
+    "diff": "Médio",
+    "q": "Em uma instalação residencial, por que os aparelhos são ligados em paralelo?",
+    "a": "Para que todos recebam a mesma tensão (ddp) e funcionem de forma independente.",
+    "exp": "Em paralelo, se uma lâmpada queimar, a corrente continua passando pelos outros ramos."
+  },
+  {
+    "id": "fc_qui_1",
+    "sub": "Química",
+    "topic": "Físico-Química",
+    "subtopic": "Soluções e Concentração",
+    "diff": "Fácil",
+    "q": "O que permanece constante durante a diluição de uma solução aquosa?",
+    "a": "A quantidade de soluto (massa m₁ ou número de mols n₁): C₁ · V₁ = C₂ · V₂.",
+    "exp": "Ao adicionar apenas solvente, o volume aumenta e a concentração diminui na mesma proporção."
+  },
+  {
+    "id": "fc_qui_2",
+    "sub": "Química",
+    "topic": "Química Geral",
+    "subtopic": "Forças Intermoleculares",
+    "diff": "Médio",
+    "q": "Por que a água (H₂O) tem ponto de ebulição muito maior que o gás sulfídrico (H₂S)?",
+    "a": "Porque a água realiza Ligações de Hidrogênio (H ligado a F, O ou N), interações muito mais fortes que o dipolo-dipolo do H₂S.",
+    "exp": "Quanto mais intensa a força intermolecular, mais energia térmica é necessária para separar as moléculas."
+  },
+  {
+    "id": "fc_qui_3",
+    "sub": "Química",
+    "topic": "Eletroquímica",
+    "subtopic": "Pilhas e Eletrólise",
+    "diff": "Difícil",
+    "q": "O que ocorre no ânodo e no cátodo de qualquer célula eletroquímica?",
+    "a": "Ânodo: sempre OXIDAÇÃO (perda de elétrons). Cátodo: sempre REDUÇÃO (ganho de elétrons).",
+    "exp": "Mnemônico: CRAO (Cátodo Reduz, Ânodo Oxida). Na pilha é espontâneo (ΔE > 0); na eletrólise é forçado."
+  },
+  {
+    "id": "fc_qui_4",
+    "sub": "Química",
+    "topic": "Química Orgânica",
+    "subtopic": "Funções Oxigenadas",
+    "diff": "Fácil",
+    "q": "Como diferenciar estruturalmente um Ácido Carboxílico de um Éster?",
+    "a": "Ácido carboxílico possui carboxila terminal (-COOH). Éster possui o grupo -COO- entre dois carbonos.",
+    "exp": "Ésteres são formados pela reação entre um ácido carboxílico e um álcool, liberando água."
+  },
+  {
+    "id": "fc_bio_1",
+    "sub": "Biologia",
+    "topic": "Ecologia",
+    "subtopic": "Ciclo do Nitrogênio",
+    "diff": "Médio",
+    "q": "Qual o papel das bactérias do gênero Rhizobium nas raízes de leguminosas?",
+    "a": "Realizam a fixação biológica do nitrogênio atmosférico (N₂), convertendo-o em amônia (NH₃) aproveitável pelas plantas.",
+    "exp": "Relação de mutualismo: a bactéria fornece nitrogênio assimilável e a planta fornece matéria orgânica e abrigo."
+  },
+  {
+    "id": "fc_bio_2",
+    "sub": "Biologia",
+    "topic": "Ecologia",
+    "subtopic": "Impactos Ambientais",
+    "diff": "Fácil",
+    "q": "O que é eutrofização artificial e por que ela causa a morte de peixes?",
+    "a": "Excesso de nutrientes (N e P) na água, gerando proliferação de algas, bloqueio de luz e consumo do O₂ por bactérias aeróbicas decompositoras.",
+    "exp": "Com a queda do oxigênio dissolvido, os peixes morrem por asfixia."
+  },
+  {
+    "id": "fc_bio_3",
+    "sub": "Biologia",
+    "topic": "Genética",
+    "subtopic": "1ª Lei de Mendel",
+    "diff": "Médio",
+    "q": "Como identificar no heredograma que uma característica genética é autossômica recessiva?",
+    "a": "Quando pais fenotipicamente iguais (normais) têm um filho(a) afetado(a).",
+    "exp": "Prova que ambos os pais são heterozigotos (Aa) e o filho afetado é homozigoto recessivo (aa)."
+  },
+  {
+    "id": "fc_bio_4",
+    "sub": "Biologia",
+    "topic": "Imunologia",
+    "subtopic": "Vacina vs. Soro",
+    "diff": "Fácil",
+    "q": "Qual a diferença imunológica entre vacina e soro terapêutico?",
+    "a": "Vacina contém antígenos e gera imunização ativa duradoura (memória). Soro contém anticorpos prontos para ação imediata (passiva, sem memória).",
+    "exp": "Vacina é preventiva; soro é curativo de emergência."
+  },
+  {
+    "id": "fc_hist_1",
+    "sub": "História",
+    "topic": "Brasil Colônia",
+    "subtopic": "Economia Açucareira",
+    "diff": "Fácil",
+    "q": "Quais eram os quatro pilares do sistema de plantation no Brasil Colonial?",
+    "a": "Latifúndio, monocultura, trabalho escravo e produção voltada para exportação.",
+    "exp": "Consolidou a concentração fundiária e de renda no Nordeste colonial."
+  },
+  {
+    "id": "fc_hist_2",
+    "sub": "História",
+    "topic": "Brasil República",
+    "subtopic": "Era Vargas (1930–1945)",
+    "diff": "Médio",
+    "q": "O que caracterizou o trabalhismo de Getúlio Vargas durante o Estado Novo?",
+    "a": "Criação da CLT (1943) combinada com controle estatal dos sindicatos (peleguismo) e propaganda política (DIP).",
+    "exp": "Concedeu direitos trabalhistas urbanos ao mesmo tempo em que suprimiu a autonomia sindical."
+  },
+  {
+    "id": "fc_hist_3",
+    "sub": "História",
+    "topic": "História Contemporânea",
+    "subtopic": "Guerra Fria",
+    "diff": "Médio",
+    "q": "O que foi a Doutrina Truman e qual seu objetivo no pós-Segunda Guerra?",
+    "a": "Política externa dos EUA (1947) voltada a conter o avanço do socialismo soviético no mundo.",
+    "exp": "Desdobrou-se no Plano Marshall e na criação da OTAN."
+  },
+  {
+    "id": "fc_geo_1",
+    "sub": "Geografia",
+    "topic": "Geografia Agrária",
+    "subtopic": "Estrutura Fundiária",
+    "diff": "Médio",
+    "q": "O que explica a modernização conservadora do campo brasileiro a partir da Revolução Verde?",
+    "a": "Aumento da produtividade agrícola com mecanização e biotecnologia, mas sem alterar a histórica concentração fundiária.",
+    "exp": "Resultou em êxodo rural intenso e conflitos no campo."
+  },
+  {
+    "id": "fc_geo_2",
+    "sub": "Geografia",
+    "topic": "Climatologia",
+    "subtopic": "Massas de Ar no Brasil",
+    "diff": "Médio",
+    "q": "Por que a Massa Equatorial Continental (mEc) é quente e úmida, apesar de se formar no continente?",
+    "a": "Porque se origina sobre a Floresta Amazônica, onde a evapotranspiração da vegetação fornece enorme umidade ao ar.",
+    "exp": "Atua nos chamados 'rios voadores', levando chuvas para o Centro-Oeste e Sudeste."
+  },
+  {
+    "id": "fc_fil_1",
+    "sub": "Filosofia",
+    "topic": "Filosofia Política",
+    "subtopic": "Contratualismo",
+    "diff": "Médio",
+    "q": "Como difere a visão do 'estado de natureza' entre Thomas Hobbes e Jean-Jacques Rousseau?",
+    "a": "Para Hobbes, o homem é o lobo do homem (guerra de todos contra todos). Para Rousseau, nasce naturalmente bom, mas é corrompido pela sociedade.",
+    "exp": "Hobbes defende um Estado absolutista forte (Leviatã); Rousseau defende a soberania popular."
+  },
+  {
+    "id": "fc_soc_1",
+    "sub": "Sociologia",
+    "topic": "Sociologia Contemporânea",
+    "subtopic": "Zygmunt Bauman",
+    "diff": "Fácil",
+    "q": "O que significa o conceito de 'Modernidade Líquida' de Zygmunt Bauman?",
+    "a": "A fluidez, instabilidade e transitoriedade das relações sociais, de trabalho e de consumo na contemporaneidade.",
+    "exp": "Aplicável em temas sobre vínculos digitais frágeis, precarização do trabalho e consumismo."
+  },
+  {
+    "id": "fc_port_1",
+    "sub": "Português",
+    "topic": "Sintaxe e Pontuação",
+    "subtopic": "Uso da Crase",
+    "diff": "Fácil",
+    "q": "Qual a regra geral para ocorrer o acento grave indicativo de crase (à)?",
+    "a": "Fusão da preposição 'a' com o artigo definido feminino 'a' (ou pronome demonstrativo aquele/a).",
+    "exp": "Teste prático: troque o substantivo feminino por um masculino equivalente; se aparecer 'ao', ocorre crase."
+  },
+  {
+    "id": "fc_lit_1",
+    "sub": "Literatura",
+    "topic": "Modernismo Brasileiro",
+    "subtopic": "Geração de 30 (Romance Regionalista)",
+    "diff": "Médio",
+    "q": "Quais são as principais marcas do Romance de 30 (Graciliano Ramos, Rachel de Queiroz, Jorge Amado)?",
+    "a": "Denúncia social realista, foco nas desigualdades do Nordeste (seca, latifúndio, pobreza) e linguagem crítica.",
+    "exp": "Obras-chave: 'Vidas Secas', 'O Quinze' e 'Capitães da Areia'."
+  },
+  {
+    "id": "fx_0",
+    "sub": "Matemática",
+    "topic": "Progressões",
+    "subtopic": "PA",
+    "diff": "Fácil",
+    "q": "Qual a fórmula da soma dos n primeiros termos de uma PA?",
+    "a": "S = n·(a₁ + aₙ) / 2",
+    "exp": "Vale a ideia de Gauss: somar o primeiro com o último termo e multiplicar pelo número de pares."
+  },
+  {
+    "id": "fx_1",
+    "sub": "Matemática",
+    "topic": "Progressões",
+    "subtopic": "PG",
+    "diff": "Médio",
+    "q": "Qual o termo geral de uma PG e quando a soma infinita converge?",
+    "a": "aₙ = a₁·qⁿ⁻¹. A soma infinita converge para a₁/(1−q) quando |q| < 1.",
+    "exp": "Aparece em problemas de juros, depreciação e crescimento populacional."
+  },
+  {
+    "id": "fx_2",
+    "sub": "Matemática",
+    "topic": "Probabilidade",
+    "subtopic": "Probabilidade condicional",
+    "diff": "Médio",
+    "q": "Como calcular P(A|B)?",
+    "a": "P(A|B) = P(A∩B) / P(B)",
+    "exp": "Lê-se: probabilidade de A dado que B ocorreu. O espaço amostral passa a ser B."
+  },
+  {
+    "id": "fx_3",
+    "sub": "Matemática",
+    "topic": "Funções",
+    "subtopic": "Logaritmos",
+    "diff": "Médio",
+    "q": "Qual a propriedade do logaritmo de um produto?",
+    "a": "log_b(x·y) = log_b x + log_b y",
+    "exp": "Também: log_b(x/y) = log_b x − log_b y e log_b(xᵏ) = k·log_b x."
+  },
+  {
+    "id": "fx_4",
+    "sub": "Física",
+    "topic": "Mecânica",
+    "subtopic": "Cinemática",
+    "diff": "Médio",
+    "q": "Quando usar a equação de Torricelli?",
+    "a": "Quando não se conhece o tempo: v² = v₀² + 2·a·Δs.",
+    "exp": "Vale para MRUV; relaciona velocidades, aceleração e deslocamento."
+  },
+  {
+    "id": "fx_5",
+    "sub": "Física",
+    "topic": "Mecânica",
+    "subtopic": "Energia",
+    "diff": "Médio",
+    "q": "Quando a energia mecânica se conserva?",
+    "a": "Quando só forças conservativas (como peso e elástica) realizam trabalho.",
+    "exp": "Com atrito, parte da energia vira calor e a energia mecânica diminui."
+  },
+  {
+    "id": "fx_6",
+    "sub": "Física",
+    "topic": "Eletrodinâmica",
+    "subtopic": "Leis de Ohm",
+    "diff": "Fácil",
+    "q": "Qual a relação entre tensão, resistência e corrente? E a potência elétrica?",
+    "a": "U = R·i e P = U·i",
+    "exp": "Energia consumida (kWh) = potência (kW) × tempo (h)."
+  },
+  {
+    "id": "fx_7",
+    "sub": "Física",
+    "topic": "Hidrostática",
+    "subtopic": "Teorema de Stevin",
+    "diff": "Médio",
+    "q": "Como varia a pressão em um líquido em equilíbrio com a profundidade?",
+    "a": "p = p₀ + d·g·h",
+    "exp": "A pressão depende da profundidade, não do formato do recipiente."
+  },
+  {
+    "id": "fx_8",
+    "sub": "Química",
+    "topic": "Físico-Química",
+    "subtopic": "pH",
+    "diff": "Fácil",
+    "q": "Como se define pH e qual a escala?",
+    "a": "pH = −log[H⁺]. Menor que 7: ácido; igual a 7: neutro (25 °C); maior que 7: básico.",
+    "exp": "Cada unidade de pH representa variação de 10 vezes na concentração de H⁺."
+  },
+  {
+    "id": "fx_9",
+    "sub": "Química",
+    "topic": "Equilíbrio Químico",
+    "subtopic": "Le Chatelier",
+    "diff": "Médio",
+    "q": "O que diz o Princípio de Le Chatelier?",
+    "a": "Quando um equilíbrio sofre perturbação, o sistema se desloca no sentido que minimiza essa perturbação.",
+    "exp": "Aumentar a concentração de reagente desloca o equilíbrio para os produtos. Catalisador não desloca o equilíbrio."
+  },
+  {
+    "id": "fx_10",
+    "sub": "Química",
+    "topic": "Química Orgânica",
+    "subtopic": "Isomeria",
+    "diff": "Médio",
+    "q": "O que são isômeros?",
+    "a": "Compostos com a mesma fórmula molecular e estruturas diferentes.",
+    "exp": "Podem ser planos (cadeia, posição, função) ou espaciais (cis-trans e óptica)."
+  },
+  {
+    "id": "fx_11",
+    "sub": "Química",
+    "topic": "Termoquímica",
+    "subtopic": "Lei de Hess",
+    "diff": "Difícil",
+    "q": "O que afirma a Lei de Hess?",
+    "a": "A variação de entalpia de uma reação depende apenas dos estados inicial e final, não do caminho.",
+    "exp": "Permite somar equações termoquímicas para obter a entalpia de uma reação desejada."
+  },
+  {
+    "id": "fx_12",
+    "sub": "Biologia",
+    "topic": "Citologia",
+    "subtopic": "Mitose e Meiose",
+    "diff": "Médio",
+    "q": "Qual a diferença essencial entre mitose e meiose?",
+    "a": "Mitose: 1 célula gera 2 idênticas (2n), para crescimento e reparo. Meiose: gera 4 células haploides (n) diferentes, para formar gametas.",
+    "exp": "A meiose tem crossing-over, que aumenta a variabilidade genética."
+  },
+  {
+    "id": "fx_13",
+    "sub": "Biologia",
+    "topic": "Fisiologia Vegetal",
+    "subtopic": "Fotossíntese",
+    "diff": "Fácil",
+    "q": "Qual a equação geral da fotossíntese e onde ocorre?",
+    "a": "6 CO₂ + 6 H₂O + luz → C₆H₁₂O₆ + 6 O₂, nos cloroplastos.",
+    "exp": "A etapa clara ocorre nos tilacoides; a etapa química (Ciclo de Calvin), no estroma."
+  },
+  {
+    "id": "fx_14",
+    "sub": "Biologia",
+    "topic": "Evolução",
+    "subtopic": "Seleção natural",
+    "diff": "Fácil",
+    "q": "Como Darwin explica a evolução das espécies?",
+    "a": "Pela seleção natural: indivíduos com variações vantajosas sobrevivem e se reproduzem mais, transmitindo essas características.",
+    "exp": "Diferente de Lamarck, que defendia a herança de caracteres adquiridos pelo uso e desuso."
+  },
+  {
+    "id": "fx_15",
+    "sub": "Biologia",
+    "topic": "Ecologia",
+    "subtopic": "Fluxo de energia",
+    "diff": "Fácil",
+    "q": "Por que há poucos níveis tróficos em uma cadeia alimentar?",
+    "a": "Porque em média só cerca de 10% da energia passa de um nível trófico ao seguinte.",
+    "exp": "O restante se perde como calor, respiração e matéria não aproveitada."
+  },
+  {
+    "id": "fx_16",
+    "sub": "História",
+    "topic": "Brasil Império",
+    "subtopic": "Abolição",
+    "diff": "Fácil",
+    "q": "Qual o marco legal do fim da escravidão no Brasil?",
+    "a": "A Lei Áurea, de 13 de maio de 1888.",
+    "exp": "Foi precedida por leis graduais: Eusébio de Queirós (1850), Ventre Livre (1871) e Sexagenários (1885)."
+  },
+  {
+    "id": "fx_17",
+    "sub": "História",
+    "topic": "Brasil República",
+    "subtopic": "Coronelismo",
+    "diff": "Médio",
+    "q": "O que foi o coronelismo na Primeira República?",
+    "a": "Sistema de poder local em que coronéis controlavam votos (voto de cabresto) em troca de favores e apoio ao governo.",
+    "exp": "Sustentou a Política dos Governadores e as oligarquias de São Paulo e Minas."
+  },
+  {
+    "id": "fx_18",
+    "sub": "História",
+    "topic": "História Moderna",
+    "subtopic": "Revolução Industrial",
+    "diff": "Médio",
+    "q": "Por que a Revolução Industrial começou na Inglaterra?",
+    "a": "Capital acumulado, carvão e ferro abundantes, mercado consumidor, mão de obra liberada pelos cercamentos e domínio marítimo.",
+    "exp": "Teve como símbolos a máquina a vapor e a indústria têxtil."
+  },
+  {
+    "id": "fx_19",
+    "sub": "Geografia",
+    "topic": "Demografia",
+    "subtopic": "Transição demográfica",
+    "diff": "Médio",
+    "q": "O que é a transição demográfica?",
+    "a": "Passagem de altas taxas de natalidade e mortalidade para taxas baixas, com fase intermediária de crescimento acelerado.",
+    "exp": "O Brasil vive envelhecimento da população, com pirâmide etária se estreitando na base."
+  },
+  {
+    "id": "fx_20",
+    "sub": "Geografia",
+    "topic": "Meio Ambiente",
+    "subtopic": "Efeito estufa",
+    "diff": "Fácil",
+    "q": "Qual a diferença entre efeito estufa e aquecimento global?",
+    "a": "O efeito estufa é natural e mantém a Terra habitável. O aquecimento global é o aumento artificial da temperatura por excesso de gases (CO₂, CH₄) emitidos por atividades humanas.",
+    "exp": "Principais fontes: queima de combustíveis fósseis e desmatamento."
+  },
+  {
+    "id": "fx_21",
+    "sub": "Geografia",
+    "topic": "Cartografia",
+    "subtopic": "Fusos horários",
+    "diff": "Fácil",
+    "q": "Quantos graus de longitude correspondem a 1 hora de diferença?",
+    "a": "15°. A Terra gira 360° em 24 h.",
+    "exp": "A leste, soma-se horas; a oeste, subtraem-se."
+  },
+  {
+    "id": "fx_22",
+    "sub": "Filosofia",
+    "topic": "Filosofia Antiga",
+    "subtopic": "Platão",
+    "diff": "Fácil",
+    "q": "O que representa a Alegoria da Caverna, de Platão?",
+    "a": "A passagem da ignorância (sombras, mundo sensível) ao conhecimento verdadeiro (mundo das ideias).",
+    "exp": "Serve para discutir alienação, manipulação da informação e educação como libertação."
+  },
+  {
+    "id": "fx_23",
+    "sub": "Filosofia",
+    "topic": "Ética",
+    "subtopic": "Kant",
+    "diff": "Médio",
+    "q": "O que é o imperativo categórico de Kant?",
+    "a": "Agir apenas segundo princípios que você aceitaria como lei universal, tratando a humanidade sempre como fim e nunca só como meio.",
+    "exp": "Base para argumentar sobre dignidade humana e direitos humanos."
+  },
+  {
+    "id": "fx_24",
+    "sub": "Sociologia",
+    "topic": "Clássicos",
+    "subtopic": "Durkheim, Weber e Marx",
+    "diff": "Médio",
+    "q": "Qual o conceito central de Durkheim, Weber e Marx?",
+    "a": "Durkheim: fato social. Weber: ação social e racionalização. Marx: luta de classes e mais-valia.",
+    "exp": "Dica: Durkheim estuda a coesão; Weber, o sentido da ação; Marx, o conflito entre classes."
+  },
+  {
+    "id": "fx_25",
+    "sub": "Português",
+    "topic": "Semântica",
+    "subtopic": "Denotação e conotação",
+    "diff": "Fácil",
+    "q": "Qual a diferença entre sentido denotativo e conotativo?",
+    "a": "Denotativo: sentido literal, de dicionário. Conotativo: sentido figurado, que depende do contexto.",
+    "exp": "Figuras de linguagem como metáfora e ironia operam no sentido conotativo."
+  },
+  {
+    "id": "fx_26",
+    "sub": "Português",
+    "topic": "Coesão",
+    "subtopic": "Conectivos",
+    "diff": "Fácil",
+    "q": "Qual conectivo usar para ideia de oposição, adição e conclusão em uma redação?",
+    "a": "Oposição: contudo, entretanto. Adição: ademais, além disso. Conclusão: portanto, logo.",
+    "exp": "Evite repetir o mesmo conectivo no texto inteiro."
+  },
+  {
+    "id": "fx_27",
+    "sub": "Literatura",
+    "topic": "Realismo",
+    "subtopic": "Machado de Assis",
+    "diff": "Médio",
+    "q": "Qual a principal inovação de Machado de Assis em Memórias Póstumas de Brás Cubas?",
+    "a": "Narrador-defunto, ironia e análise psicológica, com crítica à sociedade e à elite do Segundo Reinado.",
+    "exp": "Marca o início do Realismo no Brasil (1881)."
+  },
+  {
+    "id": "fx_28",
+    "sub": "Literatura",
+    "topic": "Barroco",
+    "subtopic": "Barroco",
+    "diff": "Fácil",
+    "q": "Quais as marcas do Barroco brasileiro?",
+    "a": "Contraste e conflito entre o mundo espiritual e o material, uso de antíteses e paradoxos.",
+    "exp": "Representantes: Gregório de Matos (poesia) e Padre Antônio Vieira (sermões)."
+  },
+  {
+    "id": "fx_29",
+    "sub": "Redação",
+    "topic": "Competência 5",
+    "subtopic": "Proposta de intervenção",
+    "diff": "Médio",
+    "q": "Quais os 5 elementos da proposta de intervenção?",
+    "a": "Agente, ação, meio/modo, detalhamento e finalidade.",
+    "exp": "Precisa ser detalhada, articulada à discussão do texto e respeitar os direitos humanos."
+  },
+  {
+    "id": "new_fc_001",
+    "sub": "Matemática",
+    "topic": "Funções",
+    "subtopic": "Funções",
+    "diff": "Médio",
+    "q": "Matemática — Funções: Como identificar o domínio de uma função em um gráfico?",
+    "a": "São os valores de x para os quais existe ponto no gráfico.",
+    "exp": "Conceito-chave: São os valores de x para os quais existe ponto no gráfico. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_002",
+    "sub": "Matemática",
+    "topic": "Funções",
+    "subtopic": "Funções",
+    "diff": "Médio",
+    "q": "Matemática — Funções: O que representa o coeficiente angular da função afim?",
+    "a": "A taxa de variação de y em relação a x.",
+    "exp": "Conceito-chave: A taxa de variação de y em relação a x. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_003",
+    "sub": "Matemática",
+    "topic": "Funções",
+    "subtopic": "Funções",
+    "diff": "Médio",
+    "q": "Matemática — Funções: Como o sinal de a define a concavidade da parábola?",
+    "a": "a positivo: para cima; a negativo: para baixo.",
+    "exp": "Conceito-chave: a positivo: para cima; a negativo: para baixo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_004",
+    "sub": "Matemática",
+    "topic": "Geometria",
+    "subtopic": "Geometria",
+    "diff": "Médio",
+    "q": "Matemática — Geometria: Qual condição caracteriza semelhança de triângulos pelo caso AA?",
+    "a": "Dois ângulos correspondentes congruentes.",
+    "exp": "Conceito-chave: Dois ângulos correspondentes congruentes. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_005",
+    "sub": "Matemática",
+    "topic": "Geometria",
+    "subtopic": "Geometria",
+    "diff": "Médio",
+    "q": "Matemática — Geometria: Como calcular o comprimento de uma circunferência?",
+    "a": "C=2πr ou C=πd.",
+    "exp": "Conceito-chave: C=2πr ou C=πd. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_006",
+    "sub": "Matemática",
+    "topic": "Estatística",
+    "subtopic": "Estatística",
+    "diff": "Médio",
+    "q": "Matemática — Estatística: O que indica um desvio padrão elevado?",
+    "a": "Maior dispersão dos dados em torno da média.",
+    "exp": "Conceito-chave: Maior dispersão dos dados em torno da média. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_007",
+    "sub": "Matemática",
+    "topic": "Probabilidade",
+    "subtopic": "Probabilidade",
+    "diff": "Médio",
+    "q": "Matemática — Probabilidade: Como calcular a probabilidade conjunta de eventos independentes?",
+    "a": "Multiplicam-se as probabilidades: P(A∩B)=P(A)·P(B).",
+    "exp": "Conceito-chave: Multiplicam-se as probabilidades: P(A∩B)=P(A)·P(B). Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_008",
+    "sub": "Matemática",
+    "topic": "Matemática financeira",
+    "subtopic": "Matemática financeira",
+    "diff": "Médio",
+    "q": "Matemática — Matemática financeira: Por que +20% seguido de −20% não retorna ao valor inicial?",
+    "a": "As taxas incidem sobre bases diferentes.",
+    "exp": "Conceito-chave: As taxas incidem sobre bases diferentes. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_009",
+    "sub": "Matemática",
+    "topic": "Trigonometria",
+    "subtopic": "Trigonometria",
+    "diff": "Médio",
+    "q": "Matemática — Trigonometria: Qual razão corresponde ao seno de um ângulo agudo?",
+    "a": "Cateto oposto dividido pela hipotenusa.",
+    "exp": "Conceito-chave: Cateto oposto dividido pela hipotenusa. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_010",
+    "sub": "Matemática",
+    "topic": "Geometria espacial",
+    "subtopic": "Geometria espacial",
+    "diff": "Médio",
+    "q": "Matemática — Geometria espacial: Como calcular o volume de um prisma?",
+    "a": "Área da base multiplicada pela altura.",
+    "exp": "Conceito-chave: Área da base multiplicada pela altura. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_011",
+    "sub": "Matemática",
+    "topic": "Aritmética",
+    "subtopic": "Aritmética",
+    "diff": "Médio",
+    "q": "Matemática — Aritmética: Qual é o critério de divisibilidade por 3?",
+    "a": "A soma dos algarismos deve ser divisível por 3.",
+    "exp": "Conceito-chave: A soma dos algarismos deve ser divisível por 3. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_012",
+    "sub": "Física",
+    "topic": "Mecânica",
+    "subtopic": "Mecânica",
+    "diff": "Médio",
+    "q": "Física — Mecânica: Como relacionar deslocamento, velocidade e tempo no movimento uniforme?",
+    "a": "Δs=v·Δt.",
+    "exp": "Conceito-chave: Δs=v·Δt. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_013",
+    "sub": "Física",
+    "topic": "Mecânica",
+    "subtopic": "Mecânica",
+    "diff": "Médio",
+    "q": "Física — Mecânica: A aceleração negativa sempre significa redução da rapidez?",
+    "a": "Não; depende também do sinal da velocidade.",
+    "exp": "Conceito-chave: Não; depende também do sinal da velocidade. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_014",
+    "sub": "Física",
+    "topic": "Dinâmica",
+    "subtopic": "Dinâmica",
+    "diff": "Médio",
+    "q": "Física — Dinâmica: O que expressa a segunda lei de Newton?",
+    "a": "A força resultante é F=m·a.",
+    "exp": "Conceito-chave: A força resultante é F=m·a. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_015",
+    "sub": "Física",
+    "topic": "Energia",
+    "subtopic": "Energia",
+    "diff": "Médio",
+    "q": "Física — Energia: Quando a energia mecânica se conserva?",
+    "a": "Quando não há trabalho líquido de forças dissipativas.",
+    "exp": "Conceito-chave: Quando não há trabalho líquido de forças dissipativas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_016",
+    "sub": "Física",
+    "topic": "Termologia",
+    "subtopic": "Termologia",
+    "diff": "Médio",
+    "q": "Física — Termologia: O que representa o calor específico?",
+    "a": "Energia para elevar em 1 °C a temperatura de uma unidade de massa.",
+    "exp": "Conceito-chave: Energia para elevar em 1 °C a temperatura de uma unidade de massa. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_017",
+    "sub": "Física",
+    "topic": "Termologia",
+    "subtopic": "Termologia",
+    "diff": "Médio",
+    "q": "Física — Termologia: O que ocorre com a temperatura durante a fusão de substância pura?",
+    "a": "Permanece constante durante a mudança de fase, sob pressão constante.",
+    "exp": "Conceito-chave: Permanece constante durante a mudança de fase, sob pressão constante. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_018",
+    "sub": "Física",
+    "topic": "Ondulatória",
+    "subtopic": "Ondulatória",
+    "diff": "Médio",
+    "q": "Física — Ondulatória: Qual a relação entre frequência e período?",
+    "a": "f=1/T.",
+    "exp": "Conceito-chave: f=1/T. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_019",
+    "sub": "Física",
+    "topic": "Ondulatória",
+    "subtopic": "Ondulatória",
+    "diff": "Médio",
+    "q": "Física — Ondulatória: O que diferencia sons graves e agudos?",
+    "a": "A frequência: menor é grave e maior é agudo.",
+    "exp": "Conceito-chave: A frequência: menor é grave e maior é agudo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_020",
+    "sub": "Física",
+    "topic": "Óptica",
+    "subtopic": "Óptica",
+    "diff": "Médio",
+    "q": "Física — Óptica: Quais características tem a imagem em espelho plano?",
+    "a": "Virtual, direita, mesmo tamanho e mesma distância atrás do espelho.",
+    "exp": "Conceito-chave: Virtual, direita, mesmo tamanho e mesma distância atrás do espelho. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_021",
+    "sub": "Física",
+    "topic": "Eletricidade",
+    "subtopic": "Eletricidade",
+    "diff": "Médio",
+    "q": "Física — Eletricidade: Como calcular potência elétrica?",
+    "a": "P=U·i; em resistor, P=U²/R ou R·i².",
+    "exp": "Conceito-chave: P=U·i; em resistor, P=U²/R ou R·i². Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_022",
+    "sub": "Física",
+    "topic": "Eletrodinâmica",
+    "subtopic": "Eletrodinâmica",
+    "diff": "Médio",
+    "q": "Física — Eletrodinâmica: O que é igual em todos os resistores em série?",
+    "a": "A corrente elétrica.",
+    "exp": "Conceito-chave: A corrente elétrica. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_023",
+    "sub": "Química",
+    "topic": "Estrutura atômica",
+    "subtopic": "Estrutura atômica",
+    "diff": "Médio",
+    "q": "Química — Estrutura atômica: Como se forma um cátion?",
+    "a": "Pela perda de elétrons, ficando com carga positiva.",
+    "exp": "Conceito-chave: Pela perda de elétrons, ficando com carga positiva. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_024",
+    "sub": "Química",
+    "topic": "Tabela periódica",
+    "subtopic": "Tabela periódica",
+    "diff": "Médio",
+    "q": "Química — Tabela periódica: Como o raio atômico varia em um período?",
+    "a": "Em geral, diminui da esquerda para a direita.",
+    "exp": "Conceito-chave: Em geral, diminui da esquerda para a direita. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_025",
+    "sub": "Química",
+    "topic": "Ligações",
+    "subtopic": "Ligações",
+    "diff": "Médio",
+    "q": "Química — Ligações: O que determina a polaridade de uma molécula?",
+    "a": "Polaridade das ligações e geometria molecular.",
+    "exp": "Conceito-chave: Polaridade das ligações e geometria molecular. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_026",
+    "sub": "Química",
+    "topic": "Estequiometria",
+    "subtopic": "Estequiometria",
+    "diff": "Médio",
+    "q": "Química — Estequiometria: O que é reagente limitante?",
+    "a": "É consumido primeiro e determina a quantidade máxima de produto.",
+    "exp": "Conceito-chave: É consumido primeiro e determina a quantidade máxima de produto. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_027",
+    "sub": "Química",
+    "topic": "Soluções",
+    "subtopic": "Soluções",
+    "diff": "Médio",
+    "q": "Química — Soluções: Como calcular concentração comum em g/L?",
+    "a": "C=m do soluto/V da solução.",
+    "exp": "Conceito-chave: C=m do soluto/V da solução. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_028",
+    "sub": "Química",
+    "topic": "Termoquímica",
+    "subtopic": "Termoquímica",
+    "diff": "Médio",
+    "q": "Química — Termoquímica: O que caracteriza uma reação exotérmica?",
+    "a": "Libera calor; ΔH é negativo.",
+    "exp": "Conceito-chave: Libera calor; ΔH é negativo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_029",
+    "sub": "Química",
+    "topic": "Cinética",
+    "subtopic": "Cinética",
+    "diff": "Médio",
+    "q": "Química — Cinética: Como um catalisador acelera uma reação?",
+    "a": "Oferece caminho com menor energia de ativação.",
+    "exp": "Conceito-chave: Oferece caminho com menor energia de ativação. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_030",
+    "sub": "Química",
+    "topic": "Equilíbrio",
+    "subtopic": "Equilíbrio",
+    "diff": "Médio",
+    "q": "Química — Equilíbrio: O que ocorre ao aumentar a concentração de reagente em equilíbrio?",
+    "a": "O sistema tende a consumir parte do reagente adicionado.",
+    "exp": "Conceito-chave: O sistema tende a consumir parte do reagente adicionado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_031",
+    "sub": "Química",
+    "topic": "Eletroquímica",
+    "subtopic": "Eletroquímica",
+    "diff": "Médio",
+    "q": "Química — Eletroquímica: O que ocorre na oxidação?",
+    "a": "Perda de elétrons e aumento do número de oxidação.",
+    "exp": "Conceito-chave: Perda de elétrons e aumento do número de oxidação. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_032",
+    "sub": "Química",
+    "topic": "Orgânica",
+    "subtopic": "Orgânica",
+    "diff": "Médio",
+    "q": "Química — Orgânica: Qual grupo caracteriza os álcoois?",
+    "a": "Hidroxila (−OH) ligada a carbono saturado.",
+    "exp": "Conceito-chave: Hidroxila (−OH) ligada a carbono saturado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_033",
+    "sub": "Química",
+    "topic": "Química ambiental",
+    "subtopic": "Química ambiental",
+    "diff": "Médio",
+    "q": "Química — Química ambiental: Como o excesso de nutrientes causa eutrofização?",
+    "a": "Estimula algas e sua decomposição reduz o oxigênio dissolvido.",
+    "exp": "Conceito-chave: Estimula algas e sua decomposição reduz o oxigênio dissolvido. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_034",
+    "sub": "Biologia",
+    "topic": "Citologia",
+    "subtopic": "Citologia",
+    "diff": "Médio",
+    "q": "Biologia — Citologia: O que significa permeabilidade seletiva da membrana?",
+    "a": "A membrana controla a entrada e saída de substâncias.",
+    "exp": "Conceito-chave: A membrana controla a entrada e saída de substâncias. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_035",
+    "sub": "Biologia",
+    "topic": "Citologia",
+    "subtopic": "Citologia",
+    "diff": "Médio",
+    "q": "Biologia — Citologia: Qual é a função dos ribossomos?",
+    "a": "Síntese de proteínas.",
+    "exp": "Conceito-chave: Síntese de proteínas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_036",
+    "sub": "Biologia",
+    "topic": "Genética",
+    "subtopic": "Genética",
+    "diff": "Médio",
+    "q": "Biologia — Genética: Qual diferença estrutural básica entre DNA e RNA?",
+    "a": "DNA tem desoxirribose e timina; RNA tem ribose e uracila.",
+    "exp": "Conceito-chave: DNA tem desoxirribose e timina; RNA tem ribose e uracila. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_037",
+    "sub": "Biologia",
+    "topic": "Genética",
+    "subtopic": "Genética",
+    "diff": "Médio",
+    "q": "Biologia — Genética: O que estabelece a primeira lei de Mendel?",
+    "a": "Os alelos de um par segregam-se na formação dos gametas.",
+    "exp": "Conceito-chave: Os alelos de um par segregam-se na formação dos gametas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_038",
+    "sub": "Biologia",
+    "topic": "Evolução",
+    "subtopic": "Evolução",
+    "diff": "Médio",
+    "q": "Biologia — Evolução: Por que a seleção natural não ocorre porque organismos precisam evoluir?",
+    "a": "Ela favorece variantes hereditárias que aumentam o sucesso reprodutivo no ambiente.",
+    "exp": "Conceito-chave: Ela favorece variantes hereditárias que aumentam o sucesso reprodutivo no ambiente. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_039",
+    "sub": "Biologia",
+    "topic": "Ecologia",
+    "subtopic": "Ecologia",
+    "diff": "Médio",
+    "q": "Biologia — Ecologia: Por que a energia diminui ao longo dos níveis tróficos?",
+    "a": "Parte é dissipada no metabolismo e não passa à biomassa seguinte.",
+    "exp": "Conceito-chave: Parte é dissipada no metabolismo e não passa à biomassa seguinte. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_040",
+    "sub": "Biologia",
+    "topic": "Ecologia",
+    "subtopic": "Ecologia",
+    "diff": "Médio",
+    "q": "Biologia — Ecologia: Qual diferença entre mutualismo e comensalismo?",
+    "a": "No mutualismo ambos se beneficiam; no comensalismo um se beneficia e o outro pouco é afetado.",
+    "exp": "Conceito-chave: No mutualismo ambos se beneficiam; no comensalismo um se beneficia e o outro pouco é afetado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_041",
+    "sub": "Biologia",
+    "topic": "Fisiologia",
+    "subtopic": "Fisiologia",
+    "diff": "Médio",
+    "q": "Biologia — Fisiologia: Qual é o papel da insulina na glicemia?",
+    "a": "Favorece captação e armazenamento de glicose, reduzindo a glicemia.",
+    "exp": "Conceito-chave: Favorece captação e armazenamento de glicose, reduzindo a glicemia. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_042",
+    "sub": "Biologia",
+    "topic": "Imunologia",
+    "subtopic": "Imunologia",
+    "diff": "Médio",
+    "q": "Biologia — Imunologia: Qual é a função dos anticorpos?",
+    "a": "Reconhecer antígenos e participar de sua neutralização ou marcação.",
+    "exp": "Conceito-chave: Reconhecer antígenos e participar de sua neutralização ou marcação. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_043",
+    "sub": "Biologia",
+    "topic": "Botânica",
+    "subtopic": "Botânica",
+    "diff": "Médio",
+    "q": "Biologia — Botânica: Como os estômatos participam da transpiração?",
+    "a": "Regulam a saída de vapor d'água e as trocas gasosas.",
+    "exp": "Conceito-chave: Regulam a saída de vapor d'água e as trocas gasosas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_044",
+    "sub": "Biologia",
+    "topic": "Saúde",
+    "subtopic": "Saúde",
+    "diff": "Médio",
+    "q": "Biologia — Saúde: Como vacinas contribuem para a memória imunológica?",
+    "a": "Induzem resposta imune e formação de células de memória.",
+    "exp": "Conceito-chave: Induzem resposta imune e formação de células de memória. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_045",
+    "sub": "História",
+    "topic": "Brasil Colônia",
+    "subtopic": "Brasil Colônia",
+    "diff": "Médio",
+    "q": "História — Brasil Colônia: Quais fatores favoreceram a produção açucareira colonial?",
+    "a": "Condições naturais, experiência portuguesa, demanda europeia e financiamento mercantil.",
+    "exp": "Conceito-chave: Condições naturais, experiência portuguesa, demanda europeia e financiamento mercantil. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_046",
+    "sub": "História",
+    "topic": "Brasil Colônia",
+    "subtopic": "Brasil Colônia",
+    "diff": "Médio",
+    "q": "História — Brasil Colônia: Que mudanças a mineração provocou?",
+    "a": "Interiorização, urbanização, circulação mercantil e maior fiscalização metropolitana.",
+    "exp": "Conceito-chave: Interiorização, urbanização, circulação mercantil e maior fiscalização metropolitana. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_047",
+    "sub": "História",
+    "topic": "Revoluções",
+    "subtopic": "Revoluções",
+    "diff": "Médio",
+    "q": "História — Revoluções: Como a Revolução Industrial alterou o trabalho?",
+    "a": "Consolidou fábricas, trabalho assalariado e disciplina do tempo industrial.",
+    "exp": "Conceito-chave: Consolidou fábricas, trabalho assalariado e disciplina do tempo industrial. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_048",
+    "sub": "História",
+    "topic": "Revoluções",
+    "subtopic": "Revoluções",
+    "diff": "Médio",
+    "q": "História — Revoluções: O que simboliza a queda da Bastilha?",
+    "a": "O questionamento do absolutismo e a mobilização popular em 1789.",
+    "exp": "Conceito-chave: O questionamento do absolutismo e a mobilização popular em 1789. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_049",
+    "sub": "História",
+    "topic": "Século XIX",
+    "subtopic": "Século XIX",
+    "diff": "Médio",
+    "q": "História — Século XIX: Que justificativa ideológica legitimou o imperialismo europeu?",
+    "a": "A suposta missão civilizadora e teorias racistas.",
+    "exp": "Conceito-chave: A suposta missão civilizadora e teorias racistas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_050",
+    "sub": "História",
+    "topic": "República",
+    "subtopic": "República",
+    "diff": "Médio",
+    "q": "História — República: O que marcou a política trabalhista de Vargas?",
+    "a": "Ampliação da legislação social combinada ao controle estatal dos sindicatos.",
+    "exp": "Conceito-chave: Ampliação da legislação social combinada ao controle estatal dos sindicatos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_051",
+    "sub": "História",
+    "topic": "Ditadura",
+    "subtopic": "Ditadura",
+    "diff": "Médio",
+    "q": "História — Ditadura: Quais efeitos institucionais teve o AI-5?",
+    "a": "Aprofundou o autoritarismo, ampliou poderes do Executivo e restringiu direitos.",
+    "exp": "Conceito-chave: Aprofundou o autoritarismo, ampliou poderes do Executivo e restringiu direitos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_052",
+    "sub": "História",
+    "topic": "Guerra Fria",
+    "subtopic": "Guerra Fria",
+    "diff": "Médio",
+    "q": "História — Guerra Fria: Por que a Guerra Fria é chamada de conflito bipolar?",
+    "a": "Disputa de influência entre Estados Unidos e União Soviética.",
+    "exp": "Conceito-chave: Disputa de influência entre Estados Unidos e União Soviética. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_053",
+    "sub": "História",
+    "topic": "Brasil",
+    "subtopic": "Brasil",
+    "diff": "Médio",
+    "q": "História — Brasil: Por que a abolição não eliminou a desigualdade racial?",
+    "a": "A liberdade legal não foi acompanhada de integração social e reparação amplas.",
+    "exp": "Conceito-chave: A liberdade legal não foi acompanhada de integração social e reparação amplas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_054",
+    "sub": "História",
+    "topic": "Descolonização",
+    "subtopic": "Descolonização",
+    "diff": "Médio",
+    "q": "História — Descolonização: Que processo marcou África e Ásia após 1945?",
+    "a": "Descolonização, independências e disputas políticas variadas.",
+    "exp": "Conceito-chave: Descolonização, independências e disputas políticas variadas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_055",
+    "sub": "História",
+    "topic": "Brasil",
+    "subtopic": "Brasil",
+    "diff": "Médio",
+    "q": "História — Brasil: Por que a Constituição de 1988 é chamada de Cidadã?",
+    "a": "Ampliou direitos civis, políticos e sociais após a ditadura.",
+    "exp": "Conceito-chave: Ampliou direitos civis, políticos e sociais após a ditadura. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_056",
+    "sub": "Geografia",
+    "topic": "Cartografia",
+    "subtopic": "Cartografia",
+    "diff": "Médio",
+    "q": "Geografia — Cartografia: O que ocorre com o detalhe em uma escala cartográfica maior?",
+    "a": "Representa área menor com mais detalhes.",
+    "exp": "Conceito-chave: Representa área menor com mais detalhes. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_057",
+    "sub": "Geografia",
+    "topic": "Climatologia",
+    "subtopic": "Climatologia",
+    "diff": "Médio",
+    "q": "Geografia — Climatologia: Qual diferença entre tempo atmosférico e clima?",
+    "a": "Tempo é condição momentânea; clima é padrão de longo prazo.",
+    "exp": "Conceito-chave: Tempo é condição momentânea; clima é padrão de longo prazo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_058",
+    "sub": "Geografia",
+    "topic": "Geomorfologia",
+    "subtopic": "Geomorfologia",
+    "diff": "Médio",
+    "q": "Geografia — Geomorfologia: Como erosão difere de intemperismo?",
+    "a": "Intemperismo altera rochas no local; erosão remove e transporta materiais.",
+    "exp": "Conceito-chave: Intemperismo altera rochas no local; erosão remove e transporta materiais. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_059",
+    "sub": "Geografia",
+    "topic": "Urbanização",
+    "subtopic": "Urbanização",
+    "diff": "Médio",
+    "q": "Geografia — Urbanização: O que caracteriza conurbação?",
+    "a": "União física das manchas urbanas de municípios vizinhos.",
+    "exp": "Conceito-chave: União física das manchas urbanas de municípios vizinhos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_060",
+    "sub": "Geografia",
+    "topic": "Urbanização",
+    "subtopic": "Urbanização",
+    "diff": "Médio",
+    "q": "Geografia — Urbanização: Como se manifesta a segregação socioespacial?",
+    "a": "Distribuição desigual de moradia, infraestrutura, serviços e oportunidades.",
+    "exp": "Conceito-chave: Distribuição desigual de moradia, infraestrutura, serviços e oportunidades. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_061",
+    "sub": "Geografia",
+    "topic": "Globalização",
+    "subtopic": "Globalização",
+    "diff": "Médio",
+    "q": "Geografia — Globalização: Por que a globalização ocorre de forma desigual?",
+    "a": "Capital, infraestrutura, tecnologia e poder são distribuídos desigualmente.",
+    "exp": "Conceito-chave: Capital, infraestrutura, tecnologia e poder são distribuídos desigualmente. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_062",
+    "sub": "Geografia",
+    "topic": "Geografia agrária",
+    "subtopic": "Geografia agrária",
+    "diff": "Médio",
+    "q": "Geografia — Geografia agrária: Produtividade agrícola é o mesmo que concentração fundiária?",
+    "a": "Não. Produtividade mede produção por fator; concentração indica desigualdade na propriedade.",
+    "exp": "Conceito-chave: Não. Produtividade mede produção por fator; concentração indica desigualdade na propriedade. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_063",
+    "sub": "Geografia",
+    "topic": "Clima urbano",
+    "subtopic": "Clima urbano",
+    "diff": "Médio",
+    "q": "Geografia — Clima urbano: Por que centros urbanos podem ser mais quentes?",
+    "a": "Asfalto, concreto, pouca vegetação e calor antropogênico alteram o balanço térmico.",
+    "exp": "Conceito-chave: Asfalto, concreto, pouca vegetação e calor antropogênico alteram o balanço térmico. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_064",
+    "sub": "Geografia",
+    "topic": "População",
+    "subtopic": "População",
+    "diff": "Médio",
+    "q": "Geografia — População: O que ocorre na fase avançada da transição demográfica?",
+    "a": "Natalidade e mortalidade baixas, crescimento reduzido e envelhecimento.",
+    "exp": "Conceito-chave: Natalidade e mortalidade baixas, crescimento reduzido e envelhecimento. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_065",
+    "sub": "Geografia",
+    "topic": "Economia",
+    "subtopic": "Economia",
+    "diff": "Médio",
+    "q": "Geografia — Economia: O que pode motivar desconcentração industrial?",
+    "a": "Custos, incentivos, infraestrutura, mercado e logística.",
+    "exp": "Conceito-chave: Custos, incentivos, infraestrutura, mercado e logística. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_066",
+    "sub": "Geografia",
+    "topic": "Brasil",
+    "subtopic": "Brasil",
+    "diff": "Médio",
+    "q": "Geografia — Brasil: Por que o Cerrado é estratégico para a água?",
+    "a": "Abriga nascentes e áreas de recarga de importantes bacias hidrográficas.",
+    "exp": "Conceito-chave: Abriga nascentes e áreas de recarga de importantes bacias hidrográficas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_067",
+    "sub": "Filosofia",
+    "topic": "Ética",
+    "subtopic": "Ética",
+    "diff": "Médio",
+    "q": "Filosofia — Ética: O que significa eudaimonia em Aristóteles?",
+    "a": "Vida plena ou florescimento humano por meio da atividade virtuosa.",
+    "exp": "Conceito-chave: Vida plena ou florescimento humano por meio da atividade virtuosa. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_068",
+    "sub": "Filosofia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Filosofia — Política: Qual ideia central do contrato social em Hobbes?",
+    "a": "Instituir soberano para superar a insegurança do estado de natureza.",
+    "exp": "Conceito-chave: Instituir soberano para superar a insegurança do estado de natureza. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_069",
+    "sub": "Filosofia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Filosofia — Política: Quais direitos naturais são centrais em Locke?",
+    "a": "Vida, liberdade e propriedade.",
+    "exp": "Conceito-chave: Vida, liberdade e propriedade. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_070",
+    "sub": "Filosofia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Filosofia — Política: O que é vontade geral em Rousseau?",
+    "a": "Orientação política voltada ao interesse comum.",
+    "exp": "Conceito-chave: Orientação política voltada ao interesse comum. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_071",
+    "sub": "Filosofia",
+    "topic": "Conhecimento",
+    "subtopic": "Conhecimento",
+    "diff": "Médio",
+    "q": "Filosofia — Conhecimento: Qual o papel da dúvida metódica em Descartes?",
+    "a": "Questionar crenças para encontrar base segura para o conhecimento.",
+    "exp": "Conceito-chave: Questionar crenças para encontrar base segura para o conhecimento. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_072",
+    "sub": "Filosofia",
+    "topic": "Conhecimento",
+    "subtopic": "Conhecimento",
+    "diff": "Médio",
+    "q": "Filosofia — Conhecimento: Qual é a tese central do empirismo clássico?",
+    "a": "O conhecimento depende da experiência sensível.",
+    "exp": "Conceito-chave: O conhecimento depende da experiência sensível. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_073",
+    "sub": "Filosofia",
+    "topic": "Ética",
+    "subtopic": "Ética",
+    "diff": "Médio",
+    "q": "Filosofia — Ética: O que significa autonomia moral em Kant?",
+    "a": "Agir segundo princípios racionais que possam valer universalmente.",
+    "exp": "Conceito-chave: Agir segundo princípios racionais que possam valer universalmente. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_074",
+    "sub": "Filosofia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Filosofia — Política: Por que Hannah Arendt diferencia poder e violência?",
+    "a": "Poder nasce da ação coletiva; violência é instrumental e pode destruir poder.",
+    "exp": "Conceito-chave: Poder nasce da ação coletiva; violência é instrumental e pode destruir poder. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_075",
+    "sub": "Filosofia",
+    "topic": "Contemporânea",
+    "subtopic": "Contemporânea",
+    "diff": "Médio",
+    "q": "Filosofia — Contemporânea: O que Foucault investiga na relação poder-saber?",
+    "a": "Como práticas e instituições produzem conhecimentos, normas e controles.",
+    "exp": "Conceito-chave: Como práticas e instituições produzem conhecimentos, normas e controles. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_076",
+    "sub": "Filosofia",
+    "topic": "Lógica",
+    "subtopic": "Lógica",
+    "diff": "Médio",
+    "q": "Filosofia — Lógica: O que é uma falácia ad hominem?",
+    "a": "Atacar a pessoa em vez de responder ao argumento.",
+    "exp": "Conceito-chave: Atacar a pessoa em vez de responder ao argumento. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_077",
+    "sub": "Filosofia",
+    "topic": "Ética",
+    "subtopic": "Ética",
+    "diff": "Médio",
+    "q": "Filosofia — Ética: Qual critério orienta o utilitarismo clássico?",
+    "a": "Avaliar ações por suas consequências para o bem-estar agregado.",
+    "exp": "Conceito-chave: Avaliar ações por suas consequências para o bem-estar agregado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_078",
+    "sub": "Sociologia",
+    "topic": "Cultura",
+    "subtopic": "Cultura",
+    "diff": "Médio",
+    "q": "Sociologia — Cultura: O que é etnocentrismo?",
+    "a": "Julgar outras culturas pelos valores da própria, tratados como universais.",
+    "exp": "Conceito-chave: Julgar outras culturas pelos valores da própria, tratados como universais. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_079",
+    "sub": "Sociologia",
+    "topic": "Cultura",
+    "subtopic": "Cultura",
+    "diff": "Médio",
+    "q": "Sociologia — Cultura: Como Adorno e Horkheimer analisam a indústria cultural?",
+    "a": "Como produção cultural padronizada e mercantilizada.",
+    "exp": "Conceito-chave: Como produção cultural padronizada e mercantilizada. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_080",
+    "sub": "Sociologia",
+    "topic": "Trabalho",
+    "subtopic": "Trabalho",
+    "diff": "Médio",
+    "q": "Sociologia — Trabalho: Como Durkheim relaciona divisão do trabalho e solidariedade?",
+    "a": "A especialização pode gerar interdependência e solidariedade orgânica.",
+    "exp": "Conceito-chave: A especialização pode gerar interdependência e solidariedade orgânica. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_081",
+    "sub": "Sociologia",
+    "topic": "Desigualdade",
+    "subtopic": "Desigualdade",
+    "diff": "Médio",
+    "q": "Sociologia — Desigualdade: O que é mobilidade social?",
+    "a": "Mudança da posição de indivíduos ou grupos na estrutura social.",
+    "exp": "Conceito-chave: Mudança da posição de indivíduos ou grupos na estrutura social. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_082",
+    "sub": "Sociologia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Sociologia — Política: Quais dimensões da cidadania Marshall descreve?",
+    "a": "Direitos civis, políticos e sociais.",
+    "exp": "Conceito-chave: Direitos civis, políticos e sociais. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_083",
+    "sub": "Sociologia",
+    "topic": "Racismo",
+    "subtopic": "Racismo",
+    "diff": "Médio",
+    "q": "Sociologia — Racismo: O que significa analisar o racismo como estrutural?",
+    "a": "Reconhecer reprodução de desigualdades por práticas e instituições.",
+    "exp": "Conceito-chave: Reconhecer reprodução de desigualdades por práticas e instituições. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_084",
+    "sub": "Sociologia",
+    "topic": "Comunicação",
+    "subtopic": "Comunicação",
+    "diff": "Médio",
+    "q": "Sociologia — Comunicação: Qual a importância da esfera pública?",
+    "a": "Permite debate e formação de opinião sobre assuntos coletivos.",
+    "exp": "Conceito-chave: Permite debate e formação de opinião sobre assuntos coletivos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_085",
+    "sub": "Sociologia",
+    "topic": "Política",
+    "subtopic": "Política",
+    "diff": "Médio",
+    "q": "Sociologia — Política: Que papel movimentos sociais exercem?",
+    "a": "Articulam demandas, dão visibilidade a problemas e pressionam por direitos.",
+    "exp": "Conceito-chave: Articulam demandas, dão visibilidade a problemas e pressionam por direitos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_086",
+    "sub": "Sociologia",
+    "topic": "Contemporânea",
+    "subtopic": "Contemporânea",
+    "diff": "Médio",
+    "q": "Sociologia — Contemporânea: Que ideia Bauman associa à modernidade líquida?",
+    "a": "Instabilidade e fluidez de vínculos, instituições e projetos.",
+    "exp": "Conceito-chave: Instabilidade e fluidez de vínculos, instituições e projetos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_087",
+    "sub": "Sociologia",
+    "topic": "Educação",
+    "subtopic": "Educação",
+    "diff": "Médio",
+    "q": "Sociologia — Educação: Como capital cultural influencia trajetórias escolares?",
+    "a": "Repertórios e códigos valorizados pela escola influenciam oportunidades.",
+    "exp": "Conceito-chave: Repertórios e códigos valorizados pela escola influenciam oportunidades. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_088",
+    "sub": "Sociologia",
+    "topic": "Tecnologia",
+    "subtopic": "Tecnologia",
+    "diff": "Médio",
+    "q": "Sociologia — Tecnologia: Por que internet disponível não elimina a exclusão digital?",
+    "a": "Importam qualidade da conexão, dispositivos, letramento e uso crítico.",
+    "exp": "Conceito-chave: Importam qualidade da conexão, dispositivos, letramento e uso crítico. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_089",
+    "sub": "Português",
+    "topic": "Interpretação",
+    "subtopic": "Interpretação",
+    "diff": "Médio",
+    "q": "Português — Interpretação: O que é inferir informação em um texto?",
+    "a": "Concluir algo não explícito a partir de pistas textuais e contexto.",
+    "exp": "Conceito-chave: Concluir algo não explícito a partir de pistas textuais e contexto. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_090",
+    "sub": "Português",
+    "topic": "Gêneros",
+    "subtopic": "Gêneros",
+    "diff": "Médio",
+    "q": "Português — Gêneros: Como identificar a finalidade de um gênero textual?",
+    "a": "Observe situação comunicativa, público, suporte, estrutura e efeito pretendido.",
+    "exp": "Conceito-chave: Observe situação comunicativa, público, suporte, estrutura e efeito pretendido. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_091",
+    "sub": "Português",
+    "topic": "Semântica",
+    "subtopic": "Semântica",
+    "diff": "Médio",
+    "q": "Português — Semântica: Quando ocorre ambiguidade lexical?",
+    "a": "Quando uma palavra permite mais de uma interpretação no contexto.",
+    "exp": "Conceito-chave: Quando uma palavra permite mais de uma interpretação no contexto. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_092",
+    "sub": "Português",
+    "topic": "Coesão",
+    "subtopic": "Coesão",
+    "diff": "Médio",
+    "q": "Português — Coesão: Qual é a função de um pronome anafórico?",
+    "a": "Retomar termo ou ideia já mencionados.",
+    "exp": "Conceito-chave: Retomar termo ou ideia já mencionados. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_093",
+    "sub": "Português",
+    "topic": "Coerência",
+    "subtopic": "Coerência",
+    "diff": "Médio",
+    "q": "Português — Coerência: O que garante progressão temática?",
+    "a": "Informações novas articuladas ao que já foi apresentado.",
+    "exp": "Conceito-chave: Informações novas articuladas ao que já foi apresentado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_094",
+    "sub": "Português",
+    "topic": "Variação",
+    "subtopic": "Variação",
+    "diff": "Médio",
+    "q": "Português — Variação: Por que variação linguística não é sinônimo de erro?",
+    "a": "Variedades têm regras e se relacionam a contextos sociais e históricos.",
+    "exp": "Conceito-chave: Variedades têm regras e se relacionam a contextos sociais e históricos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_095",
+    "sub": "Português",
+    "topic": "Sintaxe",
+    "subtopic": "Sintaxe",
+    "diff": "Médio",
+    "q": "Português — Sintaxe: Qual a função de uma oração subordinada adverbial causal?",
+    "a": "Expressar a causa do fato da oração principal.",
+    "exp": "Conceito-chave: Expressar a causa do fato da oração principal. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_096",
+    "sub": "Português",
+    "topic": "Pontuação",
+    "subtopic": "Pontuação",
+    "diff": "Médio",
+    "q": "Português — Pontuação: Por que não separar sujeito e predicado por vírgula?",
+    "a": "A vírgula não separa termos essenciais em relação sintática direta.",
+    "exp": "Conceito-chave: A vírgula não separa termos essenciais em relação sintática direta. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_097",
+    "sub": "Português",
+    "topic": "Figuras",
+    "subtopic": "Figuras",
+    "diff": "Médio",
+    "q": "Português — Figuras: O que caracteriza metáfora?",
+    "a": "Transferência de sentido por semelhança implícita.",
+    "exp": "Conceito-chave: Transferência de sentido por semelhança implícita. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_098",
+    "sub": "Português",
+    "topic": "Argumentação",
+    "subtopic": "Argumentação",
+    "diff": "Médio",
+    "q": "Português — Argumentação: Qual a função da tese em texto argumentativo?",
+    "a": "Apresentar o posicionamento central que será defendido.",
+    "exp": "Conceito-chave: Apresentar o posicionamento central que será defendido. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_099",
+    "sub": "Português",
+    "topic": "Multimodalidade",
+    "subtopic": "Multimodalidade",
+    "diff": "Médio",
+    "q": "Português — Multimodalidade: Como imagem e texto verbal constroem sentido juntos?",
+    "a": "Podem complementar, reforçar, contradizer ou ampliar informações.",
+    "exp": "Conceito-chave: Podem complementar, reforçar, contradizer ou ampliar informações. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_100",
+    "sub": "Literatura",
+    "topic": "Trovadorismo",
+    "subtopic": "Trovadorismo",
+    "diff": "Médio",
+    "q": "Literatura — Trovadorismo: Qual diferença entre cantiga de amor e de amigo?",
+    "a": "Na de amor, voz masculina expressa amor cortês; na de amigo, voz feminina lamenta ausência do amado.",
+    "exp": "Conceito-chave: Na de amor, voz masculina expressa amor cortês; na de amigo, voz feminina lamenta ausência do amado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_101",
+    "sub": "Literatura",
+    "topic": "Humanismo",
+    "subtopic": "Humanismo",
+    "diff": "Médio",
+    "q": "Literatura — Humanismo: Que crítica aparece nos autos de Gil Vicente?",
+    "a": "Crítica moral e social à corrupção, hipocrisia e abuso de poder.",
+    "exp": "Conceito-chave: Crítica moral e social à corrupção, hipocrisia e abuso de poder. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_102",
+    "sub": "Literatura",
+    "topic": "Classicismo",
+    "subtopic": "Classicismo",
+    "diff": "Médio",
+    "q": "Literatura — Classicismo: Quais marcas aparecem na lírica classicista de Camões?",
+    "a": "Equilíbrio formal, referências clássicas e reflexão sobre amor e razão.",
+    "exp": "Conceito-chave: Equilíbrio formal, referências clássicas e reflexão sobre amor e razão. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_103",
+    "sub": "Literatura",
+    "topic": "Barroco",
+    "subtopic": "Barroco",
+    "diff": "Médio",
+    "q": "Literatura — Barroco: O que caracteriza o conceptismo?",
+    "a": "Jogo de ideias, raciocínio engenhoso e argumentação persuasiva.",
+    "exp": "Conceito-chave: Jogo de ideias, raciocínio engenhoso e argumentação persuasiva. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_104",
+    "sub": "Literatura",
+    "topic": "Arcadismo",
+    "subtopic": "Arcadismo",
+    "diff": "Médio",
+    "q": "Literatura — Arcadismo: O que significa bucolismo?",
+    "a": "Valorização idealizada da vida campestre e da simplicidade pastoril.",
+    "exp": "Conceito-chave: Valorização idealizada da vida campestre e da simplicidade pastoril. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_105",
+    "sub": "Literatura",
+    "topic": "Romantismo",
+    "subtopic": "Romantismo",
+    "diff": "Médio",
+    "q": "Literatura — Romantismo: Qual função simbólica o indígena assume no indianismo?",
+    "a": "Figura idealizada de origem nacional e heroísmo.",
+    "exp": "Conceito-chave: Figura idealizada de origem nacional e heroísmo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_106",
+    "sub": "Literatura",
+    "topic": "Realismo",
+    "subtopic": "Realismo",
+    "diff": "Médio",
+    "q": "Literatura — Realismo: Como o Realismo se distancia da idealização romântica?",
+    "a": "Prioriza crítica social, contradições humanas e análise psicológica.",
+    "exp": "Conceito-chave: Prioriza crítica social, contradições humanas e análise psicológica. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_107",
+    "sub": "Literatura",
+    "topic": "Naturalismo",
+    "subtopic": "Naturalismo",
+    "diff": "Médio",
+    "q": "Literatura — Naturalismo: Que papel o determinismo exerce no Naturalismo?",
+    "a": "Explica comportamentos por meio, hereditariedade e contexto social.",
+    "exp": "Conceito-chave: Explica comportamentos por meio, hereditariedade e contexto social. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_108",
+    "sub": "Literatura",
+    "topic": "Pré-Modernismo",
+    "subtopic": "Pré-Modernismo",
+    "diff": "Médio",
+    "q": "Literatura — Pré-Modernismo: Como obras pré-modernistas ampliam a representação do Brasil?",
+    "a": "Dão visibilidade a conflitos regionais, sociais e políticos.",
+    "exp": "Conceito-chave: Dão visibilidade a conflitos regionais, sociais e políticos. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_109",
+    "sub": "Literatura",
+    "topic": "Modernismo",
+    "subtopic": "Modernismo",
+    "diff": "Médio",
+    "q": "Literatura — Modernismo: Qual proposta central da primeira fase modernista?",
+    "a": "Romper padrões acadêmicos e experimentar linguagem ligada ao Brasil.",
+    "exp": "Conceito-chave: Romper padrões acadêmicos e experimentar linguagem ligada ao Brasil. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_110",
+    "sub": "Literatura",
+    "topic": "Contemporânea",
+    "subtopic": "Contemporânea",
+    "diff": "Médio",
+    "q": "Literatura — Contemporânea: Por que a literatura contemporânea amplia a noção de cânone?",
+    "a": "Incorpora vozes historicamente marginalizadas e questiona exclusões culturais.",
+    "exp": "Conceito-chave: Incorpora vozes historicamente marginalizadas e questiona exclusões culturais. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_111",
+    "sub": "Redação",
+    "topic": "Competência 1",
+    "subtopic": "Competência 1",
+    "diff": "Médio",
+    "q": "Redação — Competência 1: Como revisar concordância na redação?",
+    "a": "Localize o núcleo do sujeito e confira concordância verbal e nominal.",
+    "exp": "Conceito-chave: Localize o núcleo do sujeito e confira concordância verbal e nominal. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_112",
+    "sub": "Redação",
+    "topic": "Competência 2",
+    "subtopic": "Competência 2",
+    "diff": "Médio",
+    "q": "Redação — Competência 2: Quando um repertório é produtivo?",
+    "a": "Quando é legitimado, pertinente ao tema e articulado ao raciocínio.",
+    "exp": "Conceito-chave: Quando é legitimado, pertinente ao tema e articulado ao raciocínio. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_113",
+    "sub": "Redação",
+    "topic": "Competência 3",
+    "subtopic": "Competência 3",
+    "diff": "Médio",
+    "q": "Redação — Competência 3: O que é um projeto de texto consistente?",
+    "a": "Planejamento de tese, argumentos, encadeamento e conclusão.",
+    "exp": "Conceito-chave: Planejamento de tese, argumentos, encadeamento e conclusão. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_114",
+    "sub": "Redação",
+    "topic": "Competência 3",
+    "subtopic": "Competência 3",
+    "diff": "Médio",
+    "q": "Redação — Competência 3: Como transformar exemplo em argumento?",
+    "a": "Explique o que ele demonstra e conecte-o à tese ou a uma relação causal.",
+    "exp": "Conceito-chave: Explique o que ele demonstra e conecte-o à tese ou a uma relação causal. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_115",
+    "sub": "Redação",
+    "topic": "Competência 4",
+    "subtopic": "Competência 4",
+    "diff": "Médio",
+    "q": "Redação — Competência 4: Por que conectivos não devem ser decorativos?",
+    "a": "Precisam expressar relações lógicas coerentes entre ideias.",
+    "exp": "Conceito-chave: Precisam expressar relações lógicas coerentes entre ideias. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_116",
+    "sub": "Redação",
+    "topic": "Competência 5",
+    "subtopic": "Competência 5",
+    "diff": "Médio",
+    "q": "Redação — Competência 5: Como escolher agente adequado para a intervenção?",
+    "a": "Identifique quem tem competência institucional ou social para executar a ação.",
+    "exp": "Conceito-chave: Identifique quem tem competência institucional ou social para executar a ação. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_117",
+    "sub": "Redação",
+    "topic": "Competência 5",
+    "subtopic": "Competência 5",
+    "diff": "Médio",
+    "q": "Redação — Competência 5: O que torna o detalhamento claro?",
+    "a": "Especificar como agente, ação ou meio será concretizado.",
+    "exp": "Conceito-chave: Especificar como agente, ação ou meio será concretizado. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_118",
+    "sub": "Redação",
+    "topic": "Planejamento",
+    "subtopic": "Planejamento",
+    "diff": "Médio",
+    "q": "Redação — Planejamento: Por que delimitar o recorte temático?",
+    "a": "Evita abordagem genérica e orienta seleção de causas e consequências.",
+    "exp": "Conceito-chave: Evita abordagem genérica e orienta seleção de causas e consequências. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_119",
+    "sub": "Redação",
+    "topic": "Repertório",
+    "subtopic": "Repertório",
+    "diff": "Médio",
+    "q": "Redação — Repertório: Como evitar repertório decorado?",
+    "a": "Explique a ideia central da referência e sua relação específica com o tema.",
+    "exp": "Conceito-chave: Explique a ideia central da referência e sua relação específica com o tema. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_120",
+    "sub": "Redação",
+    "topic": "Revisão",
+    "subtopic": "Revisão",
+    "diff": "Médio",
+    "q": "Redação — Revisão: O que verificar na leitura final?",
+    "a": "Se tese responde ao tema, argumentos a sustentam e intervenção enfrenta o problema.",
+    "exp": "Conceito-chave: Se tese responde ao tema, argumentos a sustentam e intervenção enfrenta o problema. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_121",
+    "sub": "Redação",
+    "topic": "Competência 5",
+    "subtopic": "Competência 5",
+    "diff": "Médio",
+    "q": "Redação — Competência 5: Que cuidado a intervenção deve observar?",
+    "a": "Respeitar direitos humanos e dignidade, sem propor discriminação ou violência.",
+    "exp": "Conceito-chave: Respeitar direitos humanos e dignidade, sem propor discriminação ou violência. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_122",
+    "sub": "Inglês",
+    "topic": "Reading",
+    "subtopic": "Reading",
+    "diff": "Médio",
+    "q": "Inglês — Reading: What is skimming used for?",
+    "a": "To identify the general idea quickly using titles and key sentences.",
+    "exp": "Conceito-chave: To identify the general idea quickly using titles and key sentences. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_123",
+    "sub": "Inglês",
+    "topic": "Reading",
+    "subtopic": "Reading",
+    "diff": "Médio",
+    "q": "Inglês — Reading: What is scanning?",
+    "a": "Searching for a specific detail such as a date, name or number.",
+    "exp": "Conceito-chave: Searching for a specific detail such as a date, name or number. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_124",
+    "sub": "Inglês",
+    "topic": "Vocabulary",
+    "subtopic": "Vocabulary",
+    "diff": "Médio",
+    "q": "Inglês — Vocabulary: Why can false cognates mislead readers?",
+    "a": "They resemble Portuguese words but have different meanings.",
+    "exp": "Conceito-chave: They resemble Portuguese words but have different meanings. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_125",
+    "sub": "Inglês",
+    "topic": "Grammar",
+    "subtopic": "Grammar",
+    "diff": "Médio",
+    "q": "Inglês — Grammar: What relationship does 'however' express?",
+    "a": "Contrast or concession.",
+    "exp": "Conceito-chave: Contrast or concession. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_126",
+    "sub": "Inglês",
+    "topic": "Vocabulary",
+    "subtopic": "Vocabulary",
+    "diff": "Médio",
+    "q": "Inglês — Vocabulary: How can context help infer an unknown word?",
+    "a": "Use definitions, examples, contrasts, word formation and topic.",
+    "exp": "Conceito-chave: Use definitions, examples, contrasts, word formation and topic. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_127",
+    "sub": "Inglês",
+    "topic": "Grammar",
+    "subtopic": "Grammar",
+    "diff": "Médio",
+    "q": "Inglês — Grammar: What can 'must' express?",
+    "a": "Obligation or strong deduction, depending on context.",
+    "exp": "Conceito-chave: Obligation or strong deduction, depending on context. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_128",
+    "sub": "Inglês",
+    "topic": "Grammar",
+    "subtopic": "Grammar",
+    "diff": "Médio",
+    "q": "Inglês — Grammar: When is the simple past generally used?",
+    "a": "For completed actions located in the past.",
+    "exp": "Conceito-chave: For completed actions located in the past. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_129",
+    "sub": "Inglês",
+    "topic": "Grammar",
+    "subtopic": "Grammar",
+    "diff": "Médio",
+    "q": "Inglês — Grammar: What does the present perfect connect?",
+    "a": "A past action or experience to the present.",
+    "exp": "Conceito-chave: A past action or experience to the present. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_130",
+    "sub": "Inglês",
+    "topic": "Genres",
+    "subtopic": "Genres",
+    "diff": "Médio",
+    "q": "Inglês — Genres: What should be considered when interpreting a cartoon?",
+    "a": "Caption, visual symbols, irony, cultural references and image-text relations.",
+    "exp": "Conceito-chave: Caption, visual symbols, irony, cultural references and image-text relations. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_131",
+    "sub": "Inglês",
+    "topic": "Word formation",
+    "subtopic": "Word formation",
+    "diff": "Médio",
+    "q": "Inglês — Word formation: What can the prefix 'un-' indicate?",
+    "a": "Negation or reversal, as in unhappy or undo.",
+    "exp": "Conceito-chave: Negation or reversal, as in unhappy or undo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_132",
+    "sub": "Inglês",
+    "topic": "Reading",
+    "subtopic": "Reading",
+    "diff": "Médio",
+    "q": "Inglês — Reading: How can you identify an author's purpose?",
+    "a": "Observe tone, genre, audience, selected information and intended effect.",
+    "exp": "Conceito-chave: Observe tone, genre, audience, selected information and intended effect. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_133",
+    "sub": "Artes",
+    "topic": "Artes visuais",
+    "subtopic": "Artes visuais",
+    "diff": "Médio",
+    "q": "Artes — Artes visuais: Quais elementos ajudam a analisar uma composição visual?",
+    "a": "Linha, forma, cor, textura, espaço, volume e luz.",
+    "exp": "Conceito-chave: Linha, forma, cor, textura, espaço, volume e luz. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_134",
+    "sub": "Artes",
+    "topic": "Artes visuais",
+    "subtopic": "Artes visuais",
+    "diff": "Médio",
+    "q": "Artes — Artes visuais: O que a perspectiva linear representa?",
+    "a": "Profundidade por linhas convergentes e ponto(s) de fuga.",
+    "exp": "Conceito-chave: Profundidade por linhas convergentes e ponto(s) de fuga. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_135",
+    "sub": "Artes",
+    "topic": "Arte brasileira",
+    "subtopic": "Arte brasileira",
+    "diff": "Médio",
+    "q": "Artes — Arte brasileira: Como o Barroco mineiro se expressa?",
+    "a": "Em igrejas ornamentadas, talha, escultura e integração entre arquitetura e imagens.",
+    "exp": "Conceito-chave: Em igrejas ornamentadas, talha, escultura e integração entre arquitetura e imagens. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_136",
+    "sub": "Artes",
+    "topic": "Modernismo",
+    "subtopic": "Modernismo",
+    "diff": "Médio",
+    "q": "Artes — Modernismo: Qual a importância da Semana de Arte Moderna?",
+    "a": "Publicizou a ruptura com padrões acadêmicos e impulsionou debates sobre modernidade brasileira.",
+    "exp": "Conceito-chave: Publicizou a ruptura com padrões acadêmicos e impulsionou debates sobre modernidade brasileira. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_137",
+    "sub": "Artes",
+    "topic": "Vanguardas",
+    "subtopic": "Vanguardas",
+    "diff": "Médio",
+    "q": "Artes — Vanguardas: Como o Cubismo transforma a representação?",
+    "a": "Fragmenta formas e apresenta múltiplos pontos de vista.",
+    "exp": "Conceito-chave: Fragmenta formas e apresenta múltiplos pontos de vista. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_138",
+    "sub": "Artes",
+    "topic": "Vanguardas",
+    "subtopic": "Vanguardas",
+    "diff": "Médio",
+    "q": "Artes — Vanguardas: Que papel o inconsciente assume no Surrealismo?",
+    "a": "Fonte de imagens e associações que desafiam a lógica cotidiana.",
+    "exp": "Conceito-chave: Fonte de imagens e associações que desafiam a lógica cotidiana. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_139",
+    "sub": "Artes",
+    "topic": "Contemporânea",
+    "subtopic": "Contemporânea",
+    "diff": "Médio",
+    "q": "Artes — Contemporânea: O que caracteriza uma instalação artística?",
+    "a": "Organização de elementos no espaço, envolvendo a experiência do público.",
+    "exp": "Conceito-chave: Organização de elementos no espaço, envolvendo a experiência do público. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_140",
+    "sub": "Artes",
+    "topic": "Música",
+    "subtopic": "Música",
+    "diff": "Médio",
+    "q": "Artes — Música: O que distingue timbres com mesma altura?",
+    "a": "Composição espectral e características de produção e evolução do som.",
+    "exp": "Conceito-chave: Composição espectral e características de produção e evolução do som. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_141",
+    "sub": "Artes",
+    "topic": "Teatro",
+    "subtopic": "Teatro",
+    "diff": "Médio",
+    "q": "Artes — Teatro: Quais elementos constroem a linguagem de uma encenação?",
+    "a": "Corpo, voz, espaço, luz, figurino, cenário, som e ritmo.",
+    "exp": "Conceito-chave: Corpo, voz, espaço, luz, figurino, cenário, som e ritmo. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_142",
+    "sub": "Artes",
+    "topic": "Dança",
+    "subtopic": "Dança",
+    "diff": "Médio",
+    "q": "Artes — Dança: Que característica é frequente na dança contemporânea?",
+    "a": "Pesquisa de movimento e ampliação de possibilidades expressivas.",
+    "exp": "Conceito-chave: Pesquisa de movimento e ampliação de possibilidades expressivas. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  },
+  {
+    "id": "new_fc_143",
+    "sub": "Artes",
+    "topic": "Patrimônio",
+    "subtopic": "Patrimônio",
+    "diff": "Médio",
+    "q": "Artes — Patrimônio: Qual diferença entre patrimônio material e imaterial?",
+    "a": "Material inclui bens físicos; imaterial inclui práticas, saberes e celebrações.",
+    "exp": "Conceito-chave: Material inclui bens físicos; imaterial inclui práticas, saberes e celebrações. Relacione a definição ao contexto do enunciado e observe exceções e aplicações."
+  }
+],
   "REPERTORIOS_DATA": [
-    {
-      "id": "rep_1",
-      "axis": "Educação",
-      "type": "📖 Livro Nacional",
-      "title": "Sobre o óbvio",
-      "author": "Darcy Ribeiro (Antropólogo e Educador brasileiro)",
-      "synthesis": "Afirma que 'a crise da educação no Brasil não é uma crise; é um projeto', evidenciando que o sucateamento do ensino público mantém privilégios.",
-      "usage": "Evasão escolar, desigualdade educacional, falta de investimentos públicos e acesso ao ensino superior."
-    },
-    {
-      "id": "rep_2",
-      "axis": "Educação",
-      "type": "📖 Livro Nacional",
-      "title": "Pedagogia do Oprimido",
-      "author": "Paulo Freire (Educador brasileiro)",
-      "synthesis": "Critica a 'educação bancária' (mera memorização passiva) e propõe uma educação dialógica que desenvolve consciência crítica.",
-      "usage": "Analfabetismo funcional, pensamento crítico e democratização do saber."
-    },
-    {
-      "id": "rep_3",
-      "axis": "Educação",
-      "type": "📖 Livro Estrangeiro",
-      "title": "Ensinando a transgredir",
-      "author": "bell hooks (Escritora e teórica)",
-      "synthesis": "Defende que a educação deve ser uma prática libertadora e crítica, capaz de acolher diferentes realidades sociais.",
-      "usage": "Inclusão escolar, formação cidadã, valorização docente e combate ao preconceito."
-    },
-    {
-      "id": "rep_4",
-      "axis": "Educação",
-      "type": "🎬 Filme",
-      "title": "Hoje Eu Quero Voltar Sozinho",
-      "author": "Daniel Ribeiro (Diretor brasileiro, 2014)",
-      "synthesis": "Retrata o cotidiano escolar de Leonardo, adolescente cego que enfrenta superproteção e preconceito.",
-      "usage": "Educação inclusiva, capacitismo, acessibilidade e direitos das pessoas com deficiência."
-    },
-    {
-      "id": "rep_5",
-      "axis": "Grupos Vulneráveis",
-      "type": "📖 Livro Nacional",
-      "title": "Quarto de Despejo: Diário de uma Favelada",
-      "author": "Carolina Maria de Jesus (Escritora brasileira, 1960)",
-      "synthesis": "Diário real escrito por uma catadora de papel na favela do Canindé (SP), denunciando a fome, o racismo estrutural e o abandono estatal.",
-      "usage": "Insegurança alimentar, desigualdade social, moradia precária, invisibilidade periférica e racismo."
-    },
-    {
-      "id": "rep_6",
-      "axis": "Grupos Vulneráveis",
-      "type": "📖 Livro Nacional",
-      "title": "Vidas Secas",
-      "author": "Graciliano Ramos (Escritor brasileiro, 1938)",
-      "synthesis": "Narra a trajetória de retirantes nordestinos marcados pela miséria, pela seca e pela dificuldade de articular a própria voz.",
-      "usage": "Vulnerabilidade social, desigualdade regional, subcidadania e negligência do Estado."
-    },
-    {
-      "id": "rep_7",
-      "axis": "Grupos Vulneráveis",
-      "type": "📖 Livro Nacional",
-      "title": "Torto Arado",
-      "author": "Itamar Vieira Junior (Escritor brasileiro, 2019)",
-      "synthesis": "Acompanha as irmãs Bibiana e Belonísia no sertão baiano, expondo condições análogas à escravidão e a luta pela terra.",
-      "usage": "Trabalho análogo à escravidão, comunidades quilombolas, reforma agrária e desigualdade no campo."
-    },
-    {
-      "id": "rep_8",
-      "axis": "Grupos Vulneráveis",
-      "type": "📖 Livro Nacional",
-      "title": "Capitães da Areia",
-      "author": "Jorge Amado (Escritor brasileiro, 1937)",
-      "synthesis": "Retrata meninos abandonados nas ruas de Salvador, mostrando como a ausência de amparo empurra crianças para a marginalização.",
-      "usage": "Infância vulnerável, trabalho infantil, abandono de menores e desigualdade urbana."
-    },
-    {
-      "id": "rep_9",
-      "axis": "Grupos Vulneráveis",
-      "type": "📖 Livro Nacional",
-      "title": "Ponciá Vicêncio",
-      "author": "Conceição Evaristo (Escritora brasileira, 2003)",
-      "synthesis": "Através da 'escrevivência', narra a memória da escravidão e os desafios de identidade da população negra pós-abolição.",
-      "usage": "Racismo estrutural, memória histórica, saúde mental da população negra e desigualdade."
-    },
-    {
-      "id": "rep_10",
-      "axis": "Grupos Vulneráveis",
-      "type": "🧠 Sociologia",
-      "title": "Cidadanias Mutiladas",
-      "author": "Milton Santos (Geógrafo brasileiro)",
-      "synthesis": "Explica que no Brasil nem todos têm acesso pleno aos direitos previstos em lei, criando cidadãos de segunda classe.",
-      "usage": "Direitos sociais, mobilidade urbana, invisibilidade civil e desigualdade."
-    },
-    {
-      "id": "rep_11",
-      "axis": "Grupos Vulneráveis",
-      "type": "🧠 Sociologia",
-      "title": "Estigma",
-      "author": "Erving Goffman (Sociólogo)",
-      "synthesis": "Analisa como a sociedade cria rótulos que desumanizam indivíduos fora de um padrão considerado 'normal'.",
-      "usage": "Transtornos mentais, pessoas com deficiência, população em situação de rua e etarismo."
-    },
-    {
-      "id": "rep_12",
-      "axis": "Grupos Vulneráveis",
-      "type": "🎨 Arte",
-      "title": "Os Retirantes / Os Operários",
-      "author": "Candido Portinari / Tarsila do Amaral",
-      "synthesis": "Obras modernistas brasileiras que retratam o sofrimento diante da seca/fome e a diversidade da classe trabalhadora invisibilizada.",
-      "usage": "Desigualdade social, migrações internas, direitos trabalhistas e dignidade humana."
-    },
-    {
-      "id": "rep_13",
-      "axis": "Tecnologia",
-      "type": "🎵 Música",
-      "title": "Pela Internet",
-      "author": "Gilberto Gil (Compositor brasileiro, 1997)",
-      "synthesis": "Celebra a rede mundial como ferramenta de conexão, mas já antecipa os desafios do excesso de dados.",
-      "usage": "Contrastar o potencial democrático da internet com exclusão digital, bolhas algorítmicas e desinformação."
-    },
-    {
-      "id": "rep_14",
-      "axis": "Tecnologia",
-      "type": "💭 Filosofia",
-      "title": "Sociedade do Cansaço",
-      "author": "Byung-Chul Han (Filósofo)",
-      "synthesis": "Analisa como a hiperconectividade e a pressão por desempenho geram autoexploração, ansiedade e esgotamento (burnout).",
-      "usage": "Saúde mental, uso excessivo de telas, cultura da produtividade e precarização digital."
-    },
-    {
-      "id": "rep_15",
-      "axis": "Tecnologia",
-      "type": "💭 Filosofia",
-      "title": "Cibercultura",
-      "author": "Pierre Lévy (Filósofo)",
-      "synthesis": "Argumenta que toda tecnologia traz avanços e riscos simultâneos, exigindo educação digital.",
-      "usage": "Inteligência artificial, redes sociais, educação digital e impactos tecnológicos na juventude."
-    },
-    {
-      "id": "rep_16",
-      "axis": "Meio Ambiente",
-      "type": "📖 Livro Nacional",
-      "title": "Ideias para Adiar o Fim do Mundo",
-      "author": "Ailton Krenak (Líder indígena e escritor brasileiro)",
-      "synthesis": "Critica a desconexão da humanidade utilitarista em relação à natureza, defendendo a cosmovisão indígena de respeito à Terra.",
-      "usage": "Crise climática, desmatamento, direitos dos povos originários e sustentabilidade."
-    },
-    {
-      "id": "rep_17",
-      "axis": "Meio Ambiente",
-      "type": "📜 Histórico / Lei",
-      "title": "Desastres de Mariana (2015) e Brumadinho (2019)",
-      "author": "História Contemporânea do Brasil",
-      "synthesis": "Rompimentos de barragens de rejeitos em Minas Gerais que evidenciaram falhas graves de fiscalização ambiental.",
-      "usage": "Negligência corporativa e estatal, justiça ambiental, mineração predatória e preservação hídrica."
-    },
-    {
-      "id": "rep_18",
-      "axis": "Meio Ambiente",
-      "type": "🎬 Filme",
-      "title": "Wall-E / O Lorax",
-      "author": "Andrew Stanton (2008) / Chris Renaud (2012)",
-      "synthesis": "Retratam futuros distópicos marcados pelo consumismo desenfreado, acúmulo de lixo e desmatamento.",
-      "usage": "Consumismo, descarte irregular de resíduos, obsolescência programada e educação ambiental."
-    },
-    {
-      "id": "rep_19",
-      "axis": "Saúde",
-      "type": "📜 Histórico / Lei",
-      "title": "Revolta da Vacina (1904)",
-      "author": "História do Brasil (República Velha)",
-      "synthesis": "Levante popular contra a vacinação obrigatória imposta de forma autoritária e sem esclarecimento à população.",
-      "usage": "Queda na cobertura vacinal, negacionismo científico e comunicação pública em saúde."
-    },
-    {
-      "id": "rep_20",
-      "axis": "Saúde",
-      "type": "🎵 Música",
-      "title": "Paciência",
-      "author": "Lenine (Compositor brasileiro, 1999)",
-      "synthesis": "Questiona a aceleração frenética da vida moderna e o adoecimento físico e psíquico decorrente dessa rotina.",
-      "usage": "Ansiedade, esgotamento profissional, qualidade de vida urbana e saúde preventiva."
-    },
-    {
-      "id": "rep_21",
-      "axis": "Saúde",
-      "type": "🎬 Filme",
-      "title": "Bicho de Sete Cabeças",
-      "author": "Laís Bodanzky (Diretora brasileira, 2000)",
-      "synthesis": "Denuncia os abusos dos manicômios no Brasil e impulsionou a Luta Antimanicomial.",
-      "usage": "Saúde mental, estigma contra transtornos psíquicos, políticas públicas do SUS e direitos humanos."
-    },
-    {
-      "id": "rep_22",
-      "axis": "Cultura",
-      "type": "🎵 Música",
-      "title": "Cálice",
-      "author": "Chico Buarque e Gilberto Gil (1973)",
-      "synthesis": "Usa o jogo de palavras entre 'cálice' e 'cale-se' para driblar a censura da Ditadura Militar.",
-      "usage": "Liberdade de expressão, censura, valorização da cultura nacional e memória democrática."
-    },
-    {
-      "id": "rep_23",
-      "axis": "Cultura",
-      "type": "🧠 Sociologia",
-      "title": "Capital Cultural",
-      "author": "Pierre Bourdieu (Sociólogo)",
-      "synthesis": "Explica como o acesso a livros, museus e bens culturais é herdado de forma desigual entre as classes sociais.",
-      "usage": "Democratização do cinema, acesso a museus, leitura no Brasil e desigualdade educacional."
-    },
-    {
-      "id": "rep_24",
-      "axis": "Cultura",
-      "type": "💭 Filosofia",
-      "title": "Indústria Cultural",
-      "author": "Theodor Adorno e Max Horkheimer (Escola de Frankfurt)",
-      "synthesis": "Critica a transformação da arte e da cultura em mercadorias padronizadas voltadas apenas ao lucro.",
-      "usage": "Homogeneização cultural, espetacularização da mídia e perda da diversidade regional."
-    },
-    {
-      "id": "rep_25",
-      "axis": "Trabalho e Economia",
-      "type": "📖 Livro Nacional",
-      "title": "O Cortiço",
-      "author": "Aluísio Azevedo (Escritor brasileiro, 1890)",
-      "synthesis": "Romance naturalista que mostra como a exploração do trabalho e moradias insalubres degradam os trabalhadores urbanos.",
-      "usage": "Precarização trabalhista, déficit habitacional e desigualdade urbana."
-    },
-    {
-      "id": "rep_26",
-      "axis": "Segurança e Justiça",
-      "type": "📜 Histórico / Lei",
-      "title": "Constituição Federal de 1988 (Art. 5º e Art. 6º)",
-      "author": "Assembleia Nacional Constituinte (Brasil)",
-      "synthesis": "Assegura a igualdade perante a lei (Art. 5º) e garante direitos sociais como educação, saúde, trabalho, moradia e segurança (Art. 6º).",
-      "usage": "Contrastar a garantia constitucional com a realidade de omissão do Estado em qualquer eixo temático."
-    }
-  ],
+  {
+    "id": "rep_1",
+    "axis": "Educação",
+    "type": "📖 Livro Nacional",
+    "title": "Sobre o óbvio",
+    "author": "Darcy Ribeiro (Antropólogo e Educador brasileiro)",
+    "synthesis": "Afirma que 'a crise da educação no Brasil não é uma crise; é um projeto', evidenciando que o sucateamento do ensino público mantém privilégios.",
+    "usage": "Evasão escolar, desigualdade educacional, falta de investimentos públicos e acesso ao ensino superior."
+  },
+  {
+    "id": "rep_2",
+    "axis": "Educação",
+    "type": "📖 Livro Nacional",
+    "title": "Pedagogia do Oprimido",
+    "author": "Paulo Freire (Educador brasileiro)",
+    "synthesis": "Critica a 'educação bancária' (mera memorização passiva) e propõe uma educação dialógica que desenvolve consciência crítica.",
+    "usage": "Analfabetismo funcional, pensamento crítico e democratização do saber."
+  },
+  {
+    "id": "rep_3",
+    "axis": "Educação",
+    "type": "📖 Livro Estrangeiro",
+    "title": "Ensinando a transgredir",
+    "author": "bell hooks (Escritora e teórica)",
+    "synthesis": "Defende que a educação deve ser uma prática libertadora e crítica, capaz de acolher diferentes realidades sociais.",
+    "usage": "Inclusão escolar, formação cidadã, valorização docente e combate ao preconceito."
+  },
+  {
+    "id": "rep_4",
+    "axis": "Educação",
+    "type": "🎬 Filme",
+    "title": "Hoje Eu Quero Voltar Sozinho",
+    "author": "Daniel Ribeiro (Diretor brasileiro, 2014)",
+    "synthesis": "Retrata o cotidiano escolar de Leonardo, adolescente cego que enfrenta superproteção e preconceito.",
+    "usage": "Educação inclusiva, capacitismo, acessibilidade e direitos das pessoas com deficiência."
+  },
+  {
+    "id": "rep_5",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro Nacional",
+    "title": "Quarto de Despejo: Diário de uma Favelada",
+    "author": "Carolina Maria de Jesus (Escritora brasileira, 1960)",
+    "synthesis": "Diário real escrito por uma catadora de papel na favela do Canindé (SP), denunciando a fome, o racismo estrutural e o abandono estatal.",
+    "usage": "Insegurança alimentar, desigualdade social, moradia precária, invisibilidade periférica e racismo."
+  },
+  {
+    "id": "rep_6",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro Nacional",
+    "title": "Vidas Secas",
+    "author": "Graciliano Ramos (Escritor brasileiro, 1938)",
+    "synthesis": "Narra a trajetória de retirantes nordestinos marcados pela miséria, pela seca e pela dificuldade de articular a própria voz.",
+    "usage": "Vulnerabilidade social, desigualdade regional, subcidadania e negligência do Estado."
+  },
+  {
+    "id": "rep_7",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro Nacional",
+    "title": "Torto Arado",
+    "author": "Itamar Vieira Junior (Escritor brasileiro, 2019)",
+    "synthesis": "Acompanha as irmãs Bibiana e Belonísia no sertão baiano, expondo condições análogas à escravidão e a luta pela terra.",
+    "usage": "Trabalho análogo à escravidão, comunidades quilombolas, reforma agrária e desigualdade no campo."
+  },
+  {
+    "id": "rep_8",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro Nacional",
+    "title": "Capitães da Areia",
+    "author": "Jorge Amado (Escritor brasileiro, 1937)",
+    "synthesis": "Retrata meninos abandonados nas ruas de Salvador, mostrando como a ausência de amparo empurra crianças para a marginalização.",
+    "usage": "Infância vulnerável, trabalho infantil, abandono de menores e desigualdade urbana."
+  },
+  {
+    "id": "rep_9",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro Nacional",
+    "title": "Ponciá Vicêncio",
+    "author": "Conceição Evaristo (Escritora brasileira, 2003)",
+    "synthesis": "Através da 'escrevivência', narra a memória da escravidão e os desafios de identidade da população negra pós-abolição.",
+    "usage": "Racismo estrutural, memória histórica, saúde mental da população negra e desigualdade."
+  },
+  {
+    "id": "rep_10",
+    "axis": "Grupos Vulneráveis",
+    "type": "🧠 Sociologia",
+    "title": "Cidadanias Mutiladas",
+    "author": "Milton Santos (Geógrafo brasileiro)",
+    "synthesis": "Explica que no Brasil nem todos têm acesso pleno aos direitos previstos em lei, criando cidadãos de segunda classe.",
+    "usage": "Direitos sociais, mobilidade urbana, invisibilidade civil e desigualdade."
+  },
+  {
+    "id": "rep_11",
+    "axis": "Grupos Vulneráveis",
+    "type": "🧠 Sociologia",
+    "title": "Estigma",
+    "author": "Erving Goffman (Sociólogo)",
+    "synthesis": "Analisa como a sociedade cria rótulos que desumanizam indivíduos fora de um padrão considerado 'normal'.",
+    "usage": "Transtornos mentais, pessoas com deficiência, população em situação de rua e etarismo."
+  },
+  {
+    "id": "rep_12",
+    "axis": "Grupos Vulneráveis",
+    "type": "🎨 Arte",
+    "title": "Os Retirantes / Os Operários",
+    "author": "Candido Portinari / Tarsila do Amaral",
+    "synthesis": "Obras modernistas brasileiras que retratam o sofrimento diante da seca/fome e a diversidade da classe trabalhadora invisibilizada.",
+    "usage": "Desigualdade social, migrações internas, direitos trabalhistas e dignidade humana."
+  },
+  {
+    "id": "rep_13",
+    "axis": "Tecnologia",
+    "type": "🎵 Música",
+    "title": "Pela Internet",
+    "author": "Gilberto Gil (Compositor brasileiro, 1997)",
+    "synthesis": "Celebra a rede mundial como ferramenta de conexão, mas já antecipa os desafios do excesso de dados.",
+    "usage": "Contrastar o potencial democrático da internet com exclusão digital, bolhas algorítmicas e desinformação."
+  },
+  {
+    "id": "rep_14",
+    "axis": "Tecnologia",
+    "type": "💭 Filosofia",
+    "title": "Sociedade do Cansaço",
+    "author": "Byung-Chul Han (Filósofo)",
+    "synthesis": "Analisa como a hiperconectividade e a pressão por desempenho geram autoexploração, ansiedade e esgotamento (burnout).",
+    "usage": "Saúde mental, uso excessivo de telas, cultura da produtividade e precarização digital."
+  },
+  {
+    "id": "rep_15",
+    "axis": "Tecnologia",
+    "type": "💭 Filosofia",
+    "title": "Cibercultura",
+    "author": "Pierre Lévy (Filósofo)",
+    "synthesis": "Argumenta que toda tecnologia traz avanços e riscos simultâneos, exigindo educação digital.",
+    "usage": "Inteligência artificial, redes sociais, educação digital e impactos tecnológicos na juventude."
+  },
+  {
+    "id": "rep_16",
+    "axis": "Meio Ambiente",
+    "type": "📖 Livro Nacional",
+    "title": "Ideias para Adiar o Fim do Mundo",
+    "author": "Ailton Krenak (Líder indígena e escritor brasileiro)",
+    "synthesis": "Critica a desconexão da humanidade utilitarista em relação à natureza, defendendo a cosmovisão indígena de respeito à Terra.",
+    "usage": "Crise climática, desmatamento, direitos dos povos originários e sustentabilidade."
+  },
+  {
+    "id": "rep_17",
+    "axis": "Meio Ambiente",
+    "type": "📜 Histórico / Lei",
+    "title": "Desastres de Mariana (2015) e Brumadinho (2019)",
+    "author": "História Contemporânea do Brasil",
+    "synthesis": "Rompimentos de barragens de rejeitos em Minas Gerais que evidenciaram falhas graves de fiscalização ambiental.",
+    "usage": "Negligência corporativa e estatal, justiça ambiental, mineração predatória e preservação hídrica."
+  },
+  {
+    "id": "rep_18",
+    "axis": "Meio Ambiente",
+    "type": "🎬 Filme",
+    "title": "Wall-E / O Lorax",
+    "author": "Andrew Stanton (2008) / Chris Renaud (2012)",
+    "synthesis": "Retratam futuros distópicos marcados pelo consumismo desenfreado, acúmulo de lixo e desmatamento.",
+    "usage": "Consumismo, descarte irregular de resíduos, obsolescência programada e educação ambiental."
+  },
+  {
+    "id": "rep_19",
+    "axis": "Saúde",
+    "type": "📜 Histórico / Lei",
+    "title": "Revolta da Vacina (1904)",
+    "author": "História do Brasil (República Velha)",
+    "synthesis": "Levante popular contra a vacinação obrigatória imposta de forma autoritária e sem esclarecimento à população.",
+    "usage": "Queda na cobertura vacinal, negacionismo científico e comunicação pública em saúde."
+  },
+  {
+    "id": "rep_20",
+    "axis": "Saúde",
+    "type": "🎵 Música",
+    "title": "Paciência",
+    "author": "Lenine (Compositor brasileiro, 1999)",
+    "synthesis": "Questiona a aceleração frenética da vida moderna e o adoecimento físico e psíquico decorrente dessa rotina.",
+    "usage": "Ansiedade, esgotamento profissional, qualidade de vida urbana e saúde preventiva."
+  },
+  {
+    "id": "rep_21",
+    "axis": "Saúde",
+    "type": "🎬 Filme",
+    "title": "Bicho de Sete Cabeças",
+    "author": "Laís Bodanzky (Diretora brasileira, 2000)",
+    "synthesis": "Denuncia os abusos dos manicômios no Brasil e impulsionou a Luta Antimanicomial.",
+    "usage": "Saúde mental, estigma contra transtornos psíquicos, políticas públicas do SUS e direitos humanos."
+  },
+  {
+    "id": "rep_22",
+    "axis": "Cultura",
+    "type": "🎵 Música",
+    "title": "Cálice",
+    "author": "Chico Buarque e Gilberto Gil (1973)",
+    "synthesis": "Usa o jogo de palavras entre 'cálice' e 'cale-se' para driblar a censura da Ditadura Militar.",
+    "usage": "Liberdade de expressão, censura, valorização da cultura nacional e memória democrática."
+  },
+  {
+    "id": "rep_23",
+    "axis": "Cultura",
+    "type": "🧠 Sociologia",
+    "title": "Capital Cultural",
+    "author": "Pierre Bourdieu (Sociólogo)",
+    "synthesis": "Explica como o acesso a livros, museus e bens culturais é herdado de forma desigual entre as classes sociais.",
+    "usage": "Democratização do cinema, acesso a museus, leitura no Brasil e desigualdade educacional."
+  },
+  {
+    "id": "rep_24",
+    "axis": "Cultura",
+    "type": "💭 Filosofia",
+    "title": "Indústria Cultural",
+    "author": "Theodor Adorno e Max Horkheimer (Escola de Frankfurt)",
+    "synthesis": "Critica a transformação da arte e da cultura em mercadorias padronizadas voltadas apenas ao lucro.",
+    "usage": "Homogeneização cultural, espetacularização da mídia e perda da diversidade regional."
+  },
+  {
+    "id": "rep_25",
+    "axis": "Trabalho e Economia",
+    "type": "📖 Livro Nacional",
+    "title": "O Cortiço",
+    "author": "Aluísio Azevedo (Escritor brasileiro, 1890)",
+    "synthesis": "Romance naturalista que mostra como a exploração do trabalho e moradias insalubres degradam os trabalhadores urbanos.",
+    "usage": "Precarização trabalhista, déficit habitacional e desigualdade urbana."
+  },
+  {
+    "id": "rep_26",
+    "axis": "Segurança e Justiça",
+    "type": "📜 Histórico / Lei",
+    "title": "Constituição Federal de 1988 (Art. 5º e Art. 6º)",
+    "author": "Assembleia Nacional Constituinte (Brasil)",
+    "synthesis": "Assegura a igualdade perante a lei (Art. 5º) e garante direitos sociais como educação, saúde, trabalho, moradia e segurança (Art. 6º).",
+    "usage": "Contrastar a garantia constitucional com a realidade de omissão do Estado em qualquer eixo temático."
+  },
+  {
+    "id": "rep_27",
+    "axis": "Educação",
+    "type": "📖 Livro / Referência",
+    "title": "Educação — A educação como prática da liberdade",
+    "author": "Paulo Freire (1967)",
+    "synthesis": "Defende educação dialógica e crítica, permitindo compreender a realidade e participar de sua transformação.",
+    "usage": "Educação bancária, cidadania e desigualdade."
+  },
+  {
+    "id": "rep_28",
+    "axis": "Educação",
+    "type": "📖 Livro / Referência",
+    "title": "Educação — A reprodução",
+    "author": "Bourdieu e Passeron (1970)",
+    "synthesis": "Analisa como a escola pode reproduzir desigualdades ao valorizar códigos culturais privilegiados.",
+    "usage": "Desigualdade escolar e acesso ao ensino superior."
+  },
+  {
+    "id": "rep_29",
+    "axis": "Educação",
+    "type": "📜 Lei / Política",
+    "title": "Educação — Lei de Diretrizes e Bases",
+    "author": "Brasil — Lei nº 9.394/1996",
+    "synthesis": "Organiza a educação nacional e define princípios e responsabilidades dos sistemas de ensino.",
+    "usage": "Acesso, permanência e qualidade."
+  },
+  {
+    "id": "rep_30",
+    "axis": "Educação",
+    "type": "📖 Livro / Referência",
+    "title": "Educação — Plano Nacional de Educação",
+    "author": "Brasil — Lei nº 13.005/2014",
+    "synthesis": "Estabeleceu metas e estratégias para a política educacional brasileira em período decenal.",
+    "usage": "Financiamento e valorização docente."
+  },
+  {
+    "id": "rep_31",
+    "axis": "Educação",
+    "type": "🎬 Filme",
+    "title": "Educação — Nunca Me Sonharam",
+    "author": "Cacau Rhoden (2017)",
+    "synthesis": "Documentário reúne experiências de estudantes e profissionais do ensino médio público.",
+    "usage": "Evasão e desigualdade de oportunidades."
+  },
+  {
+    "id": "rep_32",
+    "axis": "Educação",
+    "type": "📖 Livro / Referência",
+    "title": "Educação — O Ateneu",
+    "author": "Raul Pompeia (1888)",
+    "synthesis": "Retrata a escola como espaço de hierarquia, disciplina e relações de poder.",
+    "usage": "Autoritarismo escolar e formação dos jovens."
+  },
+  {
+    "id": "rep_33",
+    "axis": "Educação",
+    "type": "📊 Conceito",
+    "title": "Educação — Desigualdade de oportunidades educacionais",
+    "author": "Sociologia da educação",
+    "synthesis": "Renda, território e escolaridade familiar influenciam trajetórias escolares.",
+    "usage": "Acesso desigual e políticas de permanência."
+  },
+  {
+    "id": "rep_34",
+    "axis": "Educação",
+    "type": "📜 Lei / Política",
+    "title": "Educação — Lei de Cotas no ensino federal",
+    "author": "Brasil — Lei nº 12.711/2012, atualizada pela Lei nº 14.723/2023",
+    "synthesis": "Prevê reserva de vagas em instituições federais para estudantes de escolas públicas, segundo critérios legais.",
+    "usage": "Democratização do ensino superior e ações afirmativas."
+  },
+  {
+    "id": "rep_35",
+    "axis": "Educação",
+    "type": "🎬 Filme",
+    "title": "Educação — Pro Dia Nascer Feliz",
+    "author": "João Jardim (2006)",
+    "synthesis": "Documentário retrata realidades escolares distintas e desigualdades entre estudantes.",
+    "usage": "Infraestrutura e desigualdade territorial."
+  },
+  {
+    "id": "rep_36",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro / Referência",
+    "title": "Grupos Vulneráveis — Olhos d'Água",
+    "author": "Conceição Evaristo (2014)",
+    "synthesis": "Contos dão centralidade a experiências de mulheres negras atravessadas por raça, gênero e classe.",
+    "usage": "Racismo, invisibilidade e violência de gênero."
+  },
+  {
+    "id": "rep_37",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Estatuto da Igualdade Racial",
+    "author": "Brasil — Lei nº 12.288/2010",
+    "synthesis": "Estabelece diretrizes para igualdade de oportunidades e combate à discriminação racial.",
+    "usage": "Racismo estrutural e ações afirmativas."
+  },
+  {
+    "id": "rep_38",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Lei Brasileira de Inclusão",
+    "author": "Brasil — Lei nº 13.146/2015",
+    "synthesis": "Promove direitos das pessoas com deficiência em igualdade de condições.",
+    "usage": "Acessibilidade e educação inclusiva."
+  },
+  {
+    "id": "rep_39",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Estatuto da Criança e do Adolescente",
+    "author": "Brasil — Lei nº 8.069/1990",
+    "synthesis": "Reconhece crianças e adolescentes como sujeitos de direitos sob proteção integral.",
+    "usage": "Trabalho infantil, violência e educação."
+  },
+  {
+    "id": "rep_40",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Estatuto da Pessoa Idosa",
+    "author": "Brasil — Lei nº 10.741/2003, atualizada pela Lei nº 14.423/2022",
+    "synthesis": "Reúne direitos e garantias para dignidade, participação e proteção da população idosa.",
+    "usage": "Etarismo, saúde e inclusão."
+  },
+  {
+    "id": "rep_41",
+    "axis": "Grupos Vulneráveis",
+    "type": "🎬 Filme",
+    "title": "Grupos Vulneráveis — Que Horas Ela Volta?",
+    "author": "Anna Muylaert (2015)",
+    "synthesis": "Expõe hierarquias de classe e relações de trabalho doméstico no Brasil.",
+    "usage": "Desigualdade e mobilidade social."
+  },
+  {
+    "id": "rep_42",
+    "axis": "Grupos Vulneráveis",
+    "type": "📖 Livro / Referência",
+    "title": "Grupos Vulneráveis — Becos da Memória",
+    "author": "Conceição Evaristo (2006)",
+    "synthesis": "Acompanha moradores de comunidade ameaçada de remoção e preserva memórias coletivas.",
+    "usage": "Moradia e segregação urbana."
+  },
+  {
+    "id": "rep_43",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Lei Maria da Penha",
+    "author": "Brasil — Lei nº 11.340/2006",
+    "synthesis": "Cria mecanismos para prevenir e coibir violência doméstica e familiar contra a mulher.",
+    "usage": "Violência de gênero e rede de proteção."
+  },
+  {
+    "id": "rep_44",
+    "axis": "Grupos Vulneráveis",
+    "type": "📜 Lei / Política",
+    "title": "Grupos Vulneráveis — Lei do Feminicídio autônomo",
+    "author": "Brasil — Lei nº 14.994/2024",
+    "synthesis": "Tornou o feminicídio crime autônomo no Código Penal e ampliou medidas de prevenção.",
+    "usage": "Violência de gênero e proteção das mulheres."
+  },
+  {
+    "id": "rep_45",
+    "axis": "Tecnologia",
+    "type": "📖 Livro / Referência",
+    "title": "Tecnologia — Marco Civil da Internet",
+    "author": "Brasil — Lei nº 12.965/2014",
+    "synthesis": "Estabelece princípios, garantias, direitos e deveres para o uso da internet no Brasil.",
+    "usage": "Cidadania digital, privacidade e responsabilidade."
+  },
+  {
+    "id": "rep_46",
+    "axis": "Tecnologia",
+    "type": "📜 Lei / Política",
+    "title": "Tecnologia — Lei Geral de Proteção de Dados",
+    "author": "Brasil — Lei nº 13.709/2018",
+    "synthesis": "Regula o tratamento de dados pessoais e estabelece direitos dos titulares.",
+    "usage": "Privacidade e transparência."
+  },
+  {
+    "id": "rep_47",
+    "axis": "Tecnologia",
+    "type": "📜 Lei / Política",
+    "title": "Tecnologia — Política Nacional de Educação Digital",
+    "author": "Brasil — Lei nº 14.533/2023",
+    "synthesis": "Define diretrizes para educação digital, letramento, conectividade e capacitação.",
+    "usage": "Inclusão digital e formação tecnológica."
+  },
+  {
+    "id": "rep_48",
+    "axis": "Tecnologia",
+    "type": "📖 Livro / Referência",
+    "title": "Tecnologia — A Sociedade em Rede",
+    "author": "Manuel Castells (1996)",
+    "synthesis": "Analisa a reorganização social em torno de redes de informação e comunicação.",
+    "usage": "Trabalho, poder e desigualdade digital."
+  },
+  {
+    "id": "rep_49",
+    "axis": "Tecnologia",
+    "type": "📖 Livro / Referência",
+    "title": "Tecnologia — Dez argumentos para você deletar agora suas redes sociais",
+    "author": "Jaron Lanier (2018)",
+    "synthesis": "Discute modelos de negócio baseados em coleta de dados e modulação de comportamento.",
+    "usage": "Economia da atenção e autonomia."
+  },
+  {
+    "id": "rep_50",
+    "axis": "Tecnologia",
+    "type": "🎬 Filme",
+    "title": "Tecnologia — O Dilema das Redes",
+    "author": "Jeff Orlowski (2020)",
+    "synthesis": "Critica o design de plataformas e incentivos econômicos ligados à atenção.",
+    "usage": "Desinformação e algoritmos."
+  },
+  {
+    "id": "rep_51",
+    "axis": "Tecnologia",
+    "type": "📜 Lei / Política",
+    "title": "Tecnologia — Lei contra bullying e cyberbullying",
+    "author": "Brasil — Leis nº 13.185/2015 e nº 14.811/2024",
+    "synthesis": "Institui prevenção à intimidação sistemática e inclui tipos penais específicos no Código Penal.",
+    "usage": "Violência escolar e digital."
+  },
+  {
+    "id": "rep_52",
+    "axis": "Tecnologia",
+    "type": "📊 Conceito",
+    "title": "Tecnologia — Algoritmos e bolhas informacionais",
+    "author": "Estudos de comunicação digital",
+    "synthesis": "Sistemas de recomendação podem priorizar conteúdos semelhantes aos interesses anteriores.",
+    "usage": "Polarização e educação midiática."
+  },
+  {
+    "id": "rep_53",
+    "axis": "Meio Ambiente",
+    "type": "📜 Lei / Política",
+    "title": "Meio Ambiente — Política Nacional de Resíduos Sólidos",
+    "author": "Brasil — Lei nº 12.305/2010",
+    "synthesis": "Define gestão de resíduos, responsabilidade compartilhada e prioridade à não geração e redução.",
+    "usage": "Consumo, reciclagem e logística reversa."
+  },
+  {
+    "id": "rep_54",
+    "axis": "Meio Ambiente",
+    "type": "📜 Lei / Política",
+    "title": "Meio Ambiente — Código Florestal",
+    "author": "Brasil — Lei nº 12.651/2012",
+    "synthesis": "Estabelece normas de proteção da vegetação nativa, APPs e reserva legal.",
+    "usage": "Desmatamento e conservação."
+  },
+  {
+    "id": "rep_55",
+    "axis": "Meio Ambiente",
+    "type": "📖 Livro / Referência",
+    "title": "Meio Ambiente — A Queda do Céu",
+    "author": "Davi Kopenawa e Bruce Albert (2010)",
+    "synthesis": "Apresenta perspectiva yanomami sobre floresta e impactos da invasão territorial.",
+    "usage": "Povos indígenas e proteção ambiental."
+  },
+  {
+    "id": "rep_56",
+    "axis": "Meio Ambiente",
+    "type": "🎬 Filme",
+    "title": "Meio Ambiente — Ilha das Flores",
+    "author": "Jorge Furtado (1989)",
+    "synthesis": "Curta articula consumo, descarte e desigualdade social pelo percurso de um alimento descartado.",
+    "usage": "Desperdício e resíduos."
+  },
+  {
+    "id": "rep_57",
+    "axis": "Meio Ambiente",
+    "type": "📊 Conceito",
+    "title": "Meio Ambiente — Justiça ambiental",
+    "author": "Movimentos e estudos socioambientais",
+    "synthesis": "Investiga distribuição desigual de riscos ambientais e acesso a recursos e decisões.",
+    "usage": "Racismo ambiental e saneamento."
+  },
+  {
+    "id": "rep_58",
+    "axis": "Meio Ambiente",
+    "type": "📜 Lei / Política",
+    "title": "Meio Ambiente — Acordo de Paris",
+    "author": "UNFCCC (2015)",
+    "synthesis": "Compromisso internacional para fortalecer a resposta global às mudanças climáticas.",
+    "usage": "Mitigação e adaptação."
+  },
+  {
+    "id": "rep_59",
+    "axis": "Meio Ambiente",
+    "type": "📖 Livro / Referência",
+    "title": "Meio Ambiente — Primavera Silenciosa",
+    "author": "Rachel Carson (1962)",
+    "synthesis": "Documenta impactos ecológicos do uso indiscriminado de pesticidas.",
+    "usage": "Agrotóxicos e biodiversidade."
+  },
+  {
+    "id": "rep_60",
+    "axis": "Meio Ambiente",
+    "type": "📖 Livro / Referência",
+    "title": "Meio Ambiente — Desenvolvimento sustentável",
+    "author": "Comissão Brundtland (1987)",
+    "synthesis": "Propõe atender necessidades presentes sem comprometer gerações futuras.",
+    "usage": "Consumo responsável e justiça intergeracional."
+  },
+  {
+    "id": "rep_61",
+    "axis": "Saúde",
+    "type": "📜 Lei / Política",
+    "title": "Saúde — Lei Orgânica da Saúde",
+    "author": "Brasil — Lei nº 8.080/1990",
+    "synthesis": "Regula ações e serviços de saúde e estabelece bases do SUS.",
+    "usage": "Universalidade e atenção integral."
+  },
+  {
+    "id": "rep_62",
+    "axis": "Saúde",
+    "type": "📖 Livro / Referência",
+    "title": "Saúde — Reforma Psiquiátrica brasileira",
+    "author": "Brasil — Lei nº 10.216/2001",
+    "synthesis": "Protege direitos das pessoas com transtornos mentais e redireciona o modelo assistencial.",
+    "usage": "Saúde mental e combate ao estigma."
+  },
+  {
+    "id": "rep_63",
+    "axis": "Saúde",
+    "type": "📖 Livro / Referência",
+    "title": "Saúde — Holocausto Brasileiro",
+    "author": "Daniela Arbex (2013)",
+    "synthesis": "Investiga violações de direitos no Hospital Colônia de Barbacena.",
+    "usage": "Direitos humanos e negligência estatal."
+  },
+  {
+    "id": "rep_64",
+    "axis": "Saúde",
+    "type": "📊 Conceito",
+    "title": "Saúde — Determinantes sociais da saúde",
+    "author": "Organização Mundial da Saúde",
+    "synthesis": "Moradia, trabalho, renda, educação e ambiente influenciam oportunidades de saúde.",
+    "usage": "Desigualdade no acesso e políticas intersetoriais."
+  },
+  {
+    "id": "rep_65",
+    "axis": "Saúde",
+    "type": "🎬 Filme",
+    "title": "Saúde — Sicko: SOS Saúde",
+    "author": "Michael Moore (2007)",
+    "synthesis": "Discute acesso, financiamento e diferenças entre sistemas de saúde.",
+    "usage": "Universalidade e desigualdade no atendimento."
+  },
+  {
+    "id": "rep_66",
+    "axis": "Saúde",
+    "type": "📊 Conceito",
+    "title": "Saúde — Atenção Primária à Saúde",
+    "author": "SUS e Organização Mundial da Saúde",
+    "synthesis": "Organiza cuidados próximos do território e acompanha necessidades ao longo do tempo.",
+    "usage": "Prevenção e redução de desigualdades."
+  },
+  {
+    "id": "rep_67",
+    "axis": "Saúde",
+    "type": "📊 Conceito",
+    "title": "Saúde — Uma só saúde (One Health)",
+    "author": "Organizações internacionais de saúde",
+    "synthesis": "Reconhece interdependência entre saúde humana, animal, vegetal e ambiental.",
+    "usage": "Zoonoses e políticas integradas."
+  },
+  {
+    "id": "rep_68",
+    "axis": "Saúde",
+    "type": "📜 Lei / Política",
+    "title": "Saúde — Estatuto da Pessoa com Câncer",
+    "author": "Brasil — Lei nº 14.238/2021",
+    "synthesis": "Estabelece direitos para igualdade no acesso a tratamento e informação.",
+    "usage": "Diagnóstico e humanização."
+  },
+  {
+    "id": "rep_69",
+    "axis": "Cultura",
+    "type": "📖 Livro / Referência",
+    "title": "Cultura — O Povo Brasileiro",
+    "author": "Darcy Ribeiro (1995)",
+    "synthesis": "Interpreta a formação cultural brasileira por encontros, conflitos e processos históricos.",
+    "usage": "Identidade e diversidade."
+  },
+  {
+    "id": "rep_70",
+    "axis": "Cultura",
+    "type": "📖 Livro / Referência",
+    "title": "Cultura — A Invenção das Tradições",
+    "author": "Eric Hobsbawm e Terence Ranger (1983)",
+    "synthesis": "Analisa como práticas apresentadas como antigas podem ser construídas historicamente.",
+    "usage": "Patrimônio e memória."
+  },
+  {
+    "id": "rep_71",
+    "axis": "Cultura",
+    "type": "📜 Lei / Política",
+    "title": "Cultura — Estatuto da Igualdade Racial e cultura",
+    "author": "Brasil — Lei nº 12.288/2010",
+    "synthesis": "Prevê promoção da igualdade racial em cultura, esporte, lazer e comunicação.",
+    "usage": "Representatividade e cultura afro-brasileira."
+  },
+  {
+    "id": "rep_72",
+    "axis": "Cultura",
+    "type": "🎬 Filme",
+    "title": "Cultura — Marte Um",
+    "author": "Gabriel Martins (2022)",
+    "synthesis": "Acompanha família negra periférica e seus projetos de futuro.",
+    "usage": "Representatividade e juventude."
+  },
+  {
+    "id": "rep_73",
+    "axis": "Cultura",
+    "type": "📖 Livro / Referência",
+    "title": "Cultura — Quarto de Despejo",
+    "author": "Carolina Maria de Jesus (1960)",
+    "synthesis": "Diário registra vida na favela do Canindé e testemunha pobreza e exclusão.",
+    "usage": "Direito à cidade e autoria periférica."
+  },
+  {
+    "id": "rep_74",
+    "axis": "Cultura",
+    "type": "📖 Livro / Referência",
+    "title": "Cultura — Direito à cultura",
+    "author": "Constituição Federal de 1988, arts. 215 e 216",
+    "synthesis": "Reconhece direitos culturais e protege manifestações e patrimônios brasileiros.",
+    "usage": "Acesso cultural e diversidade."
+  },
+  {
+    "id": "rep_75",
+    "axis": "Cultura",
+    "type": "🎬 Filme",
+    "title": "Cultura — Narradores de Javé",
+    "author": "Eliane Caffé (2003)",
+    "synthesis": "Comunidade tenta preservar sua história diante da ameaça de desaparecimento do território.",
+    "usage": "Memória e patrimônio."
+  },
+  {
+    "id": "rep_76",
+    "axis": "Cultura",
+    "type": "📖 Livro / Referência",
+    "title": "Cultura — Ideias para Adiar o Fim do Mundo",
+    "author": "Ailton Krenak (2019)",
+    "synthesis": "Questiona a separação entre humanidade e natureza e critica modelos predatórios.",
+    "usage": "Povos indígenas e ambiente."
+  },
+  {
+    "id": "rep_77",
+    "axis": "Trabalho e Economia",
+    "type": "📖 Livro / Referência",
+    "title": "Trabalho e Economia — O Capital no Século XXI",
+    "author": "Thomas Piketty (2013)",
+    "synthesis": "Analisa concentração de renda e riqueza e tendências de desigualdade.",
+    "usage": "Tributação e mobilidade social."
+  },
+  {
+    "id": "rep_78",
+    "axis": "Trabalho e Economia",
+    "type": "📜 Lei / Política",
+    "title": "Trabalho e Economia — Consolidação das Leis do Trabalho",
+    "author": "Brasil — Decreto-Lei nº 5.452/1943",
+    "synthesis": "Reúne normas que regulam relações individuais e coletivas de trabalho.",
+    "usage": "Direitos e proteção social."
+  },
+  {
+    "id": "rep_79",
+    "axis": "Trabalho e Economia",
+    "type": "📊 Conceito",
+    "title": "Trabalho e Economia — Mais-valia",
+    "author": "Karl Marx",
+    "synthesis": "Descreve apropriação do valor produzido além do equivalente ao valor da força de trabalho.",
+    "usage": "Exploração e conflitos de classe."
+  },
+  {
+    "id": "rep_80",
+    "axis": "Trabalho e Economia",
+    "type": "📖 Livro / Referência",
+    "title": "Trabalho e Economia — A Corrosão do Caráter",
+    "author": "Richard Sennett (1998)",
+    "synthesis": "Examina como flexibilidade e instabilidade afetam trajetórias profissionais.",
+    "usage": "Precarização e insegurança."
+  },
+  {
+    "id": "rep_81",
+    "axis": "Trabalho e Economia",
+    "type": "📊 Conceito",
+    "title": "Trabalho e Economia — Economia do cuidado",
+    "author": "Economia feminista",
+    "synthesis": "Reconhece trabalho doméstico e de cuidado como essencial à reprodução da vida e da economia.",
+    "usage": "Desigualdade de gênero."
+  },
+  {
+    "id": "rep_82",
+    "axis": "Trabalho e Economia",
+    "type": "📜 Lei / Política",
+    "title": "Trabalho e Economia — Lei do Trabalho Doméstico",
+    "author": "Brasil — Lei Complementar nº 150/2015",
+    "synthesis": "Regulamenta direitos e relação de trabalho doméstico.",
+    "usage": "Formalização e proteção social."
+  },
+  {
+    "id": "rep_83",
+    "axis": "Trabalho e Economia",
+    "type": "🎬 Filme",
+    "title": "Trabalho e Economia — Eu, Daniel Blake",
+    "author": "Ken Loach (2016)",
+    "synthesis": "Retrata trabalhador que enfrenta obstáculos burocráticos para acessar proteção social.",
+    "usage": "Desemprego e dignidade."
+  },
+  {
+    "id": "rep_84",
+    "axis": "Trabalho e Economia",
+    "type": "📊 Conceito",
+    "title": "Trabalho e Economia — Desemprego estrutural",
+    "author": "Economia do trabalho",
+    "synthesis": "Transformações produtivas e tecnológicas alteram demanda por qualificações e ocupações.",
+    "usage": "Automação e requalificação."
+  },
+  {
+    "id": "rep_85",
+    "axis": "Segurança e Justiça",
+    "type": "📖 Livro / Referência",
+    "title": "Segurança e Justiça — Direitos fundamentais e segurança pública",
+    "author": "Brasil — Constituição Federal de 1988, arts. 5º e 144",
+    "synthesis": "Reconhece direitos e garantias e define segurança pública como dever estatal e responsabilidade coletiva.",
+    "usage": "Cidadania e legalidade."
+  },
+  {
+    "id": "rep_86",
+    "axis": "Segurança e Justiça",
+    "type": "📜 Lei / Política",
+    "title": "Segurança e Justiça — Lei de Abuso de Autoridade",
+    "author": "Brasil — Lei nº 13.869/2019",
+    "synthesis": "Define crimes de abuso de autoridade nas hipóteses previstas em lei.",
+    "usage": "Controle institucional e Estado de Direito."
+  },
+  {
+    "id": "rep_87",
+    "axis": "Segurança e Justiça",
+    "type": "📜 Lei / Política",
+    "title": "Segurança e Justiça — Lei de Execução Penal",
+    "author": "Brasil — Lei nº 7.210/1984",
+    "synthesis": "Regula execução penal e prevê assistência e direitos às pessoas condenadas e internadas.",
+    "usage": "Ressocialização e reintegração."
+  },
+  {
+    "id": "rep_88",
+    "axis": "Segurança e Justiça",
+    "type": "📖 Livro / Referência",
+    "title": "Segurança e Justiça — Estação Carandiru",
+    "author": "Drauzio Varella (1999)",
+    "synthesis": "Relato aborda cotidiano, saúde e condições do sistema prisional.",
+    "usage": "Dignidade e políticas de reintegração."
+  },
+  {
+    "id": "rep_89",
+    "axis": "Segurança e Justiça",
+    "type": "📖 Livro / Referência",
+    "title": "Segurança e Justiça — Justiça restaurativa",
+    "author": "Práticas contemporâneas de resolução de conflitos",
+    "synthesis": "Busca responsabilização, reparação e participação das pessoas afetadas, quando adequada e voluntária.",
+    "usage": "Cultura de paz e reparação."
+  },
+  {
+    "id": "rep_90",
+    "axis": "Segurança e Justiça",
+    "type": "📜 Lei / Política",
+    "title": "Segurança e Justiça — Lei Henry Borel",
+    "author": "Brasil — Lei nº 14.344/2022",
+    "synthesis": "Cria mecanismos de prevenção e enfrentamento da violência doméstica contra crianças e adolescentes.",
+    "usage": "Proteção integral."
+  },
+  {
+    "id": "rep_91",
+    "axis": "Segurança e Justiça",
+    "type": "📜 Lei / Política",
+    "title": "Segurança e Justiça — Lei de Racismo",
+    "author": "Brasil — Lei nº 7.716/1989, com alterações posteriores",
+    "synthesis": "Define crimes resultantes de preconceito de raça ou cor.",
+    "usage": "Igualdade e proteção de direitos."
+  },
+  {
+    "id": "rep_92",
+    "axis": "Segurança e Justiça",
+    "type": "📊 Conceito",
+    "title": "Segurança e Justiça — Acesso à justiça",
+    "author": "Mauro Cappelletti e Bryant Garth",
+    "synthesis": "Envolve não só ingresso no Judiciário, mas condições efetivas para reivindicar e proteger direitos.",
+    "usage": "Assistência jurídica e cidadania."
+  }
+],
   "COMPETENCIAS_ENEM": [
     {
       "num": "Competência 1",
