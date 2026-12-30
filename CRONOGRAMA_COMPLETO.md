@@ -360,7 +360,7 @@
 ### SEG
 
 - **Matemática** — 75 min: Probabilidade (P1: Conceitos e União) [ALTA]
-- **Português** — 75 min: Formação de Palavras e Classes Gramat. [MÉDIA]
+- **Geografia** — 75 min: Estrutura Fundiária e Reforma Agrária [ALTA]
 
 ### TER
 
@@ -370,7 +370,7 @@
 ### QUA
 
 - **Química** — 75 min: Estequiometria (P1: Casos Gerais e Mol) [ALTA]
-- **Geografia** — 75 min: Estrutura Fundiária e Reforma Agrária [ALTA]
+- **Português** — 75 min: Formação de Palavras e Classes Gramat. [MÉDIA]
 
 ### QUI
 
@@ -471,14 +471,14 @@
 ### TER
 
 - **Física** — 75 min: Calorimetria: Calor Sensível e Latente [ALTA]
-- **História** — 75 min: Período Regencial e Revoltas [MÉDIA]
+- **Geografia** — 75 min: Problemas Socioambientais Urbanos [ALTA]
 
 ### QUA
 
 - **Química** — 75 min: Soluções e Coeficiente de Solubilidade [ALTA]
   
   Complemento integrado ao bloco (sem sessão extra): propriedades coligativas (tonoscopia, ebulioscopia, crioscopia e osmose), com foco em interpretação de situações cotidianas.
-- **Geografia** — 75 min: Problemas Socioambientais Urbanos [ALTA]
+- **História** — 75 min: Período Regencial e Revoltas [MÉDIA]
 
 ### QUI
 
@@ -609,11 +609,7 @@
 
 ### SEG
 
-- **Matemática** — 135 min: Ciclo e Função Trigonométrica [MÉDIA]
-  
-  Conteúdo integrado (Matemática): Geometria Analítica: plano cartesiano, distância entre pontos e equação da reta; exercícios de aplicação.
-  
-  Organização interna: 75 min para ciclo/função trigonométrica + 60 min para geometria analítica; faça uma pausa curta entre as partes.
+- **Matemática** — 75 min: Ciclo e Função Trigonométrica [MÉDIA]
 - **Português** — 75 min: Tipos de Argumento e Paralelismo [MÉDIA]
 
 ### TER
@@ -667,7 +663,9 @@
 
 ### SEX
 
-- **Matemática** — 75 min: Geometria Analítica: Ponto e Reta [BAIXA]
+- **Matemática** — 135 min: Geometria Analítica: Ponto e Reta [BAIXA]
+  
+  Conteúdo integrado transferido da semana 18: plano cartesiano, distância entre pontos e equação da reta; exercícios de aplicação e consolidação com ponto e reta.
 - **Filosofia** — 75 min: Michel Foucault (Poder e Vigiar) [ALTA]
 
 ### SÁB
