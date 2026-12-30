@@ -471,21 +471,21 @@
 ### TER
 
 - **Física** — 75 min: Calorimetria: Calor Sensível e Latente [ALTA]
-- **Literatura** — 75 min: Modernismo: 2ª Geração (Prosa) [ALTA]
+- **Geografia** — 75 min: Problemas Socioambientais Urbanos [ALTA]
 
 ### QUA
 
 - **Química** — 75 min: Soluções e Coeficiente de Solubilidade [ALTA]
   
   Complemento integrado ao bloco (sem sessão extra): propriedades coligativas (tonoscopia, ebulioscopia, crioscopia e osmose), com foco em interpretação de situações cotidianas.
-- **História** — 75 min: Período Regencial e Revoltas [MÉDIA]
+- **Literatura** — 75 min: Modernismo: 2ª Geração (Prosa) [ALTA]
 
 ### QUI
 
 - **Biologia** — 75 min: Genética (P2: 2ª Lei de Mendel e Heredogr.) [ALTA]
   
   Complemento integrado ao bloco (sem sessão extra): embriologia humana básica: fecundação, segmentação, folhetos embrionários e desenvolvimento inicial.
-- **Literatura** — 75 min: Modernismo: 2ª Geração (Prosa) [ALTA]
+- **História** — 75 min: Período Regencial e Revoltas [MÉDIA]
 - **Redação** — 60 min: Prática técnica de redação
 
 ### SEX
@@ -591,7 +591,7 @@
 - **Biologia** — 75 min: Evolução: Lamarck, Darwin, Neodarw. e Especiação [ALTA]
   
   Complemento integrado ao bloco (sem sessão extra): origem da vida: hipóteses históricas, evolução química e evidências, distinguindo origem da vida e evolução biológica.
-- **Literatura** — 75 min: Literatura Afro-brasileira e Indígena: autoria, oralidade, identidade, memória, resistência, representação e leitura de textos [ALTA]
+- **História** — 75 min: República Velha (Espada e Oligárquica) [ALTA]
 - **Redação** — 60 min: Prática técnica de redação
 
 ### SEX
