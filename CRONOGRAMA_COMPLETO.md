@@ -1209,16 +1209,16 @@
 - **Matemática** — 75 min: Matemática — questões de diagnóstico e revisão dos fundamentos: conjuntos, MMC/MDC e divisibilidade [RETOMADA]
   
   Complemento integrado ao bloco (sem sessão extra): matrizes: leitura, representação, operações básicas e aplicações simples em tabelas e situações contextualizadas.
+- **História** — 90 min: História da África e povos indígenas no Brasil — processos históricos, cultura e resistência; teoria + questões [CONSOLIDAÇÃO]
+
+### TER
+
+- **Português** — 90 min: Concordância verbal e nominal — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
 - **Matemática** — 90 min: Matemática — questões de sistemas, equações e funções de 1º e 2º graus; correção dos erros [RETOMADA]
   
   Complemento integrado ao bloco (sem sessão extra): inequações do 1º e 2º graus e sistemas de inequações: interpretação gráfica e resolução de questões.
   
   Teoria explícita integrada ao bloco: expressões algébricas — tradução da linguagem verbal para a algébrica, redução de termos semelhantes, operações, produtos notáveis e fatoração; aplicar em equações e problemas contextualizados.
-
-### TER
-
-- **Português** — 90 min: Concordância verbal e nominal — teoria + questões; revisão de sintaxe [CONSOLIDAÇÃO]
-- **História** — 90 min: História da África e povos indígenas no Brasil — processos históricos, cultura e resistência; teoria + questões [CONSOLIDAÇÃO]
 
 ### QUA
 
