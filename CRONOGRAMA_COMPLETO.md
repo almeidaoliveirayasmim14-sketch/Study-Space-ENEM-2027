@@ -962,6 +962,7 @@
 
 - **Química** — 75 min: Polímeros, Chuva Ácida, Camada de Ozônio e Tratamento de Água/Esgoto/Lixo [ALTA]
 - **Sociologia** — 75 min: Democracia e Participação Popular [ALTA]
+  Articulação integrada: Mídia, Fake News e Sociedade — análise crítica da circulação de informação, influência da mídia e desinformação.
 
 ### QUI
 
@@ -1223,7 +1224,7 @@
 
 ### QUA
 
-- **Química** — 90 min: Radioatividade: emissões, meia-vida e aplicações — teoria + questões [CONSOLIDAÇÃO]
+- **Química** — 90 min: Radioatividade [RETOMADA]: questões sobre emissões alfa, beta e gama, meia-vida, decaimento, aplicações e cuidados socioambientais; corrigir erros e consolidar conceitos estudados anteriormente.
 - **Literatura** — 90 min: Literatura feminina e contemporânea — autoras, contexto e leitura de textos; revisão de escolas literárias [CONSOLIDAÇÃO]
 
 ### QUI
