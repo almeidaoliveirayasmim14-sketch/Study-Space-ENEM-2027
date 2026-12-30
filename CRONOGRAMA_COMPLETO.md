@@ -375,13 +375,13 @@
 ### QUI
 
 - **Biologia** — 75 min: Núcleo Celular e Divisão: Mitose [ALTA]
-- **Literatura** — 75 min: Vanguardas Europeias e Semana de 1922 [ALTA]
+- **Sociologia** — 75 min: Mundo do Trabalho: Taylor e Ford [ALTA]
 - **Redação** — 60 min: Prática técnica de redação
 
 ### SEX
 
 - **Matemática** — 75 min: Probabilidade (P2: Interseção e Condicional) [MÉDIA]
-- **Sociologia** — 75 min: Mundo do Trabalho: Taylor e Ford [ALTA]
+- **Literatura** — 75 min: Vanguardas Europeias e Semana de 1922 [ALTA]
 
 ### SÁB
 
@@ -430,7 +430,7 @@
 ### SEG
 
 - **Matemática** — 75 min: Equação e Função Exponencial [MÉDIA]
-- **Português** — 75 min: Infográficos e Textos Publicitários [ALTA]
+- **Literatura** — 90 min: Modernismo brasileiro: 1ª e 2ª gerações (poesia e prosa) — ruptura estética, contexto, autores e análise de textos [TEORIA]
 
 ### TER
 
@@ -471,7 +471,7 @@
 ### TER
 
 - **Física** — 75 min: Calorimetria: Calor Sensível e Latente [ALTA]
-- **Geografia** — 75 min: Problemas Socioambientais Urbanos [ALTA]
+- **Literatura** — 75 min: Modernismo: 2ª Geração (Prosa) [ALTA]
 
 ### QUA
 
@@ -509,7 +509,7 @@
 ### TER
 
 - **Física** — 75 min: Transmissão de Calor e Estudo dos Gases [ALTA]
-- **História** — 75 min: Segundo Reinado: Política e Economia [ALTA]
+- **Literatura** — 75 min: Modernismo: 3ª Geração [ALTA]
 
 ### QUA
 
@@ -519,7 +519,7 @@
 ### QUI
 
 - **Biologia** — 75 min: Genética (P3: Grupos ABO/Rh e Herança Sexo) [ALTA]
-- **Literatura** — 75 min: Modernismo: 3ª Geração [ALTA]
+- **História** — 75 min: Segundo Reinado: Política e Economia [ALTA]
 - **Redação** — 60 min: Prática técnica de redação
 
 ### SEX
@@ -579,7 +579,7 @@
 ### TER
 
 - **Física** — 75 min: Óptica: Reflexão e Espelhos Planos/Esf. [MÉDIA]
-- **História** — 75 min: República Velha (Espada e Oligárquica) [ALTA]
+- **Literatura** — 75 min: Literatura Afro-brasileira e Indígena: autoria, oralidade, identidade, memória, resistência, representação e leitura orientada [TEORIA]
 
 ### QUA
 
