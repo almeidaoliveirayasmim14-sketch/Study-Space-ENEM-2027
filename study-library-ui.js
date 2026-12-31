@@ -41,4 +41,5 @@
  function renderExtras(){renderEssays();renderReadyProgress()}
  const baseRenderAll=renderAll;renderAll=function(){baseRenderAll();renderExtras()};
  renderExtras();
+ renderAll();
 })();
