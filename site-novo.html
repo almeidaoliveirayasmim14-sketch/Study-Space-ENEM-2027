@@ -7133,13 +7133,21 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 <style id="wheel-side-by-side">
-.wheel-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:14px}
-.wheel-layout>.wheel-chart-card,.wheel-layout>.wheel-eval-card{grid-column:1/-1!important}
-.wheel-layout>.goal-wide{grid-column:auto!important;min-width:0}
+.wheel-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))!important;align-items:stretch;gap:16px}
+.wheel-layout>.wheel-chart-card{grid-column:span 8!important;min-width:0;min-height:100%;position:relative;z-index:1}
+.wheel-layout>.wheel-eval-card{grid-column:span 4!important;min-width:0;max-height:760px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--theme-accent) var(--theme-soft)}
+.wheel-layout>.wheel-eval-card::-webkit-scrollbar{width:7px}
+.wheel-layout>.wheel-eval-card::-webkit-scrollbar-thumb{background:var(--theme-accent);border-radius:10px}
+.wheel-layout>.wheel-eval-card::-webkit-scrollbar-track{background:var(--theme-soft);border-radius:10px}
+.wheel-layout>.goal-wide{grid-column:span 6!important;min-width:0}
 .wheel-layout>.goal-wide .wheel-focus-grid,.wheel-layout>.goal-wide .wheel-compare{grid-template-columns:minmax(0,1fr)}
 .wheel-layout>.goal-wide .goal-card-heading{flex-wrap:wrap}
 .wheel-layout>.goal-wide textarea,.wheel-layout>.goal-wide select{max-width:100%;box-sizing:border-box}
-@media(max-width:760px){.wheel-layout{grid-template-columns:minmax(0,1fr)!important}.wheel-layout>.goal-wide{grid-column:1/-1!important}}
+@media(max-width:900px){
+ .wheel-layout{grid-template-columns:minmax(0,1fr)!important}
+ .wheel-layout>.wheel-chart-card,.wheel-layout>.wheel-eval-card,.wheel-layout>.goal-wide{grid-column:1/-1!important}
+ .wheel-layout>.wheel-eval-card{max-height:680px}
+}
 </style>
 </body>
 </html>
