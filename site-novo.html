@@ -4903,6 +4903,8 @@ function build(){
     + '<section class="settings-card"><div class="settings-card-icon">☁</div><div class="settings-card-body"><div class="eyebrow">SINCRONIZAÇÃO</div><h3>Sua conta e seus aparelhos</h3><p>Mantenha seus estudos sincronizados para continuar de onde parou.</p><button type="button" class="settings-action" id="settingsOpenCloud">Abrir conta e nuvem <span>↗</span></button><small>Seus dados também ficam salvos neste navegador.</small></div></section>'
     + '<section class="settings-card settings-backup"><div class="settings-card-icon">⇩</div><div class="settings-card-body"><div class="eyebrow">SEGURANÇA</div><h3>Backup dos estudos</h3><p>Baixe uma cópia dos seus registros, redações e progresso.</p><button type="button" class="settings-action" id="settingsBackup">Baixar backup <span>↓</span></button></div></section></div>';
     $("views").innerHTML = VIEWS.map(v => '<section class="view" id="v-'+v[0]+'">'+V[v[0]]+'</section>').join("");
+    const initialHome=$("v-home"),initialHomeNav=$navHome();if(initialHome)initialHome.classList.add("active");if(initialHomeNav)initialHomeNav.classList.add("active");
+    function $navHome(){return document.querySelector('#nav [data-view="home"]');}
 }
 
 /* ---------- navegação ---------- */
