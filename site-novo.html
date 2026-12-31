@@ -7120,5 +7120,14 @@ function moveMaterials(){const box=$("userMaterialsRoot"),dest=$("matPlatform");
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",moveMaterials,{once:true});else moveMaterials();window.addEventListener("pageshow",moveMaterials);
 })();
 </script>
+<style id="wheel-side-by-side">
+.wheel-layout{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start;gap:14px}
+.wheel-layout>.wheel-chart-card,.wheel-layout>.wheel-eval-card{grid-column:1/-1!important}
+.wheel-layout>.goal-wide{grid-column:auto!important;min-width:0}
+.wheel-layout>.goal-wide .wheel-focus-grid,.wheel-layout>.goal-wide .wheel-compare{grid-template-columns:minmax(0,1fr)}
+.wheel-layout>.goal-wide .goal-card-heading{flex-wrap:wrap}
+.wheel-layout>.goal-wide textarea,.wheel-layout>.goal-wide select{max-width:100%;box-sizing:border-box}
+@media(max-width:760px){.wheel-layout{grid-template-columns:minmax(0,1fr)!important}.wheel-layout>.goal-wide{grid-column:1/-1!important}}
+</style>
 </body>
 </html>
