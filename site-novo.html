@@ -7287,7 +7287,8 @@ document.addEventListener("click",async function(event){
  if(collection==="vocab"&&typeof drawLanguage==="function")drawLanguage();
  if(collection==="wallet"&&typeof renderWallet==="function")renderWallet();
  if(collection==="userMaterials"&&typeof renderUserMaterials==="function")renderUserMaterials();
- if(typeof syncCloudNow==="function"&&studyCloudSession)await syncCloudNow();
+ if(typeof syncCloudNow==="function"&&studyCloudSession){await syncCloudNow();let checks=0;while((cloudSyncing||cloudSyncQueued)&&checks++<60)await new Promise(resolve=>setTimeout(resolve,250));}
+ location.reload();
 },true);
 if(typeof syncCloudNow==="function"){
  let cloudPoll=null;
