@@ -5948,6 +5948,16 @@ function mergeCloudData(cloud,local){
     const deleted=new Set(tombstones[key]||[]);
     merged[key]=Array.from(records.entries()).filter(([id])=>!deleted.has(id)).map(([,record])=>record);
   }
+  const wheelCloud=cloud.lifeWheel&&typeof cloud.lifeWheel==="object"?cloud.lifeWheel:{};
+  const wheelLocal=local.lifeWheel&&typeof local.lifeWheel==="object"?local.lifeWheel:{};
+  const wheelHistory=new Map();
+  for(const item of [...(Array.isArray(wheelCloud.history)?wheelCloud.history:[]),...(Array.isArray(wheelLocal.history)?wheelLocal.history:[])]){
+    if(item&&item.month)wheelHistory.set(String(item.month),item);
+  }
+  const deletedWheelMonths=new Set(tombstones.lifeWheel||[]);
+  const wheelBase={...wheelCloud,...wheelLocal};
+  wheelBase.history=[...wheelHistory.entries()].filter(([month])=>!deletedWheelMonths.has(month)).map(([,item])=>item).sort((a,b)=>String(a.month).localeCompare(String(b.month)));
+  if(cloud.lifeWheel||local.lifeWheel)merged.lifeWheel=wheelBase;
   const walletCloud=cloud.wallet&&typeof cloud.wallet==="object"?cloud.wallet:{};
   const walletLocal=local.wallet&&typeof local.wallet==="object"?local.wallet:{};
   const walletTransactions=new Map();
@@ -6891,7 +6901,7 @@ function renderWheel(){
  $("wheelSave").onclick=()=>{
   const v=pillars.map((_,i)=>Number($("wheel-"+i).value));
   const record={month:k,values:v,average:v.reduce((a,b)=>a+b,0)/v.length,savedAt:new Date().toISOString()};
-  d.history=(Array.isArray(d.history)?d.history:[]).filter(x=>x&&x.month!==k);d.history.push(record);d.history.sort((a,b)=>a.month.localeCompare(b.month));
+  S.deletedRecords=S.deletedRecords||{};S.deletedRecords.lifeWheel=(S.deletedRecords.lifeWheel||[]).filter(month=>String(month)!==String(k));d.history=(Array.isArray(d.history)?d.history:[]).filter(x=>x&&x.month!==k);d.history.push(record);d.history.sort((a,b)=>a.month.localeCompare(b.month));
   delete d.draft;S.lifeWheel=d;
   try{localStorage.setItem(KEY,JSON.stringify(S));const verify=JSON.parse(localStorage.getItem(KEY)||"null");if(!verify||!verify.lifeWheel||!Array.isArray(verify.lifeWheel.history)||!verify.lifeWheel.history.some(x=>x.month===k))throw new Error("O navegador não confirmou a gravação.");if(typeof scheduleCloudSync==="function")scheduleCloudSync();}
   catch(error){$("wheelSaveStatus").textContent="Não foi possível salvar: "+error.message;return;}
@@ -6901,7 +6911,7 @@ function renderWheel(){
  $("wheelDelete").onclick=()=>{
   if(!d.history.some(x=>x.month===k)){$("wheelSaveStatus").textContent="Ainda não existe avaliação salva para este mês.";return;}
   if(!confirm("Excluir a avaliação de "+monthLabel(k)+"? Ela sairá do histórico e você poderá refazer este mês."))return;
-  d.history=d.history.filter(x=>x.month!==k);d.draft={month:k,values:Array(9).fill(5)};S.lifeWheel=d;
+  d.history=d.history.filter(x=>x.month!==k);S.deletedRecords=S.deletedRecords||{};S.deletedRecords.lifeWheel=Array.from(new Set([...(S.deletedRecords.lifeWheel||[]),String(k)]));d.draft={month:k,values:Array(9).fill(5)};S.lifeWheel=d;
   try{localStorage.setItem(KEY,JSON.stringify(S));const verify=JSON.parse(localStorage.getItem(KEY)||"null");if(!verify||!verify.lifeWheel||verify.lifeWheel.history.some(x=>x.month===k))throw new Error("O navegador não confirmou a exclusão.");if(typeof scheduleCloudSync==="function")scheduleCloudSync();}
   catch(error){$("wheelSaveStatus").textContent="Não foi possível excluir: "+error.message;return;}
   renderWheel();renderHomeWheel();const status=$("wheelSaveStatus");if(status)status.textContent="Avaliação excluída. Você pode refazer este mês.";
