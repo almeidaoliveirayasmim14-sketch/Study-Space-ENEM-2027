@@ -5940,7 +5940,7 @@ function mergeCloudData(cloud,local){
     }
   }
   merged.deletedRecords=tombstones;
-  for(const key of ["myfc","errs","sessions","reds","qlog","scheduleExtras","scheduleRemoved","vocab","newsFavs","newsHist"]){
+  for(const key of ["myfc","errs","sessions","reds","qlog","notes","userMaterials","scheduleExtras","scheduleRemoved","vocab","newsFavs","newsHist"]){
     const records=new Map();
     for(const record of [...(Array.isArray(cloud[key])?cloud[key]:[]),...(Array.isArray(local[key])?local[key]:[])]){
       records.set(recordCloudKey(record),record);
@@ -5948,6 +5948,18 @@ function mergeCloudData(cloud,local){
     const deleted=new Set(tombstones[key]||[]);
     merged[key]=Array.from(records.entries()).filter(([id])=>!deleted.has(id)).map(([,record])=>record);
   }
+  const walletCloud=cloud.wallet&&typeof cloud.wallet==="object"?cloud.wallet:{};
+  const walletLocal=local.wallet&&typeof local.wallet==="object"?local.wallet:{};
+  const walletTransactions=new Map();
+  for(const item of [...(Array.isArray(walletCloud.transactions)?walletCloud.transactions:[]),...(Array.isArray(walletLocal.transactions)?walletLocal.transactions:[])]){
+    walletTransactions.set(recordCloudKey(item),item);
+  }
+  const deletedWallet=new Set(tombstones.wallet||[]);
+  const keptWallet=[...walletTransactions.entries()].filter(([id])=>!deletedWallet.has(id)).map(([,item])=>item);
+  const walletBase={...walletCloud,...walletLocal};
+  walletBase.transactions=keptWallet;
+  walletBase.balance=keptWallet.reduce((sum,item)=>sum+(item.type==="in"?1:-1)*Number(item.amount||0),0);
+  if(cloud.wallet||local.wallet)merged.wallet=walletBase;
   return merged;
 }
 function persistCloudMergedState(next){
@@ -7139,14 +7151,14 @@ const keys=["sessions","myfc","errs","qlog","reds","notes","vocab","scheduleExtr
 function normalize(){for(const k of keys){if(!Array.isArray(S[k])){const v=S[k];S[k]=v&&typeof v==="object"?Object.values(v).filter(x=>x&&typeof x==="object"):[];}}}
 function saveErrorsIndexedDB(records){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(new Error("IndexedDB indisponível"));return;}const req=indexedDB.open("StudySpaceRecords",1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("records"))db.createObjectStore("records",{keyPath:"id"});};req.onerror=()=>reject(req.error||new Error("Falha ao abrir banco"));req.onsuccess=()=>{const db=req.result;const tx=db.transaction("records","readwrite");tx.objectStore("records").put({id:"errors",items:records,updatedAt:Date.now()});tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{const err=tx.error;db.close();reject(err||new Error("Falha na gravação"));};tx.onabort=()=>{const err=tx.error;db.close();reject(err||new Error("Gravação cancelada"));};};});}
 function loadErrorsIndexedDB(){return new Promise((resolve)=>{if(!("indexedDB" in window)){resolve(null);return;}const req=indexedDB.open("StudySpaceRecords",1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains("records"))db.createObjectStore("records",{keyPath:"id"});};req.onerror=()=>resolve(null);req.onsuccess=()=>{const db=req.result;const tx=db.transaction("records","readonly");const get=tx.objectStore("records").get("errors");get.onsuccess=()=>{db.close();resolve(Array.isArray(get.result?.items)?get.result.items:null);};get.onerror=()=>{db.close();resolve(null);};};});}
-loadErrorsIndexedDB().then(records=>{if(records){const merged=new Map((Array.isArray(S.errs)?S.errs:[]).map(x=>[String(x.id),x]));records.forEach(x=>merged.set(String(x.id),x));S.errs=Array.from(merged.values()).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));try{renderQuest();renderHome();}catch(e){console.error(e);}}});
+loadErrorsIndexedDB().then(records=>{if(records){const deleted=new Set((S.deletedRecords&&Array.isArray(S.deletedRecords.errs)?S.deletedRecords.errs:[]).map(String));const merged=new Map((Array.isArray(S.errs)?S.errs:[]).filter(x=>!deleted.has(String(x.id))).map(x=>[String(x.id),x]));records.filter(x=>!deleted.has(String(x.id))).forEach(x=>merged.set(String(x.id),x));S.errs=Array.from(merged.values()).sort((a,b)=>String(b.createdAt||"").localeCompare(String(a.createdAt||"")));try{renderQuest();renderHome();}catch(e){console.error(e);}}});
 function persist(){normalize();try{const snapshot=JSON.stringify(S);localStorage.setItem(KEY,snapshot);const v=JSON.parse(localStorage.getItem(KEY)||"null");if(!v||!Array.isArray(v.errs)||v.errs.length!==S.errs.length||!Array.isArray(v.qlog))throw Error("O navegador não confirmou todos os registros do caderno de erros.");if(typeof scheduleCloudSync==="function")scheduleCloudSync();return true;}catch(err){console.error("Falha ao salvar histórico",err);alert("Não foi possível confirmar o salvamento dos erros neste navegador. Os dados continuam no formulário; tente novamente e verifique o espaço disponível.");return false;}}
 function refresh(){try{renderQuest();}catch(e){console.error(e)}try{renderMyFc();}catch(e){console.error(e)}try{renderRegRed();}catch(e){console.error(e)}try{renderHome();}catch(e){console.error(e)}try{if(typeof drawAnalysis==="function")drawAnalysis();}catch(e){console.error(e)}}
 document.addEventListener("click",async function(e){
 const b=e.target.closest("button");if(!b||!["qSave","eSave","mySave","rgSave"].includes(b.id))return;
 e.preventDefault();e.stopImmediatePropagation();normalize();
 if(b.id==="qSave"){const tot=Number($("qTot").value),ok=Number($("qOk").value);if(!Number.isInteger(tot)||tot<1||!Number.isInteger(ok)||ok<0||ok>tot){alert("Informe um total válido e acertos entre zero e o total.");return;}S.qlog.unshift({id:String(Date.now()),mat:$("qMat").value||"Geral",topic:$("qTopic").value.trim()||"Geral",src:$("qFonte").value.trim(),tot,ok,date:new Date().toLocaleDateString("pt-BR")});if(!persist())return;$("qTot").value="";$("qOk").value="";$("qTopic").value="";$("qFonte").value="";refresh();return;}
-if(b.id==="eSave"){const topic=$("eTopic").value.trim(),note=$("eNote").value.trim();if(!topic||!note){alert("Preencha assunto e anotação do erro.");return;}const record={id:"err-"+Date.now()+"-"+Math.random().toString(36).slice(2,9),mat:$("eMat").value||"Geral",topic,why:$("eWhy").value,note,date:new Date().toLocaleDateString("pt-BR"),createdAt:new Date().toISOString()};S.errs.unshift(record);try{await saveErrorsIndexedDB(S.errs);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(storageErr){console.warn("Registro salvo no armazenamento independente; cópia geral indisponível:",storageErr);} $("eTopic").value="";$("eNote").value="";renderQuest();renderHome();if(typeof drawAnalysis==="function")drawAnalysis();}catch(err){S.errs=S.errs.filter(x=>String(x.id)!==String(record.id));console.error("Falha ao salvar erro no IndexedDB",err);alert("Não foi possível salvar o registro. Mantenha esta página aberta e tente novamente.");}return;}if(b.id==="mySave"){const front=$("myFront").value.trim(),back=$("myBack").value.trim();if(!front||!back){alert("Preencha frente e verso do cartão.");return;}const rec={id:$("myId").value||String(Date.now()),sub:$("mySub").value||"Geral",topic:$("myTop").value.trim()||"Geral",front,back};const i=S.myfc.findIndex(x=>String(x.id)===String(rec.id));if(i>=0)S.myfc[i]=rec;else S.myfc.unshift(rec);if(!persist())return;["myId","myTop","myFront","myBack"].forEach(k=>$(k).value="");$("myTitle").textContent="Criar flashcard pessoal";$("myCancel").style.display="none";refresh();return;}
+if(b.id==="eSave"){const topic=$("eTopic").value.trim(),note=$("eNote").value.trim();if(!topic||!note){alert("Preencha assunto e anotação do erro.");return;}const record={id:"err-"+Date.now()+"-"+Math.random().toString(36).slice(2,9),mat:$("eMat").value||"Geral",topic,why:$("eWhy").value,note,date:new Date().toLocaleDateString("pt-BR"),createdAt:new Date().toISOString()};S.errs.unshift(record);try{await saveErrorsIndexedDB(S.errs);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(storageErr){console.warn("Registro salvo no armazenamento independente; cópia geral indisponível:",storageErr);}if(typeof scheduleCloudSync==="function")scheduleCloudSync(); $("eTopic").value="";$("eNote").value="";renderQuest();renderHome();if(typeof drawAnalysis==="function")drawAnalysis();}catch(err){S.errs=S.errs.filter(x=>String(x.id)!==String(record.id));console.error("Falha ao salvar erro no IndexedDB",err);alert("Não foi possível salvar o registro. Mantenha esta página aberta e tente novamente.");}return;}if(b.id==="mySave"){const front=$("myFront").value.trim(),back=$("myBack").value.trim();if(!front||!back){alert("Preencha frente e verso do cartão.");return;}const rec={id:$("myId").value||String(Date.now()),sub:$("mySub").value||"Geral",topic:$("myTop").value.trim()||"Geral",front,back};const i=S.myfc.findIndex(x=>String(x.id)===String(rec.id));if(i>=0)S.myfc[i]=rec;else S.myfc.unshift(rec);if(!persist())return;["myId","myTop","myFront","myBack"].forEach(k=>$(k).value="");$("myTitle").textContent="Criar flashcard pessoal";$("myCancel").style.display="none";refresh();return;}
 if(b.id==="rgSave"){const theme=$("rgTheme").value.trim();if(!theme){alert("Informe o tema da redação.");return;}const c=[1,2,3,4,5].map(i=>Number($("rg"+i).value)||0);if(c.some(v=>v<0||v>200)){alert("As notas devem ficar entre 0 e 200.");return;}const dv=$("rgDate").value;S.reds.unshift({id:String(Date.now()),theme,date:dv?new Date(dv+"T00:00:00").toLocaleDateString("pt-BR"):new Date().toLocaleDateString("pt-BR"),c,total:c.reduce((a,v)=>a+v,0),note:$("rgNote").value.trim()});if(!persist())return;["rgTheme","rgNote","rg1","rg2","rg3","rg4","rg5","rgDate"].forEach(k=>$(k).value="");refresh();return;}
 },true);
 document.addEventListener("change",function(e){if(e.target.id!=="chSel")return;const chosen=e.target.value.trim().toLocaleLowerCase("pt-BR");const groups=DATA.YOUTUBE_CHANNELS.filter(g=>!chosen||String(g.subject).trim().toLocaleLowerCase("pt-BR")===chosen);$("chBody").innerHTML=groups.map(g=>'<div class="card '+g.color+'" style="margin-bottom:14px"><h3>'+esc(g.subject)+' <span class="muted small">· '+g.channels.length+' canais</span></h3><div class="ch-grid">'+g.channels.map(ch=>'<div class="card"><b>'+esc(ch.name)+'</b><div class="row" style="margin-top:8px"><a class="btn" href="'+esc(ch.url)+'" target="_blank" rel="noopener">Abrir canal ↗</a><a class="btn ghost" href="'+esc(ch.q)+'" target="_blank" rel="noopener">Buscar aulas</a></div></div>').join("")+'</div></div>').join("")||'<div class="card muted">Nenhum canal encontrado.</div>';},true);
@@ -7210,6 +7222,83 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   window.addEventListener("pageshow",updateHeaderDate);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateHeaderDate();});
   setInterval(updateHeaderDate,60000);
+})();
+</script>
+<script id="SS_DELETE_AND_CLOUD_SYNC_REPAIR_2026">
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+function writeErrorsToIDB(items){
+ return new Promise((resolve,reject)=>{
+  if(!("indexedDB" in window)){resolve(false);return;}
+  const req=indexedDB.open("StudySpaceRecords",1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("records"))req.result.createObjectStore("records",{keyPath:"id"});};
+  req.onerror=()=>reject(req.error||new Error("Falha ao abrir o armazenamento local."));
+  req.onsuccess=()=>{const db=req.result,tx=db.transaction("records","readwrite");tx.objectStore("records").put({id:"errors",items,updatedAt:Date.now()});tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{const error=tx.error;db.close();reject(error||new Error("Falha ao atualizar os erros."));};tx.onabort=()=>{const error=tx.error;db.close();reject(error||new Error("Atualização cancelada."));};};
+ });
+}
+function persistAndSync(){
+ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(error){console.error("Falha ao salvar a exclusão local",error);}
+ if(typeof scheduleCloudSync==="function")scheduleCloudSync();
+}
+function confirmDelete(message){return window.confirm(message+" Esta exclusão será sincronizada com sua conta na nuvem quando você estiver conectado. Deseja excluir definitivamente?");}
+document.addEventListener("click",async function(event){
+ const b=event.target.closest("[data-note-delete],[data-delq],[data-dele],[data-delfc],[data-dels],[data-delr],[data-delv],[data-wallet-delete],[data-um-delete]");
+ if(!b)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ let collection="",id="",message="Excluir este registro?";
+ if(b.hasAttribute("data-note-delete")){collection="notes";id=b.dataset.noteDelete;message="Excluir esta anotação?";}
+ else if(b.hasAttribute("data-delq")){collection="qlog";id=b.dataset.delq;message="Excluir este registro de questões?";}
+ else if(b.hasAttribute("data-dele")){collection="errs";id=b.dataset.dele;message="Excluir este erro do caderno?";}
+ else if(b.hasAttribute("data-delfc")){collection="myfc";id=b.dataset.delfc;message="Excluir este flashcard?";}
+ else if(b.hasAttribute("data-dels")){collection="sessions";id=b.dataset.dels;message="Excluir esta sessão do timer?";}
+ else if(b.hasAttribute("data-delr")){collection="reds";id=b.dataset.delr;message="Excluir este registro de redação?";}
+ else if(b.hasAttribute("data-delv")){collection="vocab";const index=Number(b.dataset.delv),record=S.vocab?.[index];if(!record)return;id=record.id!=null?String(record.id):JSON.stringify(record);message="Excluir esta palavra salva?";}
+ else if(b.hasAttribute("data-wallet-delete")){collection="wallet";id=b.dataset.walletDelete;message="Excluir esta movimentação do cofrinho?";}
+ else if(b.hasAttribute("data-um-delete")){collection="userMaterials";id=b.dataset.umDelete;message="Excluir este material da biblioteca?";}
+ if(!confirmDelete(message))return;
+ S.deletedRecords=S.deletedRecords||{};
+ S.deletedRecords[collection]=Array.isArray(S.deletedRecords[collection])?S.deletedRecords[collection]:[];
+ if(!S.deletedRecords[collection].includes(String(id)))S.deletedRecords[collection].push(String(id));
+ if(collection==="notes")S.notes=(S.notes||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="qlog")S.qlog=(S.qlog||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="errs")S.errs=(S.errs||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="myfc")S.myfc=(S.myfc||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="sessions")S.sessions=(S.sessions||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="reds")S.reds=(S.reds||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="vocab"){const index=Number(b.dataset.delv);S.vocab.splice(index,1);}
+ if(collection==="userMaterials")S.userMaterials=(S.userMaterials||[]).filter(x=>String(x.id)!==String(id));
+ if(collection==="wallet"){
+  const wallet=S.wallet||{},transactions=Array.isArray(wallet.transactions)?wallet.transactions:[];
+  const deleted=transactions.find(x=>String(x.id)===String(id));
+  wallet.transactions=transactions.filter(x=>String(x.id)!==String(id));
+  if(deleted)wallet.balance=Math.max(0,Number(wallet.balance||0)+(deleted.type==="in"?-1:1)*Number(deleted.amount||0));
+  S.wallet=wallet;
+ }
+ persistAndSync();
+ if(collection==="errs"){
+  try{await writeErrorsToIDB(S.errs);}catch(error){console.error(error);alert("O registro foi excluído da lista, mas o armazenamento local não confirmou a atualização. Recarregue o site conectado à nuvem para validar.");}
+ }
+ if(collection==="notes"&&typeof renderNotes==="function")renderNotes();
+ if(collection==="qlog"||collection==="errs"){if(typeof renderQuest==="function")renderQuest();if(typeof renderHome==="function")renderHome();if(typeof drawAnalysis==="function")drawAnalysis();}
+ if(collection==="myfc"&&typeof renderMyFc==="function")renderMyFc();
+ if(collection==="sessions"){if(typeof renderSes==="function")renderSes();if(typeof renderHome==="function")renderHome();}
+ if(collection==="reds"&&typeof renderRegRed==="function")renderRegRed();
+ if(collection==="vocab"&&typeof drawLanguage==="function")drawLanguage();
+ if(collection==="wallet"&&typeof renderWallet==="function")renderWallet();
+ if(collection==="userMaterials"&&typeof renderUserMaterials==="function")renderUserMaterials();
+ if(typeof syncCloudNow==="function"&&studyCloudSession)await syncCloudNow();
+},true);
+if(typeof syncCloudNow==="function"){
+ let cloudPoll=null;
+ const startPolling=()=>{if(cloudPoll)clearInterval(cloudPoll);if(studyCloudSession)cloudPoll=setInterval(()=>{if(document.visibilityState==="visible"&&!cloudSyncing)syncCloudNow();},20000);};
+ startPolling();
+ window.addEventListener("focus",()=>{if(studyCloudSession)syncCloudNow();});
+ window.addEventListener("online",()=>{if(studyCloudSession)syncCloudNow();});
+ document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&studyCloudSession)syncCloudNow();});
+ const originalUpdateCloudUI=typeof updateCloudUI==="function"?updateCloudUI:null;
+ if(originalUpdateCloudUI){const wrapped=function(){originalUpdateCloudUI();startPolling();};try{updateCloudUI=wrapped;}catch(error){}}
+}
 })();
 </script>
 </body>
