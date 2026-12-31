@@ -6767,6 +6767,7 @@ const esc2=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 const groups={home:["home"],cron:["cron","timer","quest","flash","analise"],red:["red"],noticias:["noticias"],materiais:["materiais","meusmateriais","canais","pod","notes"],unis:["unis","cofrinho","roda"],settings:["settings"]};
 const labels={home:"Início",cron:"Cronograma",timer:"Timer",quest:"Questões",flash:"Revisão",analise:"Análise de estudos",red:"Redação",noticias:"Notícias",materiais:"Materiais",meusmateriais:"Meus Materiais",canais:"Canais",pod:"Podcasts",notes:"Anotações",unis:"Universidades",cofrinho:"Cofrinho",roda:"Roda da Vida",settings:"Configurações"};
 const icons={home:"⌂",cron:"▦",red:"✎",noticias:"▤",materiais:"▣",unis:"◎",settings:"⚙"};
+const topLabels={home:"Início",cron:"Cronograma",red:"Redação",noticias:"Notícias",materiais:"Biblioteca",unis:"Metas",settings:"Configurações"};
 const groupFor=id=>Object.keys(groups).find(k=>groups[k].includes(id))||id;
 function state(k,d){if(!S[k]||typeof S[k]!=="object")S[k]=d;return S[k];}
 function addStyle(){
@@ -6784,7 +6785,7 @@ function switchView(id){
  if(id==="roda")renderWheel();if(id==="cofrinho")renderWallet();if(id==="materiais")renderUserMaterials();
 }
 function buildNavigation(){
- $("nav").innerHTML=Object.keys(groups).map(id=>'<button type="button" data-view="'+id+'"><i>'+icons[id]+'</i><span>'+labels[id]+'</span></button>').join("");
+ $("nav").innerHTML=Object.keys(groups).map(id=>'<button type="button" data-view="'+id+'"><i>'+icons[id]+'</i><span>'+topLabels[id]+'</span></button>').join("");
  document.querySelectorAll(".view").forEach(v=>{
   const id=v.id.replace("v-",""),g=groupFor(id);if(!groups[g]||groups[g].length<2)return;
   const bar=document.createElement("div");bar.className="group-subnav";
