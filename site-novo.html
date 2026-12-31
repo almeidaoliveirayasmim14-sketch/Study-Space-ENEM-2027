@@ -6600,5 +6600,59 @@ html body .view.active .math-topics[open] .math-dropdown-panel {
 }
 html body .view.active .iosdd.open > ul {max-height:min(260px, 45vh);overflow-y:auto;}
 </style>
+
+<style id="study-analysis-style">
+#v-analise .analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+#v-analise .analysis-card{background:var(--panel,#f4f4f3);color:var(--ink,#232323);border:1px solid #8884;border-radius:18px;padding:18px;min-width:0}
+#v-analise .analysis-row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+#v-analise .analysis-bar{height:8px;border-radius:20px;background:#8883;overflow:hidden;margin:6px 0 14px}
+#v-analise .analysis-bar i{display:block;height:100%;background:#9caa66;border-radius:20px}
+#v-analise .analysis-muted{opacity:.75;font-size:.9em}
+#v-analise h3{margin:0 0 10px}
+#v-analise .analysis-item{padding:10px 0;border-bottom:1px solid #8883}
+#evo-panel .analysis-open{grid-column:1/-1;text-align:left;border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:4px 0}
+</style>
+<script id="study-analysis">
+(function(){
+function init(){
+ if(document.getElementById('v-analise'))return;
+ const nav=document.getElementById('nav'), home=document.getElementById('v-home');
+ if(!nav||!home)return;
+ const b=document.createElement('button');b.dataset.view='analise';b.innerHTML='<i>▥</i><span>Análise de estudos</span>';nav.appendChild(b);
+ const v=document.createElement('section');v.id='v-analise';v.className='view';home.parentElement.appendChild(v);
+ const escA=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateKey=x=>{if(!x)return '';const p=String(x).split('/');if(p.length===3)return p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0');const d=new Date(x);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const nowKey=()=>dateKey(new Date());
+ const card=(title,body)=>'<article class="analysis-card"><h3>'+title+'</h3>'+body+'</article>';
+ const empty='<p class="analysis-muted">Sem registros suficientes ainda.</p>';
+ function draw(){
+ const logs=(S.qlog||[]).filter(r=>Number(r.tot)>0), errs=S.errs||[], sessions=S.sessions||[], reds=S.reds||[];
+ const total=logs.reduce((a,r)=>a+Number(r.tot),0),ok=logs.reduce((a,r)=>a+Number(r.ok),0);
+ const groups={};logs.forEach(r=>{const key=(r.mat||'Geral')+' · '+(r.topic||'Geral');const g=groups[key]||(groups[key]={t:0,o:0,last:''});g.t+=Number(r.tot);g.o+=Number(r.ok);g.last=[g.last,dateKey(r.date)].sort().pop()});
+ const topics=Object.entries(groups).sort((a,b)=>(a[1].o/a[1].t)-(b[1].o/b[1].t));
+ const reasons={};errs.forEach(r=>{const k=r.why||'Não informado';reasons[k]=(reasons[k]||0)+1});
+ const bars=topics.map(([k,g])=>{const p=Math.round(100*g.o/g.t);return '<div class="analysis-item"><div class="analysis-row"><b>'+escA(k)+'</b><span>'+p+'% · '+g.o+'/'+g.t+'</span></div><div class="analysis-bar"><i style="width:'+Math.max(0,Math.min(100,p))+'%"></i></div><span class="analysis-muted">'+(g.t<10?'Amostra pequena · ':'')+(g.last?'Último registro: '+escA(g.last.split('-').reverse().join('/')):'Sem data')+'</span></div>'}).join('');
+ const suggestions=topics.filter(([,g])=>g.t>=5&&g.o/g.t<0.7).slice(0,5).map(([k,g])=>'<div class="analysis-item"><b>'+escA(k)+'</b><br><span class="analysis-muted">Revisar teoria e resolver novas questões · '+Math.round(100*g.o/g.t)+'% de acertos</span></div>').join('');
+ const reasonHtml=Object.entries(reasons).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<div class="analysis-row"><span>'+escA(k)+'</span><b>'+n+'</b></div>').join('');
+ const byDay={};logs.forEach(r=>{const d=dateKey(r.date);if(!d)return;const g=byDay[d]||(byDay[d]={t:0,o:0});g.t+=Number(r.tot);g.o+=Number(r.ok)});
+ const trend=Object.entries(byDay).sort((a,b)=>a[0].localeCompare(b[0])).slice(-14).map(([d,g])=>'<div class="analysis-row"><span>'+escA(d.split('-').reverse().join('/'))+'</span><b>'+Math.round(g.o/g.t*100)+'% · '+g.o+'/'+g.t+'</b></div>').join('');
+ const minutes=sessions.reduce((a,s)=>a+(Number(s.seconds??Number(s.min)*60)||0)/60,0);
+ const red=reds.length?Math.round(reds.reduce((a,r)=>a+Number(r.total||0),0)/reds.length):null;
+ const all=typeof scheduleEntries==='function'?scheduleEntries():[];const week=typeof currentWeek==='function'?currentWeek():0;const w=all.filter(e=>e.week===week),done=w.filter(e=>S.done[e.id]).length;
+ v.innerHTML='<h2>Análise de estudos</h2><p class="analysis-muted">Seu progresso com base nos registros do site. Acertos não equivalem à nota TRI.</p><div class="analysis-grid">'
+ +card('Visão geral','<div class="analysis-row"><span>Questões</span><b>'+ok+'/'+total+'</b></div><div class="analysis-row"><span>Taxa de acerto</span><b>'+(total?Math.round(ok/total*100)+'%':'—')+'</b></div><div class="analysis-row"><span>Tempo registrado</span><b>'+Math.floor(minutes/60)+'h '+Math.floor(minutes%60)+'min</b></div><div class="analysis-row"><span>Média de redação</span><b>'+(red??'—')+'</b></div>')
+ +card('Semana atual','<div class="analysis-row"><span>Blocos concluídos</span><b>'+done+'/'+w.length+'</b></div><div class="analysis-bar"><i style="width:'+(w.length?done/w.length*100:0)+'%"></i></div><p class="analysis-muted">Pendentes: '+(w.length-done)+'. Consulte o cronograma antes de encaixar revisões.</p>')
+ +card('Revisões sugeridas',suggestions||'<p class="analysis-muted">Nenhum assunto com pelo menos 5 questões e menos de 70% de acertos. Continue registrando.</p>')
+ +card('Causas dos erros',reasonHtml||empty)
+ +card('Evolução por data',trend||empty)
+ +card('Mapa por assunto',bars||empty)+'</div>';
+ }
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-view],[data-go]');if(t&&(t.dataset.view==='analise'||t.dataset.go==='analise'))draw();},true);
+ function link(){const p=document.getElementById('evo-panel');if(p&&!p.querySelector('.analysis-open')){const a=document.createElement('button');a.className='analysis-open';a.dataset.go='analise';a.textContent='Ver análise completa da evolução →';p.appendChild(a)}}
+ link();new MutationObserver(link).observe(home,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
