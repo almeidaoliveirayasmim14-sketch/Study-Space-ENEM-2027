@@ -6859,7 +6859,7 @@ function renderWheel(){
  const compare=()=>{const a=d.history.find(x=>x.month===$("wheelA").value),b=d.history.find(x=>x.month===$("wheelB").value);if(!a||!b){$("wheelCompare").textContent="Escolha dois meses para comparar.";return;}$("wheelCompare").innerHTML='<p><b>'+esc2(monthLabel(a.month))+'</b> → <b>'+esc2(monthLabel(b.month))+'</b></p>'+pillars.map((p,i)=>{const n=b.values[i]-a.values[i];return '<div class="goal-row"><span>'+p[0]+'</span><b>'+(n>0?"+":"")+n+'</b></div>';}).join("");};
  $("wheelA").onchange=compare;$("wheelB").onchange=compare;if(d.history.length){$("wheelA").value=d.history[0].month;$("wheelB").value=d.history[d.history.length-1].month;compare();}
 }
-function wallet(){return state("wallet",{balance:0,target:5000,transactions:[]});}
+function wallet(){const x=state("wallet",{balance:0,target:5000,transactions:[]});x.balance=Math.max(0,Number(x.balance)||0);x.transactions=Array.isArray(x.transactions)?x.transactions:[];x.target=x.balance<5000?5000:Math.min(10000,(Math.floor(x.balance/1000)+1)*1000);return x;}
 function renderWallet(){
  const root=$("v-cofrinho");if(!root)return;
  const x=wallet();x.transactions=Array.isArray(x.transactions)?x.transactions:[];
@@ -6869,13 +6869,12 @@ function renderWallet(){
  if(!$("wallet-refined-style")){
   const st=document.createElement("style");st.id="wallet-refined-style";
   st.textContent=`
-  #v-cofrinho .wallet-target-row{display:grid;grid-template-columns:1fr minmax(150px,220px);align-items:center;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff55}
+  #v-cofrinho .wallet-target-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff55}
   #v-cofrinho .wallet-hero{position:relative;z-index:4;overflow:visible}
   #v-cofrinho .wallet-hero:focus-within{z-index:20}
   #v-cofrinho .wallet-stats,#v-cofrinho .wallet-layout{position:relative;z-index:0}
-  #v-cofrinho .wallet-target-row select{position:relative;z-index:21}
   #v-cofrinho .wallet-target-row label{font-size:13px;font-weight:750}
-  #v-cofrinho .wallet-target-row select{background:#fffaf3;color:#29252d;border:1px solid #e5d9cf;border-radius:11px;min-height:43px}
+  #v-cofrinho .wallet-target-value{font-size:16px;font-weight:850;color:var(--ink);white-space:nowrap}
   #v-cofrinho .wallet-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   #v-cofrinho .wallet-form-grid label{display:grid;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
   #v-cofrinho .wallet-form-grid .wallet-field-wide{grid-column:1/-1}
@@ -6890,13 +6889,13 @@ function renderWallet(){
   #v-cofrinho .wallet-transaction-info{flex:1;min-width:0}
   #v-cofrinho .wallet-delete{flex:none;padding:6px 9px;border-radius:9px;background:transparent;color:var(--muted);border:1px solid var(--line);font-size:11px}
   #v-cofrinho .wallet-delete:hover{background:#fee2e2;color:#991b1b;border-color:#fecaca}
-  @media(max-width:560px){#v-cofrinho .wallet-form-grid{grid-template-columns:1fr}#v-cofrinho .wallet-form-grid .wallet-field-wide{grid-column:auto}#v-cofrinho .wallet-target-row{grid-template-columns:1fr}#v-cofrinho .wallet-target-row select{width:100%}}
+  @media(max-width:560px){#v-cofrinho .wallet-form-grid{grid-template-columns:1fr}#v-cofrinho .wallet-form-grid .wallet-field-wide{grid-column:auto}#v-cofrinho .wallet-target-row{align-items:flex-start;flex-direction:column;gap:5px}}
   `;document.head.appendChild(st);
  }
  const categoryOptions=["Farmácia","Roupas","Comida","Livros/Hobbies","Lazer","Estudos","Transporte","Outros"];
  const transactions=x.transactions.slice().reverse().map(t=>'<div class="wallet-transaction"><span class="wallet-transaction-icon '+(t.type==="in"?"is-in":"is-out")+'">'+(t.type==="in"?"↗":"↘")+'</span><div class="wallet-transaction-info"><b>'+esc2(t.type==="in"?"Dinheiro guardado":(t.category||"Gasto"))+'</b><small>'+esc2(t.date)+' · '+esc2(t.note||(t.type==="in"?"Reserva geral":"Gasto"))+'</small></div><strong class="'+(t.type==="in"?"wallet-positive":"wallet-negative")+'">'+(t.type==="in"?"+":"−")+money(t.amount)+'</strong><button type="button" class="wallet-delete" data-wallet-delete="'+esc2(t.id)+'" aria-label="Excluir movimentação">Excluir</button></div>').join("");
  root.innerHTML='<div class="head goal-page-head"><div class="eyebrow">METAS · ORGANIZAÇÃO FINANCEIRA</div><h2>Meu Cofrinho</h2><p class="muted">Todo valor guardado vai para uma única reserva. As categorias servem apenas para organizar os gastos.</p></div>'
- +'<section class="wallet-hero"><div class="wallet-hero-top"><div><span class="wallet-kicker">✦ SUA ECONOMIA</span><p>Saldo guardado</p><div class="wallet-balance">'+money(x.balance)+'</div></div><div class="wallet-illustration" aria-hidden="true">🐷<span>✦</span></div></div><div class="wallet-progress-head"><span>Progresso da meta</span><b>'+pct.toFixed(1).replace(".",",")+'%</b></div><div class="wallet-progress"><i style="width:'+pct+'%"></i></div><div class="wallet-goal-foot"><span>'+money(x.balance)+' guardados</span><b>'+money(remaining)+' restantes</b></div><div class="wallet-target-row"><label for="walletTarget">Meta de economia (provisória)</label><select id="walletTarget">'+Array.from({length:11},(_,i)=>5000+i*1000).map(n=>'<option value="'+n+'" '+(Number(x.target)===n?'selected':'')+'>'+money(n)+'</option>').join("")+'</select></div></section>'
+ +'<section class="wallet-hero"><div class="wallet-hero-top"><div><span class="wallet-kicker">✦ SUA ECONOMIA</span><p>Saldo guardado</p><div class="wallet-balance">'+money(x.balance)+'</div></div><div class="wallet-illustration" aria-hidden="true">🐷<span>✦</span></div></div><div class="wallet-progress-head"><span>Progresso da meta</span><b>'+pct.toFixed(1).replace(".",",")+'%</b></div><div class="wallet-progress"><i style="width:'+pct+'%"></i></div><div class="wallet-goal-foot"><span>'+money(x.balance)+' guardados</span><b>'+money(remaining)+' restantes</b></div><div class="wallet-target-row"><label>Meta atual de economia</label><strong class="wallet-target-value">'+money(x.target)+'</strong></div></section>'
  +'<div class="wallet-stats"><article class="wallet-stat"><span>↗ Total guardado</span><b>'+money(ins)+'</b></article><article class="wallet-stat"><span>↘ Total gasto</span><b>'+money(outs)+'</b></article><article class="wallet-stat"><span>▤ Movimentações</span><b>'+x.transactions.length+'</b></article></div>'
  +'<div class="goal-grid wallet-layout"><section class="goal-card goal-half"><div class="goal-card-heading"><div><div class="eyebrow">NOVA MOVIMENTAÇÃO</div><h3>Registrar no cofrinho</h3></div><span class="wallet-form-icon">＋</span></div><div class="goal-form">'
  +'<label>Tipo de movimentação<div class="wallet-type-switch"><button type="button" id="walletTypeIn" class="active">＋ Guardar</button><button type="button" id="walletTypeOut">− Registrar gasto</button></div></label>'
@@ -6909,7 +6908,6 @@ function renderWallet(){
  const inBtn=$("walletTypeIn"),outBtn=$("walletTypeOut"),categoryField=$("walletCategoryField");
  const setType=type=>{walletType=type;inBtn.classList.toggle("active",type==="in");outBtn.classList.toggle("active",type==="out");categoryField.hidden=type!=="out";$("walletNote").placeholder=type==="in"?"Ex.: dinheiro recebido":"Ex.: lanche";};
  inBtn.onclick=()=>setType("in");outBtn.onclick=()=>setType("out");
- $("walletTarget").addEventListener("change",e=>{const target=Number(e.currentTarget.value);if(target>0){x.target=target;save();renderWallet();}});
  $("walletAdd").onclick=()=>{
   const amount=Number($("walletAmount").value);
   if(!Number.isFinite(amount)||amount<=0){$("walletStatus").textContent="Digite um valor maior que zero.";return;}
