@@ -6558,5 +6558,29 @@ html body.dark .home-hero .hero-copy button{background-color:rgba(255,255,255,.0
 html body:not(#a#b#c#d#e#f#g#h#i#j#k#l) #v-home .card.s3 .big{font-size:clamp(20px,2.3vw,34px)!important;white-space:nowrap;letter-spacing:-.04em!important}
 @media(max-width:600px){html body:not(#a#b#c#d#e#f#g#h#i#j#k#l) #v-home .card.s3{padding-inline:12px!important}}
 </style>
+<style id="dropdown-layer-fix">
+/* Keep open menus above neighboring cards without changing the layout. */
+html body .view.active .grid > .card:has(.iosdd.open),
+html body .view.active .grid > .card:has(.study-select.is-open),
+html body .view.active .grid > .card:has(.math-topics[open]) {
+  position:relative !important;
+  z-index:100 !important;
+  overflow:visible !important;
+}
+html body .view.active .iosdd.open,
+html body .view.active .study-select.is-open,
+html body .view.active .math-topics[open] {
+  position:relative;
+  z-index:110 !important;
+}
+html body .view.active .iosdd.open > ul,
+html body .view.active .study-select.is-open .study-select-panel,
+html body .view.active .math-topics[open] .math-dropdown-panel {
+  z-index:120 !important;
+  background:var(--panel) !important;
+  color:var(--ink) !important;
+}
+html body .view.active .iosdd.open > ul {max-height:min(260px, 45vh);overflow-y:auto;}
+</style>
 </body>
 </html>
