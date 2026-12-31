@@ -4915,16 +4915,12 @@ function show(id){
   if(id==="rep"){show("red");setTab("red","rep");return;}
   const destination=document.getElementById("v-"+id);
   if(!destination){console.warn("Study Space: aba sem conteúdo:",id);return;}
-  const current=document.querySelector(".view.active");
-  if(current&&current.id==="v-notes"&&id!=="notes"&&!window.__notesClosing){
-    window.__notesClosing=true;window.__notesPending=id;
-    const book=document.querySelector("#v-notes .notes-editor");
-    if(book)book.classList.add("notebook-closing");
-    setTimeout(()=>{const next=window.__notesPending||id;window.__notesClosing=false;if(book)book.classList.remove("notebook-closing");show(next);},380);
-    return;
+  if(id!=="notes"){
+    const workspace=$("notebookWorkspace"),home=$("notebookHome");
+    if(workspace&&home){workspace.hidden=true;home.hidden=false;workspace.classList.remove("notebook-opening","notebook-closing");}
+    if(typeof resetNoteEditor==="function")resetNoteEditor();
   }
-  if(window.__notesClosing&&id!=="notes"){window.__notesPending=id;return;}
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-"+id));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v===destination));
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === (id==="jogo"?"flash":id)));
   if(id==='jogo')window.dispatchEvent(new Event('ss-refresh-week'));
   window.scrollTo(0,0);
@@ -5317,7 +5313,49 @@ function bind(){
   if($("notebookClose"))$("notebookClose").addEventListener("click",closeNotebook);
   if($("noteTitlePage"))$("noteTitlePage").addEventListener("input",()=>{$("noteTitle").value=$("noteTitlePage").innerText.trim();});
   if($("noteSave"))$("noteSave").addEventListener("click",saveNote);if($("noteCancel"))$("noteCancel").addEventListener("click",resetNoteEditor);if($("notePostitToggle"))$("notePostitToggle").addEventListener("change",e=>{$("notePostit").hidden=!e.target.checked;if(e.target.checked)$("notePostit").focus();});
-  const noteTools=document.querySelector(".notes-tools");if(noteTools){noteTools.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault();});noteTools.addEventListener("click",e=>{const m=e.target.closest("[data-note-mark]");if(m){if(document.execCommand)document.execCommand(m.dataset.noteMark==="remove"?"removeFormat":"hiliteColor",false,m.dataset.noteMark==="remove"?null:m.dataset.noteMark);$("noteBody").focus();return;}const f=e.target.closest("[data-note-format]");if(f){if(document.execCommand)document.execCommand(f.dataset.noteFormat,false,null);$("noteBody").focus();return;}});if($("noteFont"))$("noteFont").addEventListener("change",e=>{if(document.execCommand)document.execCommand("fontName",false,e.target.value);$("noteBody").focus();});if($("noteSize"))$("noteSize").addEventListener("change",e=>{if(document.execCommand)document.execCommand("fontSize",false,e.target.value);$("noteBody").focus();});}document.addEventListener("click",function(e){const ed=e.target.closest("[data-note-edit]");if(ed){editNote(ed.dataset.noteEdit);return;}const del=e.target.closest("[data-note-delete]");if(del){if(!confirm("Excluir esta anotação do caderno?"))return;S.notes=(S.notes||[]).filter(n=>String(n.id)!==del.dataset.noteDelete);save();renderNotes();}});
+  const noteTools=document.querySelector(".notes-tools"),noteBody=$("noteBody");
+  let savedNoteRange=null;
+  const rememberNoteSelection=()=>{
+    const sel=window.getSelection();
+    if(sel&&sel.rangeCount&&noteBody&&(noteBody.contains(sel.anchorNode)||sel.anchorNode===noteBody)){
+      savedNoteRange=sel.getRangeAt(0).cloneRange();
+    }
+  };
+  const restoreNoteSelection=()=>{
+    if(!savedNoteRange||!noteBody)return false;
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(savedNoteRange);return true;
+  };
+  if(noteBody){
+    ["keyup","mouseup","input"].forEach(ev=>noteBody.addEventListener(ev,rememberNoteSelection));
+    document.addEventListener("selectionchange",rememberNoteSelection);
+  }
+  if(noteTools){
+    noteTools.addEventListener("mousedown",e=>{if(e.target.closest("button"))e.preventDefault();});
+    noteTools.addEventListener("click",e=>{
+      const target=e.target.closest("[data-note-mark],[data-note-format]");
+      if(!target||!noteBody)return;
+      restoreNoteSelection();
+      noteBody.focus();
+      if(target.hasAttribute("data-note-mark")){
+        const color=target.dataset.noteMark;
+        if(color==="remove")document.execCommand("removeFormat",false,null);
+        else {document.execCommand("styleWithCSS",false,true);document.execCommand("hiliteColor",false,color);}
+      }else{
+        document.execCommand(target.dataset.noteFormat,false,null);
+      }
+      rememberNoteSelection();
+    });
+    const applyFont=(command,value)=>{
+      if(!noteBody)return;
+      restoreNoteSelection();noteBody.focus();
+      document.execCommand("styleWithCSS",false,true);
+      document.execCommand(command,false,value);
+      rememberNoteSelection();
+    };
+    if($("noteFont"))$("noteFont").addEventListener("change",e=>applyFont("fontName",e.target.value));
+    if($("noteSize"))$("noteSize").addEventListener("change",e=>applyFont("fontSize",e.target.value));
+  }
+  document.addEventListener("click",function(e){const ed=e.target.closest("[data-note-edit]");if(ed){editNote(ed.dataset.noteEdit);return;}const del=e.target.closest("[data-note-delete]");if(del){if(!confirm("Excluir esta anotação do caderno?"))return;S.notes=(S.notes||[]).filter(n=>String(n.id)!==del.dataset.noteDelete);save();renderNotes();}});
   document.addEventListener("click", function(e){
     const t = e.target.closest("[data-view],[data-go],[data-t],[data-day],[data-mode],[data-delq],[data-dele],[data-delfc],[data-edfc],[data-dels],[data-delr],[data-rq]");
     if (!t) return;
