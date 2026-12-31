@@ -6918,17 +6918,30 @@ function renderWallet(){
  +'<div class="wallet-stats"><article class="wallet-stat"><span>↗ Total guardado</span><b>'+money(ins)+'</b></article><article class="wallet-stat"><span>↘ Total gasto</span><b>'+money(outs)+'</b></article><article class="wallet-stat"><span>▤ Movimentações</span><b>'+x.transactions.length+'</b></article></div>'
  +'<div class="goal-grid wallet-layout"><section class="goal-card goal-half"><div class="goal-card-heading"><div><div class="eyebrow">NOVA MOVIMENTAÇÃO</div><h3>Registrar no cofrinho</h3></div><span class="wallet-form-icon">＋</span></div><div class="goal-form">'
  +'<label>Tipo de movimentação<div class="wallet-type-switch"><button type="button" id="walletTypeIn" class="active">＋ Guardar</button><button type="button" id="walletTypeOut">− Registrar gasto</button></div></label>'
- +'<div class="wallet-form-grid"><label class="wallet-field-wide">Valor<div class="wallet-amount-wrap"><span>R$</span><input id="walletAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00"></div></label>'
+ +'<div class="wallet-form-grid"><label class="wallet-field-wide">Valor<div class="wallet-amount-wrap"><span>R$</span><input id="walletAmount" type="text" inputmode="numeric" autocomplete="off" aria-label="Valor em reais" placeholder="0,00"></div></label>'
  +'<label id="walletCategoryField" class="wallet-field-wide" hidden>Categoria do gasto<select id="walletCategory">'+categoryOptions.map(v=>'<option>'+v+'</option>').join("")+'</select></label>'
  +'<label class="wallet-field-wide">Descrição (opcional)<input id="walletNote" placeholder="Ex.: dinheiro recebido / lanche"></label></div>'
  +'<button type="button" id="walletAdd">Adicionar movimentação</button><div id="walletStatus" class="goal-muted" aria-live="polite"></div></div></section>'
  +'<section class="goal-card goal-half"><div class="goal-card-heading"><div><div class="eyebrow">EXTRATO</div><h3>Últimas movimentações</h3></div><span class="pill">'+x.transactions.length+' registro(s)</span></div><div class="wallet-transactions">'+(transactions||'<div class="wallet-empty"><span>✧</span><b>Nenhuma movimentação ainda</b><small>Quando registrar uma entrada ou gasto, ela aparecerá aqui.</small></div>')+'</div></section></div>';
  let walletType="in";
- const inBtn=$("walletTypeIn"),outBtn=$("walletTypeOut"),categoryField=$("walletCategoryField");
+ 
+ const amountInput=$("walletAmount");
+ const moneyFormat=cents=>(cents/100).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+ let cents=0;
+ const showAmount=()=>{amountInput.value=cents?moneyFormat(cents):"";try{amountInput.setSelectionRange(amountInput.value.length,amountInput.value.length);}catch(e){}};
+ amountInput.addEventListener("beforeinput",e=>{
+  if(e.inputType==="deleteContentBackward"||e.inputType==="deleteContentForward"){e.preventDefault();cents=Math.floor(cents/10);showAmount();}
+ });
+ amountInput.addEventListener("input",()=>{
+  const digits=amountInput.value.replace(/\D/g,"").slice(0,12);
+  cents=Number(digits)||0;showAmount();
+ });
+ amountInput.addEventListener("focus",()=>{if(amountInput.value)try{amountInput.setSelectionRange(amountInput.value.length,amountInput.value.length);}catch(e){}});
+const inBtn=$("walletTypeIn"),outBtn=$("walletTypeOut"),categoryField=$("walletCategoryField");
  const setType=type=>{walletType=type;inBtn.classList.toggle("active",type==="in");outBtn.classList.toggle("active",type==="out");categoryField.hidden=type!=="out";$("walletNote").placeholder=type==="in"?"Ex.: dinheiro recebido":"Ex.: lanche";};
  inBtn.onclick=()=>setType("in");outBtn.onclick=()=>setType("out");
  $("walletAdd").onclick=()=>{
-  const amount=Number($("walletAmount").value);
+  const amount=Number($("walletAmount").value.replace(/\./g,"").replace(",","."));
   if(!Number.isFinite(amount)||amount<=0){$("walletStatus").textContent="Digite um valor maior que zero.";return;}
   if(walletType==="out"&&amount>x.balance){$("walletStatus").textContent="Esse gasto é maior que o saldo disponível.";return;}
   const transaction={id:Date.now(),type:walletType,amount,note:$("walletNote").value.trim(),date:new Date().toLocaleDateString("pt-BR")};
