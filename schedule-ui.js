@@ -38,7 +38,7 @@
   $('scheduleDailyTitle').textContent='Semana '+String(w.num).padStart(2,'0')+' · '+dateText(first)+' a '+dateText(last);
   const blocks=w.days.flatMap(d=>d.blocks),done=blocks.filter(b=>data.doneBlocks[b.id]).length;
   $('scheduleDailyProgress').textContent=done+'/'+blocks.length+' blocos concluídos';
-  const showDays=mode==='day'?[w.days[onlyDay]]:w.days;
+  const showDays=$('scheduleDay').value==='all'?w.days:[w.days[onlyDay]];
   const today=new Date();
   $('scheduleDays').className='week-grid '+(mode==='day'?'single-day':'');
   $('scheduleDays').innerHTML=showDays.map(d=>{
@@ -66,8 +66,8 @@
  $('scheduleMonth').addEventListener('change',()=>{fillFilters();renderWeeksByMonth();renderDaily()});
  $('scheduleWeek').addEventListener('change',renderDaily);$('scheduleDay').addEventListener('change',renderDaily);
  $('scheduleStartDate').addEventListener('change',()=>{if(!$('scheduleStartDate').value)return;data.startDate=$('scheduleStartDate').value;fillFilters();save();renderWeeksByMonth();renderDaily()});
- $('scheduleMode').dataset.mode='week';$('scheduleMode').textContent='Ver dia a dia';$('scheduleDay').style.display='none';
- $('scheduleMode').addEventListener('click',()=>{let m=$('scheduleMode').dataset.mode==='week'?'day':'week';$('scheduleMode').dataset.mode=m;$('scheduleMode').textContent=m==='week'?'Ver dia a dia':'Ver semana completa';$('scheduleDay').style.display=m==='day'?'block':'none';renderDaily()});
+ $('scheduleDay').value='all';$('scheduleMode').textContent='Ver dia a dia';$('scheduleDaily').classList.add('hidden');$('weeks').classList.remove('hidden');
+ $('scheduleMode').addEventListener('click',()=>{const show=$('scheduleDaily').classList.contains('hidden');$('scheduleDaily').classList.toggle('hidden',!show);$('weeks').classList.toggle('hidden',show);$('scheduleMode').textContent=show?'Voltar à lista de semanas':'Ver dia a dia';renderDaily()});
  $('weekSearch').addEventListener('input',renderWeeksByMonth);
  document.addEventListener('change',e=>{
   const b=e.target.closest('[data-schedule-block]');if(b){data.doneBlocks[b.dataset.scheduleBlock]=b.checked;save();renderDaily();return}
@@ -81,6 +81,7 @@
   else data.recoveryQueue=data.recoveryQueue.filter(x=>x!==id);
   save();renderDaily();
  });
+ renderWeeks=renderWeeksByMonth;
  const previousRenderAll=renderAll;
  renderAll=function(){previousRenderAll();renderChecklist();renderDaily()};
  fillFilters();renderWeeksByMonth();renderChecklist();renderDaily();
