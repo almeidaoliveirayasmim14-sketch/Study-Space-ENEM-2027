@@ -6851,7 +6851,7 @@ function install(){
  const originalShow=window.show;
  window.show=function(id){if(id==="rep"){originalShow(id);return;}switchView(id);};
  document.addEventListener("click",e=>{const sub=e.target.closest("[data-subview]");if(sub){switchView(sub.dataset.subview);return;}const nav=e.target.closest("#nav [data-view]");if(nav){switchView(nav.dataset.view);return;}const go=e.target.closest("[data-go]");if(go&&$("v-"+go.dataset.go))switchView(go.dataset.go);});
- $("nav").addEventListener("click",e=>{if(e.target.closest("[data-view]"))e.stopPropagation();});
+ $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-view]");if(b){e.stopPropagation();switchView(b.dataset.view);}});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});else install();
 })();
