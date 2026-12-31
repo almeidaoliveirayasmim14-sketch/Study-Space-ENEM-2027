@@ -6902,6 +6902,8 @@ function renderHomeWheel(){
  let weekCard=$("homeWeekProgressCard");
  if(!weekCard){weekCard=document.createElement("section");weekCard.id="homeWeekProgressCard";weekCard.className="card s6 home-progress-card";weekCard.dataset.go="cron";weekCard.setAttribute("role","button");weekCard.tabIndex=0;grid.appendChild(weekCard);}
  weekCard.innerHTML='<div class="home-progress-head"><div><span class="home-progress-kicker">ACOMPANHAMENTO SEMANAL</span><h3>Semana '+wk+'</h3></div><span class="home-progress-icon">▦</span></div><div class="home-progress-value home-week-value">'+weekDone+'/'+weekEntries.length+'</div><div class="bar home-progress-bar"><i style="width:'+weekPct+'%"></i></div><div class="home-progress-foot"><span>atividades concluídas</span><b>'+weekPct+'% · Ver semana →</b></div>';
+ const dateCard=grid.querySelector('.card.s12[data-go="cron"]'),before=dateCard||grid.querySelector(".law-hero");
+ if(before){grid.insertBefore(evolution,before);grid.insertBefore(weekCard,before);}
  const oldWheel=$("homeWheelCard");if(oldWheel)oldWheel.remove();
  const statCard=$("stD")?.closest(".card"),label=statCard?.querySelector(".small"),value=$("stD");
  if(statCard&&label&&value){
@@ -6920,6 +6922,8 @@ function install(){
  if(!$("v-roda")){const v=document.createElement("section");v.className="view";v.id="v-roda";views.appendChild(v);}
  const oldMaterials=$("v-meusmateriais");if(oldMaterials)oldMaterials.remove();
  window.__ssOriginalShow=window.show;
+ const originalHomeRender=window.renderHome;
+ if(typeof originalHomeRender==="function"&&!window.__ssHomeRenderWrapped){window.renderHome=function(){const result=originalHomeRender.apply(this,arguments);renderHomeWheel();return result;};window.__ssHomeRenderWrapped=true;}
  buildNavigation();
  renderWallet();renderWheel();renderUserMaterials();renderHomeWheel();
  document.addEventListener("click",e=>{
