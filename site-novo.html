@@ -6805,17 +6805,17 @@ function buildNavigation(){
  const nav=$("nav");
  nav.innerHTML=Object.keys(groups).map(g=>{
   const items=groups[g],multi=items.length>1;
-  return '<div class="nav-group" data-group="'+g+'"><button type="button" class="nav-main" data-view="'+g+'"><i>'+icons[g]+'</i><span>'+topLabels[g]+'</span>'+(multi?'<span class="nav-chevron">⌄</span>':'')+'</button>'+(multi?'<div class="nav-children" hidden>'+items.map((id,i)=>'<button type="button" data-subview="'+id+'">'+(i===0?'<b>Visão geral · </b>':'')+labels[id]+'</button>').join("")+'</div>':'')+'</div>';
+  return '<div class="nav-group" data-group="'+g+'"><button type="button" class="nav-main" data-view="'+g+'"><i>'+icons[g]+'</i><span>'+topLabels[g]+'</span>'+(multi?'<span class="nav-chevron">⌄</span>':'')+'</button>'+(multi?'<div class="nav-children" hidden>'+items.map((id,i)=>'<button type="button" data-subview="'+id+'">'+labels[id]+'</button>').join("")+'</div>':'')+'</div>';
  }).join("");
  document.querySelectorAll(".group-subnav").forEach(el=>el.remove());
  const orphan=$("v-meusmateriais");if(orphan)orphan.remove();
 }
 function radarSvg(values){
- const cx=150,cy=135,R=88,n=9,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];};
+ const cx=180,cy=150,R=94,n=9,pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r];};
  const poly=r=>Array.from({length:n},(_,i)=>pt(i,r).join(",")).join(" ");
  const pts=values.map((v,i)=>pt(i,R*Math.max(0,Math.min(10,v))/10).join(",")).join(" ");
  const names=["Estudos","Saúde","Sono","Emocional","Finanças","Hobbies","Diversão","Família","Social"];
- return '<svg class="goal-radar" viewBox="0 0 300 270" role="img" aria-label="Gráfico radar das nove áreas">'+[.25,.5,.75,1].map(x=>'<polygon class="gridline" points="'+poly(R*x)+'"/>').join("")+Array.from({length:n},(_,i)=>{const p=pt(i,R);return '<line class="axis" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'"/>';}).join("")+'<polygon points="'+pts+'"/>'+names.map((l,i)=>{const p=pt(i,R+19);return '<text x="'+p[0]+'" y="'+(p[1]+3)+'" text-anchor="middle">'+l+'</text>';}).join("")+'</svg>';
+ return '<svg class="goal-radar" viewBox="0 0 360 310" role="img" aria-label="Gráfico radar das nove áreas">'+[.2,.4,.6,.8,1].map((x,i)=>'<polygon class="gridline" points="'+poly(R*x)+'"/><text class="radar-scale" x="'+(cx+5)+'" y="'+(cy-R*x+3)+'">'+((i+1)*2)+'</text>').join("")+Array.from({length:n},(_,i)=>{const p=pt(i,R);return '<line class="axis" x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'"/>';}).join("")+'<polygon class="radar-area" points="'+pts+'"/>'+values.map((v,i)=>{const p=pt(i,R*v/10);return '<circle class="radar-dot" cx="'+p[0]+'" cy="'+p[1]+'" r="4"/>';}).join("")+names.map((l,i)=>{const p=pt(i,R+35);return '<text class="radar-label" x="'+p[0]+'" y="'+(p[1]+3)+'" text-anchor="middle">'+l+'</text>';}).join("")+'</svg>';
 }
 const pillars=[["Estudos","Ritmo, foco e constância no ENEM."],["Saúde","Alimentação, hidratação e bem-estar físico."],["Sono & Descanso","Qualidade do sono e descanso."],["Mente & Emocional","Calma e equilíbrio emocional."],["Finanças","Controle de gastos e evolução do Cofrinho."],["Hobbies","Livros, interesses e atividades pessoais."],["Diversão","Lazer e experiências fora da rotina."],["Família","Convivência e relações em casa."],["Amigos & Social","Amizades e vida social."]];
 function monthKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
