@@ -6752,7 +6752,8 @@ function init(){
  +card('Evolução por data',trend||empty)
  +card('Mapa por assunto',bars||empty)+'</div>';
  }
- document.addEventListener('click',e=>{const t=e.target.closest('[data-view],[data-go]');if(t&&(t.dataset.view==='analise'||t.dataset.go==='analise'))draw();},true);
+ document.addEventListener('click',e=>{const t=e.target.closest('[data-view],[data-go],[data-subview]');if(t&&(t.dataset.view==='analise'||t.dataset.go==='analise'||t.dataset.subview==='analise'))draw();},true);
+ document.addEventListener('ss-refresh-analysis',draw);
 
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
