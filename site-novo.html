@@ -6870,6 +6870,10 @@ function renderWallet(){
   const st=document.createElement("style");st.id="wallet-refined-style";
   st.textContent=`
   #v-cofrinho .wallet-target-row{display:grid;grid-template-columns:1fr minmax(150px,220px);align-items:center;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #ffffff55}
+  #v-cofrinho .wallet-hero{position:relative;z-index:4;overflow:visible}
+  #v-cofrinho .wallet-hero:focus-within{z-index:20}
+  #v-cofrinho .wallet-stats,#v-cofrinho .wallet-layout{position:relative;z-index:0}
+  #v-cofrinho .wallet-target-row select{position:relative;z-index:21}
   #v-cofrinho .wallet-target-row label{font-size:13px;font-weight:750}
   #v-cofrinho .wallet-target-row select{background:#fffaf3;color:#29252d;border:1px solid #e5d9cf;border-radius:11px;min-height:43px}
   #v-cofrinho .wallet-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
