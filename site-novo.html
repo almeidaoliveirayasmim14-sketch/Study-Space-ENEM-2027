@@ -4763,7 +4763,7 @@ EXTRA_YOUTUBE_CHANNELS.forEach(extra=>{
     if(!group.channels.some(existing=>existing.url===channel.url))group.channels.push(channel);
   });
 });
-const VIEWS = [["home","⌂","Início"],["cron","📅","Cronograma"],["chk","☑","Checklist"],["quest","▤","Questões"],["flash","🗂","Revisão"],["jogo","✦","Jogos de revisão"],["materiais","▣","Materiais"],["canais","▶","Canais"],["pod","🎧","Podcasts"],["noticias","📰","Notícias"],["red","✎","Redação"],["unis","⚖","Universidades"],["timer","◷","Timer"],["settings","⚙","Configurações"]];
+const VIEWS = [["home","⌂","Início"],["cron","📅","Cronograma"],["quest","▤","Questões"],["flash","🗂","Revisão"],["red","✎","Redação"],["analise","▥","Análise de estudos"],["noticias","📰","Notícias"],["materiais","▣","Materiais"],["canais","▶","Canais"],["pod","🎧","Podcasts"],["unis","⚖","Universidades"],["timer","◷","Timer"],["settings","⚙","Configurações"]];
 const DIAS = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
 const DIAS_ABR = ["SEG","TER","QUA","QUI","SEX","SÁB","DOM"];
 const MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro"];
@@ -6612,7 +6612,7 @@ function init(){
  if(document.getElementById('v-analise'))return;
  const nav=document.getElementById('nav'), home=document.getElementById('v-home');
  if(!nav||!home)return;
- const b=document.createElement('button');b.dataset.view='analise';b.innerHTML='<i>▥</i><span>Análise de estudos</span>';const settingsButton=nav.querySelector('[data-view="settings"]');if(settingsButton)nav.insertBefore(b,settingsButton);else nav.appendChild(b);
+ let b=nav.querySelector('[data-view="analise"]');if(!b){b=document.createElement('button');b.dataset.view='analise';b.innerHTML='<i>▥</i><span>Análise de estudos</span>';const settingsButton=nav.querySelector('[data-view="settings"]');if(settingsButton)nav.insertBefore(b,settingsButton);else nav.appendChild(b);}
  const v=document.createElement('section');v.id='v-analise';v.className='view';home.parentElement.appendChild(v);
  const escA=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const dateKey=x=>{if(!x)return '';const p=String(x).split('/');if(p.length===3)return p[2]+'-'+p[1].padStart(2,'0')+'-'+p[0].padStart(2,'0');const d=new Date(x);return isNaN(d)?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
