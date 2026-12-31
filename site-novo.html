@@ -1,6 +1,24 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script id="boot-guard">document.documentElement.classList.add('ss-boot');</script>
+<style id="boot-guard-style">
+html.ss-boot body {visibility:hidden!important}
+html.ss-boot {background:#f1f1f4}
+@media(prefers-color-scheme:dark){html.ss-boot{background:#191922}}
+</style>
+<script id="boot-release">
+(function(){
+  function reveal(){document.documentElement.classList.remove('ss-boot');}
+  function ready(){requestAnimationFrame(function(){requestAnimationFrame(reveal);});}
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ready,{once:true});
+  else ready();
+  // Never leave the page hidden if initialization fails.
+  setTimeout(reveal,4000);
+  window.addEventListener('pageshow',function(e){if(e.persisted)reveal();});
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f7f3eb">
