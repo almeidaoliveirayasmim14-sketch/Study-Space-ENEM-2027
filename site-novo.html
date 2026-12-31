@@ -6878,7 +6878,7 @@ function renderWheel(){
  [f.first,f.second,f.third].forEach((v,i)=>{v=String(v??"");if(v!==""&&/^[0-8]$/.test(v)&&!used.has(v)){ $(ids[i]).value=v;used.add(v); }});
  $("wheelAction").value=f.action||"";
  const syncFocus=()=>{const values=ids.map(id=>$(id).value);ids.forEach((id,i)=>{Array.from($(id).options).forEach(opt=>{opt.disabled=opt.value!==""&&values.some((v,j)=>j!==i&&v===opt.value);});});};
- ids.forEach(id=>$(id).addEventListener("change",syncFocus));syncFocus();
+ ids.forEach((id,i)=>$(id).addEventListener("change",()=>{const value=$(id).value;if(value!==""&&ids.some((other,j)=>j!==i&&$(other).value===value)){ $(id).value="";$("wheelFocusStatus").textContent="Essa área já está escolhida em outra prioridade. Selecione uma área diferente."; }else{$("wheelFocusStatus").textContent="";}syncFocus();}));syncFocus();
  $("wheelFocusSave").onclick=()=>{
   const [first,second,third]=ids.map(id=>$(id).value),status=$("wheelFocusStatus");
   const chosen=[first,second,third].filter(v=>v!=="");
