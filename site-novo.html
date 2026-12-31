@@ -7157,7 +7157,29 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .wheel-focus-message[hidden]{display:none}
 .wheel-focus-message-label{display:block;margin-bottom:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--theme-accent)}
 .wheel-focus-message p{margin:0;color:var(--text);font-size:14px;line-height:1.65;white-space:pre-wrap}
-</style></body>
+</style>
+<script id="study-space-live-header-date">
+(function(){
+  function updateHeaderDate(){
+    const dateEl=document.getElementById("liveDate");
+    if(!dateEl)return;
+    const now=new Date();
+    const formatted=now.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+    dateEl.textContent=formatted.charAt(0).toLocaleUpperCase("pt-BR")+formatted.slice(1);
+    const greeting=document.getElementById("greet");
+    if(greeting){
+      const hour=now.getHours();
+      greeting.textContent=hour<12?"Bom dia ☀️":hour<18?"Boa tarde 🌤️":"Boa noite 🌙";
+    }
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateHeaderDate,{once:true});
+  else updateHeaderDate();
+  window.addEventListener("pageshow",updateHeaderDate);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateHeaderDate();});
+  setInterval(updateHeaderDate,60000);
+})();
+</script>
+</body>
 </html>
 
 <!-- Rebuild GitHub Pages: preservar a versão atualizada do Study Space ENEM 2027 -->
