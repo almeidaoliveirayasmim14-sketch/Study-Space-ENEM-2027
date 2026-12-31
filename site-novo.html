@@ -7169,7 +7169,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     const greeting=document.getElementById("greet");
     if(greeting){
       const hour=now.getHours();
-      greeting.textContent=hour<12?"Bom dia ☀️":hour<18?"Boa tarde 🌤️":"Boa noite 🌙";
+      const month=now.getMonth()+1, day=now.getDate();
+      const easterDate=(year)=>{
+        const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=Math.floor((h+l-7*m+114)/31),p=(h+l-7*m+114)%31;
+        return {month:n,day:p+1};
+      };
+      const easter=easterDate(now.getFullYear());
+      const isEaster=month===easter.month&&day===easter.day;
+      let message="";
+      if(month===1&&day===1)message="Feliz Ano-Novo! ✨";
+      else if(month===12&&day===25)message="Feliz Natal! 🎄";
+      else if(isEaster)message="Feliz Páscoa! 🐣";
+      else if(month===11&&day===7)message="Boa prova! Você se preparou para esse momento. 💗";
+      greeting.textContent=message||(hour<12?"Bom dia ☀️":hour<18?"Boa tarde 🌤️":"Boa noite 🌙");
     }
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateHeaderDate,{once:true});
