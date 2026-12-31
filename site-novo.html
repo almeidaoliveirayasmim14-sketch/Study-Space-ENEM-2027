@@ -6271,15 +6271,9 @@ html body .home-hero button{background:var(--lime)!important;color:var(--lime-in
 function evo(){
  const D=document.body.classList.contains('dark'),C=D?['#141414','#202021','#2a2a2b','#f3f3f3','#a2a2a6','#202021']:['#e2e2e2','#f4f4f3','#ebebea','#232323','#66666a','#f4f4f3'];['--bg','--panel','--soft','--ink','--muted','--side'].forEach((k,i)=>[document.body,document.querySelector('.sidebar')].forEach(n=>n&&n.style.setProperty(k,C[i],'important')));
  const hero=document.querySelector('#v-home .home-hero');if(!hero)return;
- let el=document.getElementById('evo-panel');if(!el){el=document.createElement('section');el.id='evo-panel';el.className='ev s12';hero.after(el)}
- const all=scheduleEntries(),done=all.filter(e=>S.done[e.id]),pct=all.length?Math.round(done.length/all.length*100):0;
- const wk=all.filter(e=>e.week===currentWeek()),wd=wk.filter(e=>S.done[e.id]).length;
  const days=Array.from({length:14},(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return d.toDateString()});
  const min=days.map(d=>S.sessions.filter(s=>new Date(Number(s.id)).toDateString()===d).reduce((a,s)=>a+(s.seconds??s.min*60)/60,0));
- const max=Math.max(1,...min),sub={};
- all.forEach(e=>{const x=sub[e.block.subject]||(sub[e.block.subject]=[0,0]);x[1]++;if(S.done[e.id])x[0]++});
- el.innerHTML='<div class="g"><span>Evolução geral</span><b class="ev-num">'+pct+'%</b><small>'+done.length+' de '+all.length+' atividades</small></div>'
- +'<div class="o"><span>Semana '+currentWeek()+'</span><b class="ev-num">'+wd+'/'+wk.length+'</b><small>atividades concluídas</small></div>';
+ const max=Math.max(1,...min);
  const sb=document.getElementById('stBars'),sc=document.getElementById('stBarsCap');
  if(sb){sb.innerHTML=min.map(m=>'<i style="height:'+Math.max(8,m/max*100)+'%" title="'+Math.round(m)+' min"></i>').join('');}
  if(sc){sc.textContent='Últimos 14 dias · '+Math.round(min.reduce((a,b)=>a+b,0))+' min';}
@@ -6641,15 +6635,14 @@ function init(){
  const all=typeof scheduleEntries==='function'?scheduleEntries():[];const week=typeof currentWeek==='function'?currentWeek():0;const w=all.filter(e=>e.week===week),done=w.filter(e=>S.done[e.id]).length;
  v.innerHTML='<h2>Análise de estudos</h2><p class="analysis-muted">Seu progresso com base nos registros do site. Acertos não equivalem à nota TRI.</p><div class="analysis-grid">'
  +card('Visão geral','<div class="analysis-row"><span>Questões</span><b>'+ok+'/'+total+'</b></div><div class="analysis-row"><span>Taxa de acerto</span><b>'+(total?Math.round(ok/total*100)+'%':'—')+'</b></div><div class="analysis-row"><span>Tempo registrado</span><b>'+Math.floor(minutes/60)+'h '+Math.floor(minutes%60)+'min</b></div><div class="analysis-row"><span>Média de redação</span><b>'+(red??'—')+'</b></div>')
- +card('Semana atual','<div class="analysis-row"><span>Blocos concluídos</span><b>'+done+'/'+w.length+'</b></div><div class="analysis-bar"><i style="width:'+(w.length?done/w.length*100:0)+'%"></i></div><p class="analysis-muted">Pendentes: '+(w.length-done)+'. Consulte o cronograma antes de encaixar revisões.</p>')
+
  +card('Revisões sugeridas',suggestions||'<p class="analysis-muted">Nenhum assunto com pelo menos 5 questões e menos de 70% de acertos. Continue registrando.</p>')
  +card('Causas dos erros',reasonHtml||empty)
  +card('Evolução por data',trend||empty)
  +card('Mapa por assunto',bars||empty)+'</div>';
  }
  document.addEventListener('click',e=>{const t=e.target.closest('[data-view],[data-go]');if(t&&(t.dataset.view==='analise'||t.dataset.go==='analise'))draw();},true);
- function link(){const p=document.getElementById('evo-panel');if(p&&!p.querySelector('.analysis-open')){const a=document.createElement('button');a.className='analysis-open';a.dataset.go='analise';a.textContent='Ver análise completa da evolução →';p.appendChild(a)}}
- link();new MutationObserver(link).observe(home,{childList:true,subtree:true});
+
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
