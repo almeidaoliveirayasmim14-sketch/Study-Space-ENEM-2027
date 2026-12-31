@@ -6764,8 +6764,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 "use strict";
 const $=id=>document.getElementById(id);
 const esc2=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const groups={home:["home"],cron:["cron","timer","quest","flash","analise"],red:["red"],noticias:["noticias"],materiais:["materiais","canais","pod","notes"],unis:["unis","cofrinho","roda"],settings:["settings"]};
-const labels={home:"Início",cron:"Cronograma",timer:"Timer",quest:"Questões",flash:"Revisão",analise:"Análise de estudos",red:"Redação",noticias:"Notícias",materiais:"Materiais",canais:"Canais",pod:"Podcasts",notes:"Anotações",unis:"Universidades",cofrinho:"Cofrinho",roda:"Roda da Vida",settings:"Configurações"};
+const groups={home:["home"],cron:["cron","timer","quest","flash","analise"],red:["red"],noticias:["noticias"],materiais:["materiais","meusmateriais","canais","pod","notes"],unis:["unis","cofrinho","roda"],settings:["settings"]};
+const labels={home:"Início",cron:"Cronograma",timer:"Timer",quest:"Questões",flash:"Revisão",analise:"Análise de estudos",red:"Redação",noticias:"Notícias",materiais:"Materiais",meusmateriais:"Meus Materiais",canais:"Canais",pod:"Podcasts",notes:"Anotações",unis:"Universidades",cofrinho:"Cofrinho",roda:"Roda da Vida",settings:"Configurações"};
 const icons={home:"⌂",cron:"▦",red:"✎",noticias:"▤",materiais:"▣",unis:"◎",settings:"⚙"};
 const groupFor=id=>Object.keys(groups).find(k=>groups[k].includes(id))||id;
 function state(k,d){if(!S[k]||typeof S[k]!=="object")S[k]=d;return S[k];}
@@ -6824,7 +6824,7 @@ function renderWallet(){
  $("walletAdd").onclick=()=>{const amount=Number($("walletAmount").value),type=$("walletType").value;if(!Number.isFinite(amount)||amount<=0){$("walletStatus").textContent="Informe um valor válido.";return;}if(type==="out"&&amount>w.balance){$("walletStatus").textContent="O gasto não pode ser maior que o saldo disponível.";return;}w.balance=Math.max(0,w.balance+(type==="in"?amount:-amount));w.transactions.push({id:Date.now(),type,amount,category:$("walletCategory").value,note:$("walletNote").value.trim(),date:new Date().toLocaleDateString("pt-BR")});save();renderWallet();};
 }
 function renderUserMaterials(){
- const root=$("v-materiais");if(!root||$("userMaterialsRoot"))return;
+ const root=$("v-meusmateriais");if(!root||$("userMaterialsRoot"))return;
  const box=document.createElement("section");box.id="userMaterialsRoot";box.className="goal-card";box.style.marginTop="16px";
  box.innerHTML='<div class="row"><div><div class="eyebrow">SUA BIBLIOTECA</div><h3>Meus materiais</h3></div><span class="pill">Pessoal</span></div><p class="goal-muted">Adicione links ou arquivos junto dos materiais existentes.</p><div class="goal-form"><label>Título<input id="umTitle" placeholder="Nome do material"></label><label>Descrição<input id="umDesc" placeholder="Assunto ou observação"></label><label>Categoria<input id="umCat" placeholder="Ex.: Matemática, Redação..."></label><label>Link (opcional)<input id="umUrl" type="url" placeholder="https://..."></label><label>Arquivo (opcional)<input id="umFile" type="file"></label><button type="button" id="umAdd">Adicionar à biblioteca</button><div class="goal-muted" id="umStatus" aria-live="polite"></div></div><div id="umList" class="user-materials-grid" style="margin-top:14px"></div>';
  root.appendChild(box);
@@ -6844,6 +6844,7 @@ function install(){
  const views=$("views");
  if(!$("v-cofrinho")){const v=document.createElement("section");v.className="view";v.id="v-cofrinho";views.appendChild(v);}
  if(!$("v-roda")){const v=document.createElement("section");v.className="view";v.id="v-roda";views.appendChild(v);}
+ if(!$("v-meusmateriais")){const v=document.createElement("section");v.className="view";v.id="v-meusmateriais";views.appendChild(v);}
  buildNavigation();
  renderWallet();renderWheel();renderUserMaterials();renderHomeWheel();
  const originalShow=window.show;
