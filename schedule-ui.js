@@ -33,14 +33,14 @@
  }
  function renderDaily(){
   if(!schedule.length)return;
-  const wn=Number($('scheduleWeek').value)||1,w=schedule.find(x=>x.num===wn)||schedule[0],mode=$('scheduleMode').dataset.mode||'week',onlyDay=Number($('scheduleDay').value)||0;
+  const wn=Number($('scheduleWeek').value)||1,w=schedule.find(x=>x.num===wn)||schedule[0],singleDay=$('scheduleDay').value!=='all',onlyDay=Number($('scheduleDay').value)||0;
   const first=weekDate(w.num),last=new Date(first);last.setDate(last.getDate()+6);
   $('scheduleDailyTitle').textContent='Semana '+String(w.num).padStart(2,'0')+' · '+dateText(first)+' a '+dateText(last);
   const blocks=w.days.flatMap(d=>d.blocks),done=blocks.filter(b=>data.doneBlocks[b.id]).length;
   $('scheduleDailyProgress').textContent=done+'/'+blocks.length+' blocos concluídos';
   const showDays=$('scheduleDay').value==='all'?w.days:[w.days[onlyDay]];
   const today=new Date();
-  $('scheduleDays').className='week-grid '+(mode==='day'?'single-day':'');
+  $('scheduleDays').className='week-grid '+(singleDay?'single-day':'');
   $('scheduleDays').innerHTML=showDays.map(d=>{
    const di=w.days.indexOf(d),date=new Date(first);date.setDate(date.getDate()+di);
    const isToday=date.getFullYear()===today.getFullYear()&&date.getMonth()===today.getMonth()&&date.getDate()===today.getDate();
