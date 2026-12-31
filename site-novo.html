@@ -989,6 +989,13 @@ body.dark .nw-hero{background:linear-gradient(115deg,#40303e,#382f46);border-col
 .note-card.notebook-page{background:linear-gradient(90deg,transparent 0 17px,#e9b8c8 17px 19px,transparent 19px),repeating-linear-gradient(transparent 0 25px,rgba(130,150,180,.12) 25px 26px),var(--panel)}
 @media(max-width:650px){.notes-editor{padding:18px!important}.notebook-paper{padding:18px 13px 16px 34px}.notebook-paper:before{background:radial-gradient(circle,#d4c6b8 3px,transparent 3.7px) center 9px/12px 32px repeat-y}.note-postit-tools{flex-wrap:wrap}}
 </style>
+<style id="notebook-open-close-motion">
+#v-notes.active .notes-editor{transform-origin:left center;backface-visibility:hidden;animation:notebookOpen .72s cubic-bezier(.2,.75,.25,1) both}
+#v-notes .notes-editor.notebook-closing{animation:notebookClose .36s cubic-bezier(.55,.05,.75,.2) both!important;pointer-events:none}
+@keyframes notebookOpen{0%{opacity:0;transform:perspective(1200px) rotateY(-24deg) translateX(-22px) scale(.96);filter:brightness(.86)}55%{opacity:1;transform:perspective(1200px) rotateY(5deg) translateX(3px) scale(1.005);filter:brightness(1.03)}100%{opacity:1;transform:perspective(1200px) rotateY(0) translateX(0) scale(1);filter:brightness(1)}}
+@keyframes notebookClose{0%{opacity:1;transform:perspective(1200px) rotateY(0) scale(1)}100%{opacity:0;transform:perspective(1200px) rotateY(-22deg) translateX(-18px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){#v-notes.active .notes-editor,#v-notes .notes-editor.notebook-closing{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -4901,6 +4908,15 @@ function build(){
 /* ---------- navegação ---------- */
 function show(id){
   if(id==="rep"){show("red");setTab("red","rep");return;}
+  const current=document.querySelector(".view.active");
+  if(current&&current.id==="v-notes"&&id!=="notes"&&!window.__notesClosing){
+    window.__notesClosing=true;window.__notesPending=id;
+    const book=document.querySelector("#v-notes .notes-editor");
+    if(book)book.classList.add("notebook-closing");
+    setTimeout(()=>{const next=window.__notesPending||id;window.__notesClosing=false;if(book)book.classList.remove("notebook-closing");show(next);},380);
+    return;
+  }
+  if(window.__notesClosing&&id!=="notes"){window.__notesPending=id;return;}
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "v-"+id));
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("active", b.dataset.view === (id==="jogo"?"flash":id)));
   if(id==='jogo')window.dispatchEvent(new Event('ss-refresh-week'));
