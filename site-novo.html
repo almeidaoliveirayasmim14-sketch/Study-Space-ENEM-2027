@@ -4872,7 +4872,7 @@ function bindPodcasts(){
 function build(){
    $("nav").innerHTML = VIEWS.filter(v=>v[0]!=="chk"&&v[0]!=="jogo").map(v => '<button data-view="'+v[0]+'"><i>'+navIcon(v[0])+'</i><span>'+v[2]+'</span></button>').join("");
   const V = {};V.noticias="<div id=\"newsRoot\"></div>";
-  V.home = "<div class=\"grid\"><section class=\"home-hero s12\"><div class=\"hero-copy\"><div class=\"hero-kicker\">✦ &nbsp; STUDY SPACE</div><h2>Seu espaço de estudos</h2><p>Organize seus conteúdos e acompanhe suas revisões no seu ritmo.</p><button data-go=\"cron\">Abrir cronograma <span aria-hidden=\"true\">→</span></button></div><svg class=\"hero-art\" viewBox=\"0 0 220 150\" aria-hidden=\"true\"><circle cx=\"119\" cy=\"75\" r=\"59\" fill=\"#f4ccdd\"/><path d=\"M43 119h128a8 8 0 0 1 0 16H43a8 8 0 0 1 0-16Z\" fill=\"#a7c8b9\" stroke=\"#507b6b\" stroke-width=\"2\"/><path d=\"M49 123h115v8H49Z\" fill=\"#fffaf2\"/><path d=\"M52 98h110a9 9 0 0 1 0 18H52a9 9 0 0 1 0-18Z\" fill=\"#c2b4ee\" stroke=\"#7564a9\" stroke-width=\"2\"/><path d=\"M59 102h96v10H59Z\" fill=\"#fffaf2\"/><path d=\"M45 77h113a9 9 0 0 1 0 18H45a9 9 0 0 1 0-18Z\" fill=\"#f1b376\" stroke=\"#ad7544\" stroke-width=\"2\"/><path d=\"M52 81h99v10H52Z\" fill=\"#fffaf2\"/><path d=\"m138 68 21-47 8 4-21 47-7 7Z\" fill=\"#e99dbb\" stroke=\"#975977\" stroke-width=\"2\"/><path d=\"m139 79 1-10 6 3Z\" fill=\"#75614b\"/><path d=\"m40 44 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z\" fill=\"#c17ca3\"/><path d=\"m181 70 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z\" fill=\"#a58ed7\"/></svg></section>" + '<div class="card s3 c-História" data-go="timer"><div class="small">Horas estudadas</div><div class="big" id="stH">0h 00min</div><div class="hbars" id="stBars"></div><div class="hbar-cap" id="stBarsCap"></div></div><div class="card s3 c-Português"><div class="small">Blocos concluídos</div><div class="big" id="stD">0</div></div><div class="card s3 c-Física" data-go="flashcards"><div class="small">Flashcards dominados</div><div class="big" id="stF">0</div></div><div class="card s3 c-Biologia" data-go="caderno-erros"><div class="small">Erros registrados</div><div class="big" id="stE">0</div></div>'
+  V.home = "<div class=\"grid\"><section class=\"home-hero s12\"><div class=\"hero-copy\"><div class=\"hero-kicker\">✦ &nbsp; STUDY SPACE</div><h2>Seu espaço de estudos</h2><p>Organize seus conteúdos e acompanhe suas revisões no seu ritmo.</p><button data-go=\"cron\">Abrir cronograma <span aria-hidden=\"true\">→</span></button></div><svg class=\"hero-art\" viewBox=\"0 0 220 150\" aria-hidden=\"true\"><circle cx=\"119\" cy=\"75\" r=\"59\" fill=\"#f4ccdd\"/><path d=\"M43 119h128a8 8 0 0 1 0 16H43a8 8 0 0 1 0-16Z\" fill=\"#a7c8b9\" stroke=\"#507b6b\" stroke-width=\"2\"/><path d=\"M49 123h115v8H49Z\" fill=\"#fffaf2\"/><path d=\"M52 98h110a9 9 0 0 1 0 18H52a9 9 0 0 1 0-18Z\" fill=\"#c2b4ee\" stroke=\"#7564a9\" stroke-width=\"2\"/><path d=\"M59 102h96v10H59Z\" fill=\"#fffaf2\"/><path d=\"M45 77h113a9 9 0 0 1 0 18H45a9 9 0 0 1 0-18Z\" fill=\"#f1b376\" stroke=\"#ad7544\" stroke-width=\"2\"/><path d=\"M52 81h99v10H52Z\" fill=\"#fffaf2\"/><path d=\"m138 68 21-47 8 4-21 47-7 7Z\" fill=\"#e99dbb\" stroke=\"#975977\" stroke-width=\"2\"/><path d=\"m139 79 1-10 6 3Z\" fill=\"#75614b\"/><path d=\"m40 44 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z\" fill=\"#c17ca3\"/><path d=\"m181 70 2 5 6 2-6 2-2 6-2-6-6-2 6-2Z\" fill=\"#a58ed7\"/></svg></section>" + '<div class="card s3 c-História" data-go="timer"><div class="small">Horas estudadas</div><div class="big" id="stH">0h 00min</div><div class="hbars" id="stBars"></div><div class="hbar-cap" id="stBarsCap"></div></div><div class="card s3 c-Português"><div class="small">Blocos concluídos</div><div class="big" id="stD">0</div></div><div class="card s3 c-Física" data-go="flashcards"><div class="small">Flashcards dominados</div><div class="big" id="stF">0</div></div><div class="card s3 c-Biologia" data-go="caderno-erros"><div class="small">Erros registrados</div><div class="big" id="stE">0</div><div id="stETrend" class="errors-trend" aria-label="Gráfico de evolução dos erros"></div><div class="small muted" id="stETrendCaption">Evolução dos registros</div></div>'
    + '<div class="card s12" style="cursor:pointer" data-go="cron"><div class="row"><div><div class="eyebrow">Data de hoje · abrir cronograma</div><h3 id="homeWk" style="font-size:18px;margin:2px 0"></h3></div><span class="pill">Abrir cronograma →</span></div><div class="row" id="homeDays" style="margin-top:10px;flex-wrap:nowrap;gap:6px"></div></div>'
    + lawHero(true) + '</div>';
   V.cron = '<div class="head"><div class="eyebrow">Planejamento de estudos</div><h2>Cronograma de Estudos</h2><div class="muted">Acompanhe seus conteúdos por semana, mês ou disciplina.</div></div>'
@@ -5273,6 +5273,24 @@ function renderHome(){
   $("stD").textContent = Object.keys(S.done).filter(k=>S.done[k]).length;
   $("stF").textContent = Object.keys(S.mast).filter(k=>S.mast[k]).length;
   $("stE").textContent = S.errs.length;
+  const trendDate=new Date().toLocaleDateString("pt-BR");
+  S.errorsTrend=Array.isArray(S.errorsTrend)?S.errorsTrend:[];
+  const lastTrend=S.errorsTrend[S.errorsTrend.length-1];
+  if(!lastTrend||lastTrend.count!==S.errs.length||lastTrend.date!==trendDate){
+    S.errorsTrend.push({date:trendDate,count:S.errs.length});
+    S.errorsTrend=S.errorsTrend.slice(-12);
+    save();
+  }
+  const trend=S.errorsTrend.slice(-8), trendBox=$("stETrend");
+  if(trendBox){
+    const vals=trend.map(p=>Math.max(0,Number(p.count)||0));
+    const max=Math.max(1,...vals), first=vals[0]||0,last=vals[vals.length-1]||0;
+    const pts=vals.map((v,i)=>{const x=6+(i*(188/Math.max(1,vals.length-1))),y=39-(v/max*30);return x.toFixed(1)+","+y.toFixed(1)}).join(" ");
+    const trendLabel=last<first?"Menos erros registrados":last>first?"Mais erros registrados":"Sem variação no período";
+    const lastX=6+((vals.length-1)*(188/Math.max(1,vals.length-1))),lastY=39-(last/max*30);
+    trendBox.innerHTML='<svg viewBox="0 0 200 46" role="img" aria-label="'+trendLabel+'" preserveAspectRatio="none"><path d="M6 40H194" stroke="currentColor" opacity=".16" stroke-width="1" fill="none"/><polyline points="'+pts+'" fill="none" stroke="var(--theme-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+lastX.toFixed(1)+'" cy="'+lastY.toFixed(1)+'" r="3.5" fill="var(--theme-accent)"/></svg>';
+    const cap=$("stETrendCaption");if(cap)cap.textContent=trendLabel+" · "+trend.length+" registros de evolução";
+  }
   const wk = currentWeek(), d = weekDates(wk-1), today = fmt(new Date());
   const todayNum=localDayNumber(new Date()), first=localDayNumber(weekDates(0)[0]), last=localDayNumber(weekDates(43)[6]);
   $("homeWk").textContent = todayNum<first?"Cronograma ainda não iniciado":todayNum>last?"Cronograma concluído no calendário":"Semana "+String(wk).padStart(2,"0")+" · "+fmt(d[0])+" a "+fmt(d[6]);
@@ -7158,6 +7176,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .wheel-focus-message-label{display:block;margin-bottom:6px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--theme-accent)}
 .wheel-focus-message p{margin:0;color:var(--text);font-size:14px;line-height:1.65;white-space:pre-wrap}
 </style>
+<style id="errors-trend-style">.errors-trend{height:48px;margin:7px 0 1px;display:flex;align-items:center}.errors-trend svg{display:block;width:100%;height:46px;overflow:visible}</style>
 <script id="study-space-live-header-date">
 (function(){
   function updateHeaderDate(){
@@ -7180,7 +7199,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       if(month===1&&day===1)message="Feliz Ano-Novo! ✨";
       else if(month===12&&day===25)message="Feliz Natal! 🎄";
       else if(isEaster)message="Feliz Páscoa! 🐣";
-      else if(month===11&&day===7)message="Boa prova! Você se preparou para esse momento. 💗";
+      else if(month===11&&(day===7||day===14))message="Boa prova! Você se preparou para esse momento. 💗";
       greeting.textContent=message||(hour<12?"Bom dia ☀️":hour<18?"Boa tarde 🌤️":"Boa noite 🌙");
     }
   }
