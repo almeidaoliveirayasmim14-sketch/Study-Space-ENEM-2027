@@ -7402,29 +7402,46 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
-<style id="home-law-dark-final">
-/* Card de objetivo da tela inicial: contraste próprio no tema escuro */
-html body.dark #v-home .law-hero{
- background:radial-gradient(ellipse at 10% 50%,rgba(184,91,57,.30),transparent 48%),linear-gradient(120deg,#29232b,#20212a)!important;
- color:#f7edf3!important;border:1px solid #51404d!important;
- box-shadow:0 1px 2px rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.24)!important;
-}
-html body.dark #v-home .law-hero .law-copy,
-html body.dark #v-home .law-hero .law-copy h2,
-html body.dark #v-home .law-hero .law-copy p,
-html body.dark #v-home .law-hero .law-copy .eyebrow{color:#f7edf3!important}
-html body.dark #v-home .law-hero .law-copy p{color:#d4c5d0!important}
-html body.dark #v-home .law-hero .law-copy .eyebrow{color:#f0b68f!important}
-html body.dark #v-home .law-hero .law-art{background:rgba(255,255,255,.045)!important;box-shadow:0 1px 2px rgba(255,255,255,.05) inset,0 5px 14px rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.08)!important}
-html body.dark #v-home .law-hero .law-art svg>circle:first-of-type{fill:#3b303a!important}
-html body.dark #v-home .law-hero .law-art svg>g{stroke:#e99a68!important}
-html body.dark #v-home .law-hero .law-art svg>path:last-child{fill:#e99a68!important}
-html body.dark #v-home .law-hero .law-copy button#homeUnisButton{
- background:rgba(255,255,255,.09)!important;color:#fff0f6!important;
- border:1px solid rgba(255,220,235,.28)!important;
-}
-html body.dark #v-home .law-hero .law-copy button#homeUnisButton:hover{background:rgba(255,255,255,.16)!important}
+<style id="law-card-dark">
+/* Cartão "Seu objetivo maior" na Início: modo escuro igual ao da aba Universidades */
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero{
+  background:
+    radial-gradient(55% 130% at 0% 100%,rgba(235,100,30,.55) 0,rgba(235,100,30,.18) 45%,transparent 75%),
+    radial-gradient(35% 90% at 38% 110%,rgba(220,170,50,.22) 0,transparent 70%),
+    #262627!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  color:#f3f3f3!important;
+  box-shadow:0 24px 44px -26px rgba(0,0,0,.7)!important}
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero .law-art{background:#f3ebe6!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 10px 24px -10px rgba(235,100,30,.45)!important}
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero .law-copy .eyebrow{color:#ff9a52!important}
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero .law-copy h2{color:#fff!important}
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero .law-copy p{color:#c9c4c0!important}
+html body.dark #v-home#v-home#v-home#v-home#v-home .law-hero .law-copy button{background-color:rgba(255,255,255,.08)!important;background-image:none!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+/* card clicável na Início */
+#v-home .law-hero{cursor:pointer;transition:transform .2s ease}
+#v-home .law-hero:hover{transform:translateY(-3px)}
+#v-home .law-hero:focus-visible{outline:2px solid #ff9a52;outline-offset:3px}
 </style>
+<script id="law-card-click">
+(()=>{
+  const go=()=>{
+    const b=document.querySelector('#v-home .law-hero #homeUnisButton')||document.querySelector('#v-home .law-hero [data-go="unis"]');
+    if(b){b.click();return}
+    const n=document.querySelector('#nav [data-view="unis"]');if(n)n.click();
+  };
+  const prep=()=>{const c=document.querySelector('#v-home .law-hero');
+    if(c&&!c.dataset.lawClick){c.dataset.lawClick="1";c.setAttribute('tabindex','0');c.setAttribute('role','link');c.setAttribute('aria-label','Abrir universidades e metas')}};
+  document.addEventListener('click',e=>{
+    const c=e.target.closest('#v-home .law-hero');
+    if(!c||e.target.closest('button,a,[data-go]'))return;
+    go();
+  });
+  document.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#v-home .law-hero')){e.preventDefault();go()}
+  });
+  new MutationObserver(prep).observe(document.body,{childList:true,subtree:true});prep();
+})();
+</script>
 </body>
 </html>
 
