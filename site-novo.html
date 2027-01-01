@@ -6281,7 +6281,7 @@ const DATA = {
           {
             "subject": "Biologia",
             "text": "histologia animal: tecidos epitelial, conjuntivo, muscular e nervoso, relacionando estrutura e função. [ESTUDO] — teoria guiada, exemplos e questões com correção.",
-            "id": "pdf_w13_d3_b0",
+            "id": "pdf_w13_d3_b0_extra_w13_d3_b1",
             "kind": "study",
             "minutes": 45
           },
@@ -6432,7 +6432,7 @@ const DATA = {
           {
             "subject": "Biologia",
             "text": "embriologia humana básica: fecundação, segmentação, folhetos embrionários e desenvolvimento inicial. [ESTUDO] — teoria guiada, exemplos e questões com correção.",
-            "id": "pdf_w14_d3_b0",
+            "id": "pdf_w14_d3_b0_extra_w14_d3_b1",
             "kind": "study",
             "minutes": 45
           },
@@ -6871,7 +6871,7 @@ const DATA = {
           {
             "subject": "Biologia",
             "text": "origem da vida: hipóteses históricas, evolução química e evidências, distinguindo origem da vida e evolução biológica. [ESTUDO] — teoria guiada, exemplos e questões com correção.",
-            "id": "pdf_w17_d3_b0",
+            "id": "pdf_w17_d3_b0_extra_w17_d3_b1",
             "kind": "study",
             "minutes": 45
           },
@@ -7463,7 +7463,7 @@ const DATA = {
           {
             "subject": "Química",
             "text": "equilíbrio iônico: hidrólise salina e produto de solubilidade (Kps), com interpretação qualitativa e questões básicas. [ESTUDO] — teoria guiada, exemplos e questões com correção.",
-            "id": "pdf_w21_d2_b0",
+            "id": "pdf_w21_d2_b0_extra_w21_d2_b1",
             "kind": "study",
             "minutes": 45
           },
@@ -7933,7 +7933,7 @@ const DATA = {
           {
             "subject": "Química",
             "text": "Funções oxigenadas P1: álcool, fenol e éter [ALTA] — identificação, nomenclatura e questões graduais.",
-            "id": "pdf_w24_d2_b0",
+            "id": "pdf_w24_d2_b0_extra_w24_d2_b0",
             "kind": "study",
             "minutes": 60
           },
@@ -11065,6 +11065,7 @@ function build(){
    + '<div class="panel" id="red-n1000"><div class="card"><span class="pill">Fonte: coletâneas do g1</span><h3 style="margin:8px 0 6px">Redações Nota 1000 (2020 a 2026)</h3><p class="muted small" style="margin:0">Separadas por ano e tema. Textos integrais transcritos das coletâneas do g1 (2020 a 2025).</p><div id="n1000Container"></div></div></div>'
    + '<div class="panel" id="red-aulas"><div class="stack" id="aulasList"></div></div>'
    + '<div class="panel" id="red-reg"><div class="grid"><div class="card s4 c-Português"><div class="small">Redações feitas</div><div class="big" id="rgT">0</div></div><div class="card s4 c-História"><div class="small">Média</div><div class="big" id="rgA">—</div></div><div class="card s4 c-Biologia"><div class="small">Maior nota</div><div class="big" id="rgM">—</div></div><div class="card s12"><h3>Nova redação</h3><div class="stack"><div class="row" style="flex-wrap:nowrap"><input id="rgTheme" placeholder="Tema"><input type="date" id="rgDate" style="max-width:170px"></div><div class="row" style="flex-wrap:nowrap"><input type="number" id="rg1" min="0" max="200" step="20" placeholder="C1"><input type="number" id="rg2" min="0" max="200" step="20" placeholder="C2"><input type="number" id="rg3" min="0" max="200" step="20" placeholder="C3"><input type="number" id="rg4" min="0" max="200" step="20" placeholder="C4"><input type="number" id="rg5" min="0" max="200" step="20" placeholder="C5"></div><textarea id="rgNote" placeholder="Pontos a melhorar..."></textarea><button id="rgSave">Salvar redação</button></div></div><div class="card s12"><h3>Evolução</h3><div class="stack" id="rgList"></div></div></div></div>';
+  V.rep=V.rep.replace('<div class="rep-grid" id="repGrid"></div>', '<div class="muted small" id="repCount">'+DATA.REPERTORIOS_DATA.length+' repertórios</div><div class="rep-grid" id="repGrid">'+DATA.REPERTORIOS_DATA.map(repCard).join("")+'</div>');
   V.red += '<div class="panel" id="red-rep">'+V.rep+'</div>';
   V.materiais = '<div class="head"><div class="eyebrow">Biblioteca de estudos</div><h2>Materiais</h2></div><div class="tabs red-tabs" id="matTabs"><button class="active" data-mat="platform">Plataformas &amp; Guias</button><button data-mat="lang">Espanhol &amp; Inglês</button></div><div id="matPlatform"><div class="resource-grid">'+
   [['Matemagicando','Cursos','https://cursos.matemagicando.com.br/pt/conta/meus-cursos'],['Drive de Pobre','Conteúdos de estudo','https://drivedepobre.com/'],['Prof. Thais Formagio','Downloads','https://profthaisformagio.com.br/pt/conta/meus-downloads'],['Tathina Química','Cursos de Química','https://tathinaquimica.com.br/pt/conta/meus-cursos'],['Blog & Guia Memorize','Guia gratuito em PDF, modelo de caderno de erros, levantamento de incidência e simulados SAS.','https://www.memorizevestibular.com/blog/simulados']].map(([name,desc,url],i)=>'<article class="card resource-card"><span class="resource-num">0'+(i+1)+'</span><h3>'+name+'</h3><p class="muted">'+desc+'</p><a class="btn" href="'+url+'" target="_blank" rel="noopener noreferrer">Abrir material ↗</a></article>').join('')+'</div><p class="muted small">Alguns links podem exigir acesso à conta na plataforma.</p></div><div id="matLang" hidden></div>';
@@ -11399,19 +11400,19 @@ function repExample(r){
   const usos = r.usage.replace(/\.$/, "").split(/,| e /).map(s => s.trim()).filter(Boolean).slice(0,2).join(" e ");
   return 'Em "'+nome+'", '+autor+' evidencia que '+r.synthesis.charAt(0).toLowerCase()+r.synthesis.slice(1).replace(/\.$/,"")+'. Sob esse viés, a realidade brasileira reproduz esse cenário ao lidar com '+usos+', o que torna urgente adaptar o repertório ao tema proposto.';
 }
-function renderRep(){
-  document.querySelectorAll("[data-axis-choice]").forEach(b=>{const on=b.dataset.axisChoice===$("rAxis").value;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
-  const q = norm($("rQ").value.trim()), ax = $("rAxis").value, ty = $("rType").value;
-  const colors = {"Educação":"c-Física","Grupos Vulneráveis":"c-Português","Tecnologia":"c-Matemática","Meio Ambiente":"c-Biologia","Saúde":"c-Química","Cultura":"c-História","Trabalho e Economia":"c-Literatura","Segurança e Justiça":"c-Sociologia"};
-  const list = DATA.REPERTORIOS_DATA.filter(r => (!ax || r.axis === ax) && (!ty || r.type.indexOf(ty) >= 0) && (!q || norm(r.title+" "+r.author+" "+r.synthesis+" "+r.usage).indexOf(q) >= 0));
-  $("repGrid").innerHTML = list.map(r => {
-    const conn = (DATA.CONN[r.id]||[]).map(repById).filter(Boolean);
-    return '<div class="rep '+(colors[r.axis]||"c-Simulado")+'"><div class="row"><span class="pill">'+esc(r.type)+'</span><span class="small">'+esc(r.axis)+'</span></div><div style="font-size:17px;font-weight:800">'+esc(r.title)+'</div><div class="small">'+esc(r.author)+'</div>'
-     + '<div class="box"><b>O que é:</b> '+esc(r.synthesis)+'</div><div class="box"><b>Como usar na redação:</b> '+esc(r.usage)+'</div><div class="box"><b>Esboço de aplicação:</b> '+esc(repExample(r))+'</div>'
-     + (conn.length ? '<div class="small"><b>Dialoga com:</b><br>'+conn.map(c => '<span class="chip" data-rq="'+esc(c.title)+'">'+esc(c.title.split(" / ")[0].slice(0,34))+'</span>').join("")+'</div>' : '')+'</div>';
-  }).join("") || '<div class="muted">Nenhum repertório encontrado.</div>';
+function repCard(r){
+  const colors={"Educação":"c-Física","Grupos Vulneráveis":"c-Português","Tecnologia":"c-Matemática","Meio Ambiente":"c-Biologia","Saúde":"c-Química","Cultura":"c-História","Trabalho e Economia":"c-Literatura","Segurança e Justiça":"c-Sociologia"};
+  const conn=(DATA.CONN && DATA.CONN[r.id] || []).map(repById).filter(Boolean);
+  return '<div class="rep '+(colors[r.axis]||"c-Simulado")+'"><div class="row"><span class="pill">'+esc(r.type)+'</span><span class="small">'+esc(r.axis)+'</span></div><div style="font-size:17px;font-weight:800">'+esc(r.title)+'</div><div class="small">'+esc(r.author)+'</div><div class="box"><b>O que é:</b> '+esc(r.synthesis)+'</div><div class="box"><b>Como usar na redação:</b> '+esc(r.usage)+'</div><div class="box"><b>Esboço de aplicação:</b> '+esc(repExample(r))+'</div>'+(conn.length?'<div class="small"><b>Dialoga com:</b><br>'+conn.map(c=>'<button type="button" class="chip" data-rq="'+esc(c.title)+'">'+esc(c.title.slice(0,34))+'</button>').join("")+'</div>':'')+'</div>';
 }
-
+function renderRep(){
+  const grid=$("repGrid"); if(!grid)return;
+  const q=norm(($("rQ")?.value||"").trim()),ax=$("rAxis")?.value||"",ty=$("rType")?.value||"";
+  document.querySelectorAll("[data-axis-choice]").forEach(b=>{const on=b.dataset.axisChoice===ax;b.classList.toggle("selected",on);b.setAttribute("aria-pressed",String(on));});
+  const list=DATA.REPERTORIOS_DATA.filter(r=>(!ax||r.axis===ax)&&(!ty||r.type===ty)&&(!q||norm([r.title,r.author,r.synthesis,r.usage,r.axis].join(" ")).includes(q)));
+  grid.innerHTML=list.map(repCard).join("")||'<div class="muted">Nenhum repertório encontrado. Limpe os filtros para ver o acervo.</div>';
+  const count=$("repCount");if(count)count.textContent=list.length+" de "+DATA.REPERTORIOS_DATA.length+" repertórios";
+}
 /* ---------- canais, redação, universidades ---------- */
 function renderCanais(){
   const f = $("chSel").value;
