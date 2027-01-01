@@ -7367,6 +7367,38 @@ if(typeof syncCloudNow==="function"){
 }
 })();
 </script>
+<style id="ss-mobile-panel-fix">
+html body.dark #v-home .law-hero{background:radial-gradient(ellipse at 8% 50%,#75412e 0,transparent 48%),linear-gradient(120deg,#30242b,#20212a)!important;color:#fff0f6!important;border:1px solid #59434e!important}
+html body.dark #v-home .law-hero .law-copy,html body.dark #v-home .law-hero .law-copy *{color:#fff0f6!important}
+#ssMobileMenu{display:none}
+@media(max-width:950px){
+ body .sidebar{display:none!important;position:fixed!important;top:auto!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important;width:auto!important;height:auto!important;max-height:70dvh!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:1001!important;padding:14px!important;border-radius:20px!important;background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 10px 40px #0004!important;border:1px solid var(--line)!important;backdrop-filter:none!important}
+ body.ss-menu-open .sidebar{display:block!important}
+ body .sidebar .brand{display:none!important}
+ body .sidebar #nav{display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important;width:100%!important}
+ body .sidebar #nav .nav-group{display:block!important;flex:none!important}
+ body .sidebar #nav .nav-main{display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;gap:12px!important;text-align:left!important;width:100%!important;padding:12px!important;font-size:15px!important;color:var(--ink)!important}
+ body .sidebar #nav .nav-chevron{display:inline!important}
+ body .sidebar #nav .nav-children{position:static!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:5px!important;padding:6px 0 8px 14px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ body .sidebar #nav .nav-children[hidden]{display:none!important}
+ body .sidebar #nav .nav-children button{width:100%!important;text-align:left!important;justify-content:flex-start!important;font-size:13px!important;padding:10px!important;color:var(--ink)!important}
+ #ssMobileMenu{display:flex!important;position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1002;align-items:center;gap:9px;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:var(--ink);padding:12px 22px;box-shadow:0 4px 20px #0003;font-weight:700;min-height:44px}
+ body .main{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
+}
+</style>
+<script id="ss-mobile-panel-control">
+(function(){
+function init(){
+const b=document.createElement('button');b.id='ssMobileMenu';b.type='button';b.textContent='☰  Menu';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','nav');document.body.appendChild(b);
+function close(){document.body.classList.remove('ss-menu-open');b.setAttribute('aria-expanded','false');b.textContent='☰  Menu';}
+b.addEventListener('click',()=>{if(document.body.classList.contains('ss-menu-open'))close();else{document.body.classList.add('ss-menu-open');b.setAttribute('aria-expanded','true');b.textContent='✕  Fechar menu';}});
+document.addEventListener('click',e=>{if(!document.body.classList.contains('ss-menu-open'))return;const t=e.target;if(t.closest('#nav [data-subview]')||t.closest('#nav .nav-group:not(:has(.nav-children)) [data-view]')||(!t.closest('.sidebar')&&!t.closest('#ssMobileMenu')))close();},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+window.matchMedia('(max-width:950px)').addEventListener('change',close);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
 
