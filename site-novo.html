@@ -5408,7 +5408,7 @@ function bind(){
     const t = e.target.closest("[data-view],[data-go],[data-t],[data-day],[data-mode],[data-delq],[data-dele],[data-delfc],[data-edfc],[data-dels],[data-delr],[data-rq]");
     if (!t) return;
     if (t.dataset.view) return show(t.dataset.view);
-    if (t.dataset.go) return show(t.dataset.go);
+    if (t.dataset.go) { e.preventDefault(); e.stopImmediatePropagation(); if (typeof routeTo === "function") return routeTo(t.dataset.go); return show(t.dataset.go); }
     if (t.dataset.t) { const grp = t.closest("[data-tabs]").dataset.tabs; return setTab(grp, t.dataset.t); }
     if (t.dataset.day !== undefined) { document.querySelectorAll("#dayTabs button").forEach(b => b.classList.toggle("active", b === t)); return renderDayView(); }
 
