@@ -11086,7 +11086,7 @@ function build(){
 function show(id){
   if(id==="flashcards"){show("flash");setTab("flash","prontos");return;}
   if(id==="caderno-erros"){show("quest");setTab("quest","err");return;}
-  if(id==="rep"){show("red");setTab("red","rep");return;}
+  if(id==="rep"){show("red");setTab("red","rep");if(typeof renderRep==="function")renderRep();return;}
   const destination=document.getElementById("v-"+id);
   if(!destination){console.warn("Study Space: aba sem conteúdo:",id);return;}
   if(id!=="notes"){
@@ -11707,6 +11707,13 @@ build();
 applyAppearance();
 arrangeReview();
 $("rAxis").innerHTML += Array.from(new Set(DATA.REPERTORIOS_DATA.map(r => r.axis))).map(a => '<option>'+esc(a)+'</option>').join("");
+// Os tipos são gerados do acervo para que todos os repertórios possam ser filtrados.
+{
+ const typeSelect=$("rType");
+ typeSelect.innerHTML='<option value="">Todos os tipos</option>';
+ Array.from(new Set(DATA.REPERTORIOS_DATA.map(r=>r.type))).sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;typeSelect.appendChild(o);});
+}
+
 {
  const select=$("rAxis"), strip=document.createElement("div");
  strip.className="axis-strip";strip.setAttribute("aria-label","Escolher eixo temático");
