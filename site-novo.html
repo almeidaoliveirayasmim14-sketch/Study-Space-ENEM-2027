@@ -7401,6 +7401,27 @@ window.matchMedia('(max-width:950px)').addEventListener('change',close);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="home-law-dark-final">
+/* Card de objetivo da tela inicial: contraste próprio no tema escuro */
+html body.dark #v-home .law-hero{
+ background:radial-gradient(ellipse at 10% 50%,rgba(184,91,57,.30),transparent 48%),linear-gradient(120deg,#29232b,#20212a)!important;
+ color:#f7edf3!important;border:1px solid #51404d!important;
+ box-shadow:0 1px 2px rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.24)!important;
+}
+html body.dark #v-home .law-hero .law-copy,
+html body.dark #v-home .law-hero .law-copy h2,
+html body.dark #v-home .law-hero .law-copy p,
+html body.dark #v-home .law-hero .law-copy .eyebrow{color:#f7edf3!important}
+html body.dark #v-home .law-hero .law-copy p{color:#d4c5d0!important}
+html body.dark #v-home .law-hero .law-copy .eyebrow{color:#f0b68f!important}
+html body.dark #v-home .law-hero .law-art{background:#f7e8f0!important;box-shadow:0 1px 2px rgba(255,255,255,.12) inset,0 5px 14px rgba(0,0,0,.22)!important}
+html body.dark #v-home .law-hero .law-copy button#homeUnisButton{
+ background:rgba(255,255,255,.09)!important;color:#fff0f6!important;
+ border:1px solid rgba(255,220,235,.28)!important;
+}
+html body.dark #v-home .law-hero .law-copy button#homeUnisButton:hover{background:rgba(255,255,255,.16)!important}
+</style>
 </body>
 </html>
 
